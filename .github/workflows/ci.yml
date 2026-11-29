@@ -1,0 +1,44 @@
+name: CI — Typecheck, Build & Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, Typecheck & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build @shokh/shared
+        run: npm run build:shared
+
+      - name: Typecheck all workspaces
+        run: npm run typecheck
+
+      - name: Build @shokh/api
+        run: npm run build --workspace=@shokh/api
+
+      - name: Build @shokh/web
+        run: npm run build --workspace=@shokh/web
+
+      - name: Run workspace tests (when configured)
+        run: npm test --workspaces --if-present
