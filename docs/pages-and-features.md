@@ -56,6 +56,7 @@
 - **Order Confirmation & Tracking (`/order/[orderNumber]`):**
   - Displays Order Number, confirmation summary, BD shipping address, items, total payable on delivery, and a visual status timeline (`Pending → Confirmed → Shipped → Delivered`).
   - Also accessible via `/track-order` using `Order Number + Phone Number` for guests.
+  - **Automated Order Emails:** Upon order placement/confirmation, sends an **Order Confirmation Email** to the customer (when email is provided, including itemized `৳` total and tracking link) AND a **New Order Alert Email** to the Admin inbox with customer/phone/zone details and a direct link to `/admin/orders`. Optional status-update emails are sent when Admin marks an order `Confirmed` or `Shipped`.
 
 ---
 
@@ -115,4 +116,4 @@ Accessible only to users with `role === 'ADMIN'`. Clean monochrome dashboard lay
 - **Flag COD Risk** toggle + note for repeat-cancellation/return phone numbers (surfaced as a warning badge on new orders).
 
 ### 4.5 Store & Delivery Settings (`/admin/settings`)
-- Live configuration of **Inside Dhaka fee (`৳ 70`)**, **Outside Dhaka fee (`৳ 130`)**, **Free-shipping threshold (`৳ 3,000`)**, and **Announcement Bar text**.
+- Live configuration of **Inside Dhaka fee (`৳ 70`)**, **Outside Dhaka fee (`৳ 130`)**, **Free-shipping threshold (`৳ 3,000`)**, **Announcement Bar text**, and **Admin Order Notification Email** (for instant new-order alerts).

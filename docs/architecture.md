@@ -96,3 +96,4 @@ HTTP Request
 ## 6. Extensible Provider Abstractions (Phase 2 Ready)
 - **`IPaymentProvider`:** `cod` implemented in MVP; `bkash`, `nagad`, `sslcommerz` plug in without changing order creation logic.
 - **`ICourierProvider`:** Manual tracking number entry in MVP; Steadfast / Pathao / RedX API adapters plug in later.
+- **`IEmailProvider`:** Gmail SMTP (Nodemailer) / Resend adapter for transactional emails (`order-confirmation-customer`, `new-order-alert-admin`, `order-status-update`, and `password-reset`). Dispatched asynchronously (non-blocking) so email latency or SMTP errors never roll back a valid order.
