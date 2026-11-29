@@ -65,3 +65,4 @@ When transitioning to Phase 1 (Implementation), create dedicated workspace skill
 - [Design Tokens JSON](./design/tokens.json)
 - [Figma Workflow & Tracker](./docs/figma-workflow.md)
 - [Git Workflow, PRs & Tags](./docs/git-workflow.md)
+- [Project Commits & Batches](./docs/project-commits.md)
