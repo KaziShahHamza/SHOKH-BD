@@ -18,7 +18,7 @@
   - **Commit:** `chore: initialize monorepo workspaces and packages/shared`
   - **Scope:** Root `package.json` workspaces, base `tsconfig.json`, ESLint/Prettier, and `packages/shared` (domain types, constants, BD 8 Divisions / 64 Districts, Zod schemas).
   - **Verify:** `packages/shared` builds & typechecks cleanly.
-- [ ] **Batch 1.1.B — Web & API Skeletons**
+- [x] **Batch 1.1.B — Web & API Skeletons**
   - **Commit:** `feat: scaffold apps/web with design tokens and apps/api express skeleton`
   - **Scope:** `apps/web` (Next.js App Router + Tailwind synced 1:1 to `design/tokens.json` + Framer Motion), `apps/api` (Express + TypeScript + Helmet + CORS + `/api/health` + Vercel adapter).
   - **Verify:** Both `apps/web` and `apps/api` build/typecheck + `/api/health` returns `200 OK` → **Run PR #1 Gate & Merge**.
