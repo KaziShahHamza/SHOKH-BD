@@ -14,7 +14,7 @@
 ### Milestone 1.1 — Monorepo Bootstrap
 **Branch:** `feat/monorepo-setup` | **PR:** #1 | **Tag:** —
 
-- [ ] **Batch 1.1.A — Workspaces & Shared Package**
+- [x] **Batch 1.1.A — Workspaces & Shared Package**
   - **Commit:** `chore: initialize monorepo workspaces and packages/shared`
   - **Scope:** Root `package.json` workspaces, base `tsconfig.json`, ESLint/Prettier, and `packages/shared` (domain types, constants, BD 8 Divisions / 64 Districts, Zod schemas).
   - **Verify:** `packages/shared` builds & typechecks cleanly.
