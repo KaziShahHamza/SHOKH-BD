@@ -49,6 +49,7 @@
 - Use **Conventional Commits** (`feat:`, `design:`, `docs:`, `fix:`, `refactor:`, `test:`, `chore:`) and **Git Tags** (`v0.1.0-docs`, `v0.2.0-figma`, `v1.0.0-mvp`) on `main` for milestones.
 - Keep animations **subtle and restrained** (`150ms–250ms`, ease-out curves) — never heavy parallax or distracting effects.
 - Preserve existing comments and documentation unless explicitly asked to change them.
+- **Code Comments Standard:** Every code file (`.ts`, `.tsx`, `.js`, `.mjs` — excluding `.json`, `.env*`, and auto-generated files) must start with a concise 2–3 line header comment explaining the file's purpose, and include clear comments/JSDoc before major functions, classes, and exported handlers.
 
 ## 6. Future Skills & Subagents (As Project Grows)
 When transitioning to Phase 1 (Implementation), create dedicated workspace skills/subagents for:
