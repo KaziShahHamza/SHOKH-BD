@@ -19,6 +19,7 @@ Review every diff against `AGENTS.md` and `docs/architecture.md` with a senior-e
 - [ ] Strict TypeScript (`noImplicitAny`, no unsafe `as any` casts).
 - [ ] Shared types, BD divisions/districts, constants, and Zod schemas live in `packages/shared` (not duplicated between `web` and `api`).
 - [ ] Functions are small, single-purpose, with shallow nesting and early returns; no duplicated logic.
+- [ ] **Code Comments Standard:** Every code file (`.ts`, `.tsx`, `.js`, `.mjs` — excluding `.json`, `.env*`, and auto-generated files) starts with a 2–3 line header comment explaining the file, and major functions/classes have concise comments.
 - [ ] Existing comments and docs are preserved unless intentionally updated.
 
 ## 3. Security Gate (Mandatory)
