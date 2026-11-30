@@ -1,38 +1,42 @@
-// 4-category showcase row linking to /category/[slug] collections.
+// 4-category showcase row with curated Unsplash photography and staggered reveal.
 // Matches Figma 01-landing-desktop.svg Shop by Category section.
 
-import { CATEGORY_LABELS, PRODUCT_CATEGORIES } from '@shokh/shared';
-import { Gift, Glasses, Shirt, Watch } from 'lucide-react';
-import Link from 'next/link';
-import type { ReactNode } from 'react';
+'use client';
 
-// --- Category Visual Metadata ---
+import { CATEGORY_LABELS, PRODUCT_CATEGORIES } from '@shokh/shared';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  LuxeReveal,
+  LuxeStagger,
+  LuxeStaggerItem,
+} from '@/components/motion/LuxeMotion';
+
+// --- Category Visual Metadata (Curated Unsplash Imagery) ---
 
 const CATEGORY_META: Record<
   (typeof PRODUCT_CATEGORIES)[number],
-  { tagline: string; icon: ReactNode }
+  { tagline: string; imageUrl: string }
 > = {
   watches: {
     tagline: 'Minimalist Steel & Leather',
-    icon: (
-      <Watch className="h-10 w-10 text-text-secondary" strokeWidth={1.25} />
-    ),
+    imageUrl:
+      'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=80',
   },
   glasses: {
     tagline: 'UV400 Acetate Frames',
-    icon: (
-      <Glasses className="h-10 w-10 text-text-secondary" strokeWidth={1.25} />
-    ),
+    imageUrl:
+      'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80',
   },
   tshirts: {
     tagline: '220 GSM Combed Cotton',
-    icon: (
-      <Shirt className="h-10 w-10 text-text-secondary" strokeWidth={1.25} />
-    ),
+    imageUrl:
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80',
   },
   gift: {
     tagline: 'Curated Monochrome Sets',
-    icon: <Gift className="h-10 w-10 text-text-secondary" strokeWidth={1.25} />,
+    imageUrl:
+      'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80',
   },
 };
 
@@ -40,44 +44,52 @@ const CATEGORY_META: Record<
 
 export function CategoryShowcase() {
   return (
-    <section className="mx-auto max-w-container px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <div className="mb-7 flex items-baseline justify-between">
-        <h2 className="text-xl font-medium tracking-[-0.4px] text-text-primary sm:text-2xl">
-          Shop by Category
-        </h2>
-        <Link
-          href="/shop"
-          className="text-xs text-text-secondary underline transition-colors hover:text-text-primary sm:text-[13px]"
-        >
-          All 4 Collections →
-        </Link>
-      </div>
+    <LuxeReveal>
+      <section className="mx-auto max-w-container px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="mb-7 flex items-baseline justify-between">
+          <h2 className="text-xl font-medium tracking-[-0.4px] text-text-primary sm:text-2xl">
+            Shop by Category
+          </h2>
+          <Link
+            href="/shop"
+            className="text-xs text-text-secondary underline transition-colors hover:text-text-primary sm:text-[13px]"
+          >
+            All 4 Collections →
+          </Link>
+        </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-        {PRODUCT_CATEGORIES.map((category) => {
-          const meta = CATEGORY_META[category];
-          return (
-            <Link
-              key={category}
-              href={`/category/${category}`}
-              className="group relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xs border border-border-subtle bg-bg-surface p-6 transition-colors duration-fast hover:border-border-strong"
-            >
-              <div className="mb-10 flex h-20 w-20 items-center justify-center rounded-full border border-border-subtle bg-bg-card transition-transform duration-base ease-luxe group-hover:scale-105">
-                {meta.icon}
-              </div>
+        <LuxeStagger className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          {PRODUCT_CATEGORIES.map((category) => {
+            const meta = CATEGORY_META[category];
+            return (
+              <LuxeStaggerItem key={category}>
+                <Link
+                  href={`/category/${category}`}
+                  className="group relative block aspect-square overflow-hidden rounded-xs border border-border-subtle bg-bg-surface transition-colors duration-fast hover:border-border-strong"
+                >
+                  <Image
+                    src={meta.imageUrl}
+                    alt={CATEGORY_LABELS[category]}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-slow ease-luxe group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-bg-inverse/45 via-transparent to-transparent" />
 
-              <div className="absolute bottom-3 left-3 right-3 rounded-xs border border-border-subtle bg-bg-card px-3.5 py-2.5 sm:right-auto sm:min-w-[168px]">
-                <p className="text-sm font-medium text-text-primary sm:text-[15px]">
-                  {CATEGORY_LABELS[category]}
-                </p>
-                <p className="mt-0.5 truncate text-[11px] text-text-secondary">
-                  {meta.tagline}
-                </p>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
+                  <div className="absolute bottom-3 left-3 right-3 rounded-xs border border-border-subtle bg-bg-card/95 px-3.5 py-2.5 backdrop-blur-sm sm:right-auto sm:min-w-[168px]">
+                    <p className="text-sm font-medium text-text-primary sm:text-[15px]">
+                      {CATEGORY_LABELS[category]}
+                    </p>
+                    <p className="mt-0.5 truncate text-[11px] text-text-secondary">
+                      {meta.tagline}
+                    </p>
+                  </div>
+                </Link>
+              </LuxeStaggerItem>
+            );
+          })}
+        </LuxeStagger>
+      </section>
+    </LuxeReveal>
   );
 }

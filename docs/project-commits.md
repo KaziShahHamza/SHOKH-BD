@@ -68,7 +68,7 @@
 - [x] **Batch 1.3.E — Auth & Account Pages**
   - **Commit:** `feat(web): add login, signup, forgot/reset password, and customer account pages`
   - **Scope:** `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/account/orders`, `/account/addresses`, `/account/profile` (plus `/cart` full-page bag view).
-- [ ] **Batch 1.3.F — Minimal Luxe Motion & Hero Auto-Slide**
+- [x] **Batch 1.3.F — Minimal Luxe Motion & Hero Auto-Slide**
   - **Commit:** `feat(web): add Framer Motion page/grid transitions and smooth hero auto-slide`
   - **Scope:** Fix HeroSlider auto-advance & animated progress bar, add `AnimatePresence` slide transitions, subtle `150ms–250ms` section reveals, staggered product grids, and micro-interactions.
 - [ ] **Batch 1.3.G — Demo Seed Data & Chrome E2E**

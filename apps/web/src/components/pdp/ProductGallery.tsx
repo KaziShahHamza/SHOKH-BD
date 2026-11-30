@@ -4,6 +4,7 @@
 'use client';
 
 import type { ProductMedia } from '@shokh/shared';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Play, ZoomIn } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -84,21 +85,28 @@ export function ProductGallery({
             className="h-full w-full bg-bg-inverse object-contain"
           />
         ) : (
-          <button
-            type="button"
-            onClick={openModalForActive}
-            aria-label="Open product image zoom modal"
-            className="relative h-full w-full cursor-zoom-in focus-visible:outline-none"
-          >
-            <Image
-              src={activeItem.url}
-              alt={activeItem.alt || productTitle}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover transition-opacity duration-base ease-luxe"
-            />
-          </button>
+          <AnimatePresence mode="wait">
+            <motion.button
+              key={activeItem.id || activeItem.url}
+              type="button"
+              onClick={openModalForActive}
+              aria-label="Open product image zoom modal"
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -10 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative h-full w-full cursor-zoom-in focus-visible:outline-none"
+            >
+              <Image
+                src={activeItem.url}
+                alt={activeItem.alt || productTitle}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </motion.button>
+          </AnimatePresence>
         )}
 
         {/* Zoom Trigger */}

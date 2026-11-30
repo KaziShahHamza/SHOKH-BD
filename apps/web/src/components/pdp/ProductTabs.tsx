@@ -4,6 +4,7 @@
 'use client';
 
 import { CATEGORY_LABELS, type ProductWithVariants } from '@shokh/shared';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { YouTubeLiteEmbed } from './YouTubeLiteEmbed';
 
@@ -90,64 +91,76 @@ export function ProductTabs({
 
       {/* Tab Content */}
       <div className="p-5 sm:p-8">
-        {activeTab === 'specification' && (
-          <div>
-            <h2 className="mb-4 text-base font-semibold text-text-primary">
-              Technical Specifications
-            </h2>
-            <div className="overflow-hidden rounded-xs border border-border-subtle">
-              <table className="w-full border-collapse text-left text-sm">
-                <tbody className="divide-y divide-border-subtle">
-                  {displaySpecs.map(([key, value], idx) => (
-                    <tr
-                      key={key}
-                      className={idx % 2 === 0 ? 'bg-bg-primary' : 'bg-bg-card'}
-                    >
-                      <th className="w-2/5 px-4 py-3 font-medium text-text-secondary sm:w-1/3 sm:px-6">
-                        {key}
-                      </th>
-                      <td className="px-4 py-3 text-text-primary sm:px-6">
-                        {value}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'description' && (
-          <div className="max-w-3xl space-y-4">
-            <h2 className="text-base font-semibold text-text-primary">
-              Product Description
-            </h2>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-text-secondary">
-              {product.description}
-            </p>
-          </div>
-        )}
-
-        {activeTab === 'video' && videoMedia.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {videoMedia.map((media, idx) =>
-              media.type === 'YOUTUBE_VIDEO' && media.youtubeId ? (
-                <YouTubeLiteEmbed
-                  key={media.id || `${media.youtubeId}-${idx}`}
-                  youtubeId={media.youtubeId}
-                  title={`${product.title} Video ${idx + 1}`}
-                />
-              ) : (
-                <video
-                  key={media.id || `${media.url}-${idx}`}
-                  src={media.url}
-                  controls
-                  className="aspect-video w-full rounded-xs bg-bg-inverse"
-                />
-              ),
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {activeTab === 'specification' && (
+              <div>
+                <h2 className="mb-4 text-base font-semibold text-text-primary">
+                  Technical Specifications
+                </h2>
+                <div className="overflow-hidden rounded-xs border border-border-subtle">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <tbody className="divide-y divide-border-subtle">
+                      {displaySpecs.map(([key, value], idx) => (
+                        <tr
+                          key={key}
+                          className={
+                            idx % 2 === 0 ? 'bg-bg-primary' : 'bg-bg-card'
+                          }
+                        >
+                          <th className="w-2/5 px-4 py-3 font-medium text-text-secondary sm:w-1/3 sm:px-6">
+                            {key}
+                          </th>
+                          <td className="px-4 py-3 text-text-primary sm:px-6">
+                            {value}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             )}
-          </div>
-        )}
+
+            {activeTab === 'description' && (
+              <div className="max-w-3xl space-y-4">
+                <h2 className="text-base font-semibold text-text-primary">
+                  Product Description
+                </h2>
+                <p className="whitespace-pre-line text-sm leading-relaxed text-text-secondary">
+                  {product.description}
+                </p>
+              </div>
+            )}
+
+            {activeTab === 'video' && videoMedia.length > 0 && (
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {videoMedia.map((media, idx) =>
+                  media.type === 'YOUTUBE_VIDEO' && media.youtubeId ? (
+                    <YouTubeLiteEmbed
+                      key={media.id || `${media.youtubeId}-${idx}`}
+                      youtubeId={media.youtubeId}
+                      title={`${product.title} Video ${idx + 1}`}
+                    />
+                  ) : (
+                    <video
+                      key={media.id || `${media.url}-${idx}`}
+                      src={media.url}
+                      controls
+                      className="aspect-video w-full rounded-xs bg-bg-inverse"
+                    />
+                  ),
+                )}
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
