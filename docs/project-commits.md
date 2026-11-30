@@ -62,11 +62,17 @@
 - [x] **Batch 1.3.C — Product Detail Page (PDP)**
   - **Commit:** `feat(web): build PDP with bottom thumbs, color-slide gallery, zoom modal, and specs tabs`
   - **Scope:** `/product/[slug]` with thumbnails below main image, color-swatch-to-image sliding, Image Lightbox & Zoom Modal (`03c`), YouTube lite-embed facade, and StarTech-style Specifications/Description tabs.
-- [ ] **Batch 1.3.D — Checkout & Order Tracking**
+- [x] **Batch 1.3.D — Checkout & Order Tracking**
   - **Commit:** `feat(web): implement guest/user COD checkout and order tracking timeline`
   - **Scope:** `/checkout` (cascading Division → District, BD phone `01XXXXXXXXX`, live Dhaka/Outside-Dhaka fee), `/order/[orderNumber]` visual timeline, `/track-order` guest lookup.
-- [ ] **Batch 1.3.E — Auth & Account Pages + Chrome E2E**
-  - **Commit 1:** `feat(web): add login, signup, forgot/reset password, and customer account pages`
+- [ ] **Batch 1.3.E — Auth & Account Pages**
+  - **Commit:** `feat(web): add login, signup, forgot/reset password, and customer account pages`
+  - **Scope:** `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/account/orders`, `/account/addresses`, `/account/profile` (plus `/cart` full-page bag view).
+- [ ] **Batch 1.3.F — Minimal Luxe Motion & Hero Auto-Slide**
+  - **Commit:** `feat(web): add Framer Motion page/grid transitions and smooth hero auto-slide`
+  - **Scope:** Fix HeroSlider auto-advance & animated progress bar, add `AnimatePresence` slide transitions, subtle `150ms–250ms` section reveals, staggered product grids, and micro-interactions.
+- [ ] **Batch 1.3.G — Demo Seed Data & Chrome E2E**
+  - **Commit 1:** `chore(api): add idempotent seed script for demo products, admin, and orders`
   - **Commit 2:** `test(e2e): verify storefront, PDP, checkout, and auth flows in Chrome (1440px & 390px)`
   - **Verify:** **Run PR #3 Gate (`security-audit` + `chrome-e2e-qa` + `code-review`) & Merge + Tag `v0.5.0-storefront`**.
 
