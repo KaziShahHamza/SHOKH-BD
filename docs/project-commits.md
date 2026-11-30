@@ -56,7 +56,7 @@
 - [x] **Batch 1.3.A — Global Shell, Theme & Cart Drawer**
   - **Commit:** `feat(web): add Minimal Luxe layout shell, navbar, footer, and cart drawer`
   - **Scope:** Announcement bar, Navbar (`Watches`, `Glasses`, `T-Shirts`, `Gifts`), Account dropdown, Footer, slide-over Cart Drawer (`localStorage` + API sync), API client.
-- [ ] **Batch 1.3.B — Home & Shop/Category Pages**
+- [x] **Batch 1.3.B — Home & Shop/Category Pages**
   - **Commit:** `feat(web): implement Home page and Shop/Category catalog with filters`
   - **Scope:** Hero, category highlights, featured products, `/shop` & `/category/[slug]` filters (category, price, in-stock, sort) matching Desktop `1440px` & Mobile `390px` SVGs.
 - [ ] **Batch 1.3.C — Product Detail Page (PDP)**
