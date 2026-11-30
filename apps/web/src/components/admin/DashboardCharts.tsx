@@ -1,6 +1,9 @@
 // Admin Dashboard revenue trend SVG chart and category revenue breakdown bars.
 // Extracted from AdminDashboardView to keep components modular and under 350 lines.
 
+'use client';
+
+import { motion } from 'framer-motion';
 import { useMemo } from 'react';
 import { formatBdt } from '@/lib/format';
 
@@ -58,11 +61,15 @@ export function DashboardCharts({
               <line x1="20" y1="30" x2="580" y2="30" stroke="#EEF0F3" />
               <line x1="20" y1="100" x2="580" y2="100" stroke="#EEF0F3" />
               <line x1="20" y1="170" x2="580" y2="170" stroke="#DCE0E6" />
-              <polyline
+              <motion.polyline
+                key={chartPoints}
                 points={chartPoints}
                 fill="none"
                 stroke="#C8A96B"
                 strokeWidth="2.5"
+                initial={{ pathLength: 0, opacity: 0.4 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               />
             </svg>
             <div className="mt-2 flex justify-between font-mono text-[10px] text-text-muted">
@@ -100,9 +107,11 @@ export function DashboardCharts({
                     </span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-xs bg-bg-surface">
-                    <div
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${pct}%` }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                       className="h-full bg-accent-gold"
-                      style={{ width: `${pct}%` }}
                     />
                   </div>
                 </div>

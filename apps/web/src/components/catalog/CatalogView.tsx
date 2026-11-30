@@ -12,6 +12,7 @@ import {
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
+import { LuxeStagger, LuxeStaggerItem } from '@/components/motion/LuxeMotion';
 import { ProductCard } from '@/components/product/ProductCard';
 import { api } from '@/lib/api';
 import { CatalogFilterBar, type SortOption } from './CatalogFilterBar';
@@ -271,11 +272,13 @@ export function CatalogView({ initialCategory }: CatalogViewProps) {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          <LuxeStagger className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <LuxeStaggerItem key={product.id}>
+                <ProductCard product={product} />
+              </LuxeStaggerItem>
             ))}
-          </div>
+          </LuxeStagger>
         )}
       </div>
 

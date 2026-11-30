@@ -4,6 +4,7 @@
 'use client';
 
 import { ORDER_STATUSES, type Order, type OrderStatus } from '@shokh/shared';
+import { motion } from 'framer-motion';
 import { Printer, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { api, ApiError } from '@/lib/api';
@@ -56,8 +57,18 @@ export function OrderDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg-inverse/40 p-4">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xs border border-border-subtle bg-bg-card p-6 shadow-drawer">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.16 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-bg-inverse/40 p-4"
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98, y: 8 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xs border border-border-subtle bg-bg-card p-6 shadow-drawer"
+      >
         <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
@@ -197,7 +208,7 @@ export function OrderDetailModal({
             {isUpdating ? 'Updating...' : 'Update Order Status'}
           </button>
         </form>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

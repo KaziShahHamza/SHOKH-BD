@@ -1,6 +1,7 @@
 // Catalog filter, active-chip, search, and sort toolbar for Shop & Category views.
 // Extracted from CatalogView to keep components modular and under 350 lines.
 
+import { AnimatePresence, motion } from 'framer-motion';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { formatBdt } from '@/lib/format';
@@ -134,57 +135,65 @@ export function CatalogFilterBar({
         </div>
       </div>
 
-      {isFilterOpen && (
-        <form
-          onSubmit={onApplyPrice}
-          className="mt-4 flex flex-wrap items-end gap-4 rounded-xs border border-border-subtle bg-bg-card p-4"
-        >
-          <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-text-primary">
-            <input
-              type="checkbox"
-              checked={inStockOnly}
-              onChange={(e) => onToggleInStock(e.target.checked)}
-              className="h-4 w-4 rounded-xs border-border-strong accent-bg-inverse"
-            />
-            <span>In Stock Only</span>
-          </label>
-
-          <div>
-            <label className="mb-1 block text-[11px] font-medium text-text-secondary">
-              Min Price (৳)
-            </label>
-            <input
-              type="number"
-              min={0}
-              value={draftMin}
-              onChange={(e) => onDraftMinChange(e.target.value)}
-              placeholder="500"
-              className="h-9 w-28 rounded-xs border border-border-strong bg-bg-primary px-3 text-xs text-text-primary focus:border-border-focus focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1 block text-[11px] font-medium text-text-secondary">
-              Max Price (৳)
-            </label>
-            <input
-              type="number"
-              min={0}
-              value={draftMax}
-              onChange={(e) => onDraftMaxChange(e.target.value)}
-              placeholder="5000"
-              className="h-9 w-28 rounded-xs border border-border-strong bg-bg-primary px-3 text-xs text-text-primary focus:border-border-focus focus:outline-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="h-9 rounded-xs bg-accent-primary px-4 text-xs font-medium text-text-inverse hover:bg-accent-primaryHover"
+      <AnimatePresence initial={false}>
+        {isFilterOpen && (
+          <motion.form
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            onSubmit={onApplyPrice}
+            className="overflow-hidden"
           >
-            Apply Price
-          </button>
-        </form>
-      )}
+            <div className="mt-4 flex flex-wrap items-end gap-4 rounded-xs border border-border-subtle bg-bg-card p-4">
+              <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-text-primary">
+                <input
+                  type="checkbox"
+                  checked={inStockOnly}
+                  onChange={(e) => onToggleInStock(e.target.checked)}
+                  className="h-4 w-4 rounded-xs border-border-strong accent-bg-inverse"
+                />
+                <span>In Stock Only</span>
+              </label>
+
+              <div>
+                <label className="mb-1 block text-[11px] font-medium text-text-secondary">
+                  Min Price (৳)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={draftMin}
+                  onChange={(e) => onDraftMinChange(e.target.value)}
+                  placeholder="500"
+                  className="h-9 w-28 rounded-xs border border-border-strong bg-bg-primary px-3 text-xs text-text-primary focus:border-border-focus focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-[11px] font-medium text-text-secondary">
+                  Max Price (৳)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={draftMax}
+                  onChange={(e) => onDraftMaxChange(e.target.value)}
+                  placeholder="5000"
+                  className="h-9 w-28 rounded-xs border border-border-strong bg-bg-primary px-3 text-xs text-text-primary focus:border-border-focus focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="h-9 rounded-xs bg-accent-primary px-4 text-xs font-medium text-text-inverse hover:bg-accent-primaryHover"
+              >
+                Apply Price
+              </button>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
