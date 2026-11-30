@@ -28,7 +28,7 @@
 ### Milestone 1.2 — Backend Core & Email Notifications
 **Branch:** `feat/api-core` | **PR:** #2 | **Tag:** `v0.3.0-api`
 
-- [ ] **Batch 1.2.A — MongoDB Connection & Repository Interfaces**
+- [x] **Batch 1.2.A — MongoDB Connection & Repository Interfaces**
   - **Commit:** `feat(api): add MongoDB Atlas connection, schemas, and repository interfaces`
   - **Scope:** Mongoose models (`users`, `products`, `product_variants`, `orders`, `stock_movements`, `store_settings`) + `IUserRepository`, `IProductRepository`, `IOrderRepository`, `IAnalyticsRepository` + Mongo implementations (opaque `string` IDs).
 - [ ] **Batch 1.2.B — Auth, RBAC & Security Middleware**
