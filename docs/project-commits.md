@@ -37,7 +37,7 @@
 - [x] **Batch 1.2.C — Catalog, Variants & Media Validation**
   - **Commit:** `feat(api): add product/variant CRUD, stock movements, and Cloudinary/YouTube media validation`
   - **Scope:** Product/variant endpoints, slug/filter/search/pagination, Cloudinary signed upload signature, external HTTPS image & YouTube `videoId` validation.
-- [ ] **Batch 1.2.D — COD Orders & Atomic Stock**
+- [x] **Batch 1.2.D — COD Orders & Atomic Stock**
   - **Commit:** `feat(api): implement guest/user COD checkout with server-side shipping and atomic stock`
   - **Scope:** Order creation (server-side price + Dhaka/Outside-Dhaka shipping + free-shipping threshold), atomic stock deduction (`stock >= qty`), status pipeline + stock restoration on `Cancelled`/`Returned`, rate limit on `/orders`.
 - [ ] **Batch 1.2.E — Transactional Email Service (Customer & Admin)**

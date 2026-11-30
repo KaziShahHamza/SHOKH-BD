@@ -20,6 +20,10 @@ import {
 } from './repositories';
 import { createAuthRouter } from './routes/auth.routes';
 import {
+  createAdminOrderRouter,
+  createPublicOrderRouter,
+} from './routes/order.routes';
+import {
   createAdminProductRouter,
   createPublicProductRouter,
 } from './routes/product.routes';
@@ -70,6 +74,8 @@ export function createApp() {
 
   app.use('/api/auth', ensureDatabase, createAuthRouter());
   app.use('/api/products', ensureDatabase, createPublicProductRouter());
+  app.use('/api/orders', ensureDatabase, createPublicOrderRouter());
+  app.use('/api/admin/orders', ensureDatabase, createAdminOrderRouter());
   app.use('/api/admin', ensureDatabase, createAdminProductRouter());
 
   // Fallback 404 handler for unmatched API routes.
