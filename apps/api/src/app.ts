@@ -18,6 +18,10 @@ import {
   InvalidReferenceError,
   NotFoundError,
 } from './repositories';
+import {
+  createAdminConfigRouter,
+  createPublicSettingsRouter,
+} from './routes/admin.routes';
 import { createAuthRouter } from './routes/auth.routes';
 import {
   createAdminOrderRouter,
@@ -75,7 +79,9 @@ export function createApp() {
   app.use('/api/auth', ensureDatabase, createAuthRouter());
   app.use('/api/products', ensureDatabase, createPublicProductRouter());
   app.use('/api/orders', ensureDatabase, createPublicOrderRouter());
+  app.use('/api/settings', ensureDatabase, createPublicSettingsRouter());
   app.use('/api/admin/orders', ensureDatabase, createAdminOrderRouter());
+  app.use('/api/admin', ensureDatabase, createAdminConfigRouter());
   app.use('/api/admin', ensureDatabase, createAdminProductRouter());
 
   // Fallback 404 handler for unmatched API routes.
