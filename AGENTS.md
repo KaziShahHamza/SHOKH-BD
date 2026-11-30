@@ -45,11 +45,16 @@
 
 ## 5. Git & Engineering Rules
 - **NEVER commit directly to `main`.**
-- **Keep active branches minimal (max 1–2):** Use `design/figma-ui` for all Phase 0 Figma designs (do **not** create a separate branch per page). For Phase 1+, use one milestone branch at a time (`feat/*`, `fix/*`, `docs/*`), merge via PR to `main`, and **delete old branches** locally and on GitHub. See [Git Workflow](./docs/git-workflow.md).
+- **Keep active branches minimal (max 1–2):** Use `design/figma-ui` for all Phase 0 Figma designs (do **not** create a separate branch per page). For Phase 1+, use one milestone branch at a time (`feat/*`, `fix/*`, `docs/*`); the agent pushes the branch and opens the PR to `main` at milestone completion, **the user merges the PR manually**, and old branches are deleted locally and on GitHub. See [Git Workflow](./docs/git-workflow.md).
 - Use **Conventional Commits** (`feat:`, `design:`, `docs:`, `fix:`, `refactor:`, `test:`, `chore:`) and **Git Tags** (`v0.1.0-docs`, `v0.2.0-figma`, `v1.0.0-mvp`) on `main` for milestones.
 - Keep animations **subtle and restrained** (`150ms–250ms`, ease-out curves) — never heavy parallax or distracting effects.
 - Preserve existing comments and documentation unless explicitly asked to change them.
-- **Code Comments Standard:** Every code file (`.ts`, `.tsx`, `.js`, `.mjs` — excluding `.json`, `.env*`, and auto-generated files) must start with a concise 2–3 line header comment explaining the file's purpose, and include clear comments/JSDoc before major functions, classes, and exported handlers.
+- **Code Comments & Formatting Standard:**
+  - **All comments must use `//`** (no `/* ... */` or `/** ... */` block comments). For multi-line comments, use 2–3 consecutive `//` lines.
+  - Every code file (`.ts`, `.tsx`, `.js`, `.mjs` — excluding `.json`, `.env*`, and auto-generated files) must start with a concise 2–3 line `//` header comment explaining the file's purpose, followed by **one blank line** before imports/code.
+  - Add **2–4 concise `//` section comments** per file explaining what each major section/function does — keep comments meaningful and avoid 5–10+ noisy comments in a single file.
+  - Use **vertical ("up-to-down") formatting** (`printWidth: 80` in `.prettierrc`; break wide schemas, option objects, and method chains onto multiple lines).
+  - **Keep every code file under 300–350 lines**; split larger files into smaller, single-purpose modules.
 
 ## 6. Future Skills & Subagents (As Project Grows)
 When transitioning to Phase 1 (Implementation), create dedicated workspace skills/subagents for:

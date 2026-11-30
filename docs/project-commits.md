@@ -5,7 +5,7 @@
 ## Execution Rules
 1. **One Active Branch Per Milestone:** Stay on the milestone branch (`feat/*` or `chore/*`) across all its batches; never commit directly to `main`.
 2. **Per-Batch Check (Fast & Local):** After each batch, run only `tsc --noEmit` / `eslint` (and relevant unit tests if applicable), then commit with the planned Conventional Commit message.
-3. **End-of-Milestone PR Gate (Once Per Branch):** After the final batch of a milestone, run `.agents/skills/pr-checklist/SKILL.md` on `git diff main...HEAD` (`security-audit` #1 → full tests → `chrome-e2e-qa` → `code-review`), open PR, merge to `main`, tag (if milestone has a tag), and delete the branch.
+3. **End-of-Milestone PR Gate (Once Per Branch):** After the final batch of a milestone, run `.agents/skills/pr-checklist/SKILL.md` on `git diff main...HEAD` (`security-audit` #1 → full tests → `chrome-e2e-qa` → `code-review`), **push the branch and open the PR to `main`**, then stop for the user to merge manually. After merge, tag (if milestone has a tag) and delete the branch.
 
 ---
 
@@ -28,22 +28,22 @@
 ### Milestone 1.2 — Backend Core & Email Notifications
 **Branch:** `feat/api-core` | **PR:** #2 | **Tag:** `v0.3.0-api`
 
-- [ ] **Batch 1.2.A — MongoDB Connection & Repository Interfaces**
+- [x] **Batch 1.2.A — MongoDB Connection & Repository Interfaces**
   - **Commit:** `feat(api): add MongoDB Atlas connection, schemas, and repository interfaces`
   - **Scope:** Mongoose models (`users`, `products`, `product_variants`, `orders`, `stock_movements`, `store_settings`) + `IUserRepository`, `IProductRepository`, `IOrderRepository`, `IAnalyticsRepository` + Mongo implementations (opaque `string` IDs).
-- [ ] **Batch 1.2.B — Auth, RBAC & Security Middleware**
+- [x] **Batch 1.2.B — Auth, RBAC & Security Middleware**
   - **Commit:** `feat(api): implement JWT cookie auth, Google OAuth, password reset, and RBAC`
   - **Scope:** `bcrypt` (cost 12), `HTTP-only`/`SameSite=Lax` access & refresh cookies, Google OAuth 2.0, SHA-256 30m reset token, `requireAuth` / `requireAdmin`, rate limiting on `/auth/*`.
-- [ ] **Batch 1.2.C — Catalog, Variants & Media Validation**
+- [x] **Batch 1.2.C — Catalog, Variants & Media Validation**
   - **Commit:** `feat(api): add product/variant CRUD, stock movements, and Cloudinary/YouTube media validation`
   - **Scope:** Product/variant endpoints, slug/filter/search/pagination, Cloudinary signed upload signature, external HTTPS image & YouTube `videoId` validation.
-- [ ] **Batch 1.2.D — COD Orders & Atomic Stock**
+- [x] **Batch 1.2.D — COD Orders & Atomic Stock**
   - **Commit:** `feat(api): implement guest/user COD checkout with server-side shipping and atomic stock`
   - **Scope:** Order creation (server-side price + Dhaka/Outside-Dhaka shipping + free-shipping threshold), atomic stock deduction (`stock >= qty`), status pipeline + stock restoration on `Cancelled`/`Returned`, rate limit on `/orders`.
-- [ ] **Batch 1.2.E — Transactional Email Service (Customer & Admin)**
+- [x] **Batch 1.2.E — Transactional Email Service (Customer & Admin)**
   - **Commit:** `feat(api): add non-blocking IEmailProvider for customer order confirmation and admin alerts`
   - **Scope:** `IEmailProvider` (Gmail SMTP / Resend), async non-blocking dispatch for `order-confirmation-customer`, `new-order-alert-admin` (`ADMIN_ORDER_EMAIL`), `order-status-update`, and `password-reset`.
-- [ ] **Batch 1.2.F — Admin Analytics, Settings & API Security Tests**
+- [x] **Batch 1.2.F — Admin Analytics, Settings & API Security Tests**
   - **Commit 1:** `feat(api): add admin analytics, customer COD risk flag, and store settings endpoints`
   - **Commit 2:** `test(api): add auth, RBAC, IDOR, price-tampering, NoSQLi, and atomic stock tests`
   - **Verify:** Full API & security test suite passes → **Run PR #2 Gate (`security-audit` #1) & Merge + Tag `v0.3.0-api`**.

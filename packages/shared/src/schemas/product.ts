@@ -4,9 +4,7 @@ import { PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '../constants/store';
 const YOUTUBE_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be']);
 const YOUTUBE_ID_REGEX = /^[A-Za-z0-9_-]{11}$/;
 
-/**
- * Extracts and validates an 11-character YouTube video ID from standard, short, or Shorts URLs.
- */
+// Extracts and validates an 11-character YouTube video ID from standard, short, or Shorts URLs.
 export function extractYouTubeVideoId(rawUrl: string): string | null {
   try {
     const url = new URL(rawUrl.trim());
@@ -53,10 +51,10 @@ export const productMediaSchema = z
     isPrimary: z.boolean().default(false),
     sortOrder: z.number().int().min(0).max(100).default(0),
   })
-  .refine(
-    (media) => media.type !== 'YOUTUBE_VIDEO' || extractYouTubeVideoId(media.url) !== null,
-    { message: 'Invalid YouTube video URL', path: ['url'] },
-  );
+  .refine((media) => media.type !== 'YOUTUBE_VIDEO' || extractYouTubeVideoId(media.url) !== null, {
+    message: 'Invalid YouTube video URL',
+    path: ['url'],
+  });
 
 export const productVariantInputSchema = z.object({
   id: z.string().trim().min(1).optional(),

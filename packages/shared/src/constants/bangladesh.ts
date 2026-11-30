@@ -1,6 +1,4 @@
-/**
- * Bangladesh administrative geography (8 Divisions, 64 Districts) and phone/delivery helpers.
- */
+// Bangladesh administrative geography (8 Divisions, 64 Districts) and phone/delivery helpers.
 
 export const BD_DIVISIONS = [
   'Dhaka',
@@ -85,21 +83,17 @@ export const ALL_BD_DISTRICTS: readonly string[] = BD_DIVISIONS.flatMap(
   (division) => BD_DISTRICTS_BY_DIVISION[division],
 );
 
-/** Standard 11-digit Bangladesh mobile number (e.g., 01712345678). */
+// Standard 11-digit Bangladesh mobile number (e.g., 01712345678).
 export const BD_PHONE_REGEX = /^01[3-9]\d{8}$/;
 
 export type DeliveryZone = 'INSIDE_DHAKA' | 'OUTSIDE_DHAKA';
 
-/**
- * Determines the 2-tier shipping zone from the selected Bangladesh district.
- */
+// Determines the 2-tier shipping zone from the selected Bangladesh district.
 export function getDeliveryZoneForDistrict(district: string): DeliveryZone {
   return district.trim().toLowerCase() === 'dhaka' ? 'INSIDE_DHAKA' : 'OUTSIDE_DHAKA';
 }
 
-/**
- * Validates that a district belongs to the specified Bangladesh division.
- */
+// Validates that a district belongs to the specified Bangladesh division.
 export function isValidDistrictForDivision(division: BdDivision, district: string): boolean {
   return BD_DISTRICTS_BY_DIVISION[division].includes(district);
 }
