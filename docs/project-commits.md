@@ -34,7 +34,7 @@
 - [x] **Batch 1.2.B — Auth, RBAC & Security Middleware**
   - **Commit:** `feat(api): implement JWT cookie auth, Google OAuth, password reset, and RBAC`
   - **Scope:** `bcrypt` (cost 12), `HTTP-only`/`SameSite=Lax` access & refresh cookies, Google OAuth 2.0, SHA-256 30m reset token, `requireAuth` / `requireAdmin`, rate limiting on `/auth/*`.
-- [ ] **Batch 1.2.C — Catalog, Variants & Media Validation**
+- [x] **Batch 1.2.C — Catalog, Variants & Media Validation**
   - **Commit:** `feat(api): add product/variant CRUD, stock movements, and Cloudinary/YouTube media validation`
   - **Scope:** Product/variant endpoints, slug/filter/search/pagination, Cloudinary signed upload signature, external HTTPS image & YouTube `videoId` validation.
 - [ ] **Batch 1.2.D — COD Orders & Atomic Stock**

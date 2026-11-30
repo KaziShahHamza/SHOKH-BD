@@ -19,6 +19,10 @@ import {
   NotFoundError,
 } from './repositories';
 import { createAuthRouter } from './routes/auth.routes';
+import {
+  createAdminProductRouter,
+  createPublicProductRouter,
+} from './routes/product.routes';
 import { AppError } from './utils/http-error';
 
 // Ensures a MongoDB connection is established before DB-backed routes execute.
@@ -65,6 +69,8 @@ export function createApp() {
   });
 
   app.use('/api/auth', ensureDatabase, createAuthRouter());
+  app.use('/api/products', ensureDatabase, createPublicProductRouter());
+  app.use('/api/admin', ensureDatabase, createAdminProductRouter());
 
   // Fallback 404 handler for unmatched API routes.
   app.use((_req: Request, res: Response) => {
