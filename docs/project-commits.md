@@ -84,7 +84,7 @@
 - [x] **Batch 1.4.A — Protected Admin Shell & Dashboard**
   - **Commit:** `feat(admin): add protected admin layout, KPI cards, charts, and low-stock alerts`
   - **Scope:** `ADMIN` route guard, collapsible sidebar (desktop) / drawer (mobile), date-range filter, KPIs, revenue/sales trend, COD cash flow, top 5 products, low-stock quick restock.
-- [ ] **Batch 1.4.B — Product, Variant & Media Manager**
+- [x] **Batch 1.4.B — Product, Variant & Media Manager**
   - **Commit:** `feat(admin): build product/variant CRUD with Cloudinary upload and YouTube URL manager`
   - **Scope:** `/admin/products` table, Create/Edit form, drag-and-drop Cloudinary + external URL + YouTube URL preview, variant/SKU builder, specs builder.
 - [ ] **Batch 1.4.C — Order Manager, Customers & Settings + Chrome E2E**
