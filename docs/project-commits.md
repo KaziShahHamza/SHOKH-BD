@@ -87,7 +87,7 @@
 - [x] **Batch 1.4.B — Product, Variant & Media Manager**
   - **Commit:** `feat(admin): build product/variant CRUD with Cloudinary upload and YouTube URL manager`
   - **Scope:** `/admin/products` table, Create/Edit form, drag-and-drop Cloudinary + external URL + YouTube URL preview, variant/SKU builder, specs builder.
-- [ ] **Batch 1.4.C — Order Manager, Customers & Settings + Chrome E2E**
+- [x] **Batch 1.4.C — Order Manager, Customers & Settings + Chrome E2E**
   - **Commit 1:** `feat(admin): add order pipeline, printable COD slip, customer risk flag, and settings`
   - **Commit 2:** `test(e2e): verify admin RBAC, product CRUD, and order status transitions in Chrome`
   - **Verify:** **Run PR #4 Gate (`security-audit` + `chrome-e2e-qa` + `code-review`) & Merge + Tag `v0.7.0-admin`**.
