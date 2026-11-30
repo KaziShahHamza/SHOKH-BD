@@ -53,7 +53,7 @@
 ### Milestone 1.3 — Storefront UI
 **Branch:** `feat/storefront` | **PR:** #3 | **Tag:** `v0.5.0-storefront`
 
-- [ ] **Batch 1.3.A — Global Shell, Theme & Cart Drawer**
+- [x] **Batch 1.3.A — Global Shell, Theme & Cart Drawer**
   - **Commit:** `feat(web): add Minimal Luxe layout shell, navbar, footer, and cart drawer`
   - **Scope:** Announcement bar, Navbar (`Watches`, `Glasses`, `T-Shirts`, `Gifts`), Account dropdown, Footer, slide-over Cart Drawer (`localStorage` + API sync), API client.
 - [ ] **Batch 1.3.B — Home & Shop/Category Pages**
