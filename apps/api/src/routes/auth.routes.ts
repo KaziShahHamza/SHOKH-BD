@@ -4,13 +4,17 @@
 import { Router } from 'express';
 import {
   addressSchema,
+  BD_DIVISIONS,
+  bdPhoneSchema,
   forgotPasswordSchema,
   googleAuthSchema,
+  isValidDistrictForDivision,
   loginSchema,
   resetPasswordSchema,
   signupSchema,
   updateProfileSchema,
 } from '@shokh/shared';
+import { z } from 'zod';
 import {
   createAddressHandler,
   deleteAddressHandler,
@@ -33,7 +37,26 @@ import {
 } from '../middleware/rate-limit.middleware';
 import { validateBody } from '../middleware/validate.middleware';
 
-const partialAddressSchema = addressSchema.innerType().partial();
+const partialAddressSchema = z
+  .object({
+    label: z.string().trim().min(1).max(30).optional(),
+    recipientName: z.string().trim().min(2).max(80).optional(),
+    phone: bdPhoneSchema.optional(),
+    division: z.enum(BD_DIVISIONS).optional(),
+    district: z.string().trim().min(1).optional(),
+    addressLine: z.string().trim().min(5).max(300).optional(),
+    isDefault: z.boolean().optional(),
+  })
+  .refine(
+    (data) =>
+      !data.division ||
+      !data.district ||
+      isValidDistrictForDivision(data.division, data.district),
+    {
+      message: 'Selected district does not belong to the chosen division',
+      path: ['district'],
+    },
+  );
 
 // Creates and returns the configured `/api/auth` Express router.
 export function createAuthRouter(): Router {

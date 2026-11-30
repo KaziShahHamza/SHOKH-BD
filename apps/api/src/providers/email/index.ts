@@ -7,8 +7,11 @@ import type { IEmailProvider } from './email.provider.interface';
 import { ResendEmailProvider } from './resend-email.provider';
 import { SmtpEmailProvider } from './smtp-email.provider';
 
+export * from './console-email.provider';
 export * from './email.provider.interface';
 export * from './email.templates';
+export * from './resend-email.provider';
+export * from './smtp-email.provider';
 
 function createEmailProvider(): IEmailProvider {
   if (env.EMAIL_PROVIDER === 'smtp') {
