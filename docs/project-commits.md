@@ -53,20 +53,26 @@
 ### Milestone 1.3 — Storefront UI
 **Branch:** `feat/storefront` | **PR:** #3 | **Tag:** `v0.5.0-storefront`
 
-- [ ] **Batch 1.3.A — Global Shell, Theme & Cart Drawer**
+- [x] **Batch 1.3.A — Global Shell, Theme & Cart Drawer**
   - **Commit:** `feat(web): add Minimal Luxe layout shell, navbar, footer, and cart drawer`
   - **Scope:** Announcement bar, Navbar (`Watches`, `Glasses`, `T-Shirts`, `Gifts`), Account dropdown, Footer, slide-over Cart Drawer (`localStorage` + API sync), API client.
-- [ ] **Batch 1.3.B — Home & Shop/Category Pages**
+- [x] **Batch 1.3.B — Home & Shop/Category Pages**
   - **Commit:** `feat(web): implement Home page and Shop/Category catalog with filters`
   - **Scope:** Hero, category highlights, featured products, `/shop` & `/category/[slug]` filters (category, price, in-stock, sort) matching Desktop `1440px` & Mobile `390px` SVGs.
-- [ ] **Batch 1.3.C — Product Detail Page (PDP)**
+- [x] **Batch 1.3.C — Product Detail Page (PDP)**
   - **Commit:** `feat(web): build PDP with bottom thumbs, color-slide gallery, zoom modal, and specs tabs`
   - **Scope:** `/product/[slug]` with thumbnails below main image, color-swatch-to-image sliding, Image Lightbox & Zoom Modal (`03c`), YouTube lite-embed facade, and StarTech-style Specifications/Description tabs.
-- [ ] **Batch 1.3.D — Checkout & Order Tracking**
+- [x] **Batch 1.3.D — Checkout & Order Tracking**
   - **Commit:** `feat(web): implement guest/user COD checkout and order tracking timeline`
   - **Scope:** `/checkout` (cascading Division → District, BD phone `01XXXXXXXXX`, live Dhaka/Outside-Dhaka fee), `/order/[orderNumber]` visual timeline, `/track-order` guest lookup.
-- [ ] **Batch 1.3.E — Auth & Account Pages + Chrome E2E**
-  - **Commit 1:** `feat(web): add login, signup, forgot/reset password, and customer account pages`
+- [x] **Batch 1.3.E — Auth & Account Pages**
+  - **Commit:** `feat(web): add login, signup, forgot/reset password, and customer account pages`
+  - **Scope:** `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/account/orders`, `/account/addresses`, `/account/profile` (plus `/cart` full-page bag view).
+- [x] **Batch 1.3.F — Minimal Luxe Motion & Hero Auto-Slide**
+  - **Commit:** `feat(web): add Framer Motion page/grid transitions and smooth hero auto-slide`
+  - **Scope:** Fix HeroSlider auto-advance & animated progress bar, add `AnimatePresence` slide transitions, subtle `150ms–250ms` section reveals, staggered product grids, and micro-interactions.
+- [x] **Batch 1.3.G — Demo Seed Data & Chrome E2E**
+  - **Commit 1:** `chore(api): add idempotent seed script for demo products, admin, and orders`
   - **Commit 2:** `test(e2e): verify storefront, PDP, checkout, and auth flows in Chrome (1440px & 390px)`
   - **Verify:** **Run PR #3 Gate (`security-audit` + `chrome-e2e-qa` + `code-review`) & Merge + Tag `v0.5.0-storefront`**.
 
