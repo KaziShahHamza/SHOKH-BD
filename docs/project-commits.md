@@ -31,7 +31,7 @@
 - [x] **Batch 1.2.A — MongoDB Connection & Repository Interfaces**
   - **Commit:** `feat(api): add MongoDB Atlas connection, schemas, and repository interfaces`
   - **Scope:** Mongoose models (`users`, `products`, `product_variants`, `orders`, `stock_movements`, `store_settings`) + `IUserRepository`, `IProductRepository`, `IOrderRepository`, `IAnalyticsRepository` + Mongo implementations (opaque `string` IDs).
-- [ ] **Batch 1.2.B — Auth, RBAC & Security Middleware**
+- [x] **Batch 1.2.B — Auth, RBAC & Security Middleware**
   - **Commit:** `feat(api): implement JWT cookie auth, Google OAuth, password reset, and RBAC`
   - **Scope:** `bcrypt` (cost 12), `HTTP-only`/`SameSite=Lax` access & refresh cookies, Google OAuth 2.0, SHA-256 30m reset token, `requireAuth` / `requireAdmin`, rate limiting on `/auth/*`.
 - [ ] **Batch 1.2.C — Catalog, Variants & Media Validation**
