@@ -97,7 +97,7 @@
 ### Milestone 1.5 — QA, Testing & Launch
 **Branch:** `chore/launch-mvp` | **PR:** #5 | **Tag:** `v1.0.0-mvp`
 
-- [ ] **Batch 1.5.A — Full E2E, Security & Launch Config**
+- [x] **Batch 1.5.A — Full E2E, Security & Launch Config**
   - **Commit 1:** `test: add full-stack E2E, concurrency, and security regression suite`
   - **Commit 2:** `chore: configure Vercel deployments, Hostinger DNS notes, and release docs`
   - **Verify:** **Run PR #5 Gate (Full `security-audit` + `chrome-e2e-qa` + `code-review`) & Merge + Tag `v1.0.0-mvp`**.
