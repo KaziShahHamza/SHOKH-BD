@@ -5,6 +5,7 @@
 'use client';
 
 import { CATEGORY_LABELS, PRODUCT_CATEGORIES } from '@shokh/shared';
+import { motion } from 'framer-motion';
 import { Menu, Search, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -57,13 +58,20 @@ export function Navbar() {
               <Link
                 key={category}
                 href={href}
-                className={`text-[13px] transition-colors duration-fast ${
+                className={`relative py-1 text-[13px] transition-colors duration-fast ${
                   isActive
                     ? 'font-medium text-text-primary'
                     : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {CATEGORY_LABELS[category]}
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-category-underline"
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-accent-gold"
+                  />
+                )}
               </Link>
             );
           })}
