@@ -81,7 +81,7 @@
 ### Milestone 1.4 — Admin Panel UI
 **Branch:** `feat/admin-panel` | **PR:** #4 | **Tag:** `v0.7.0-admin`
 
-- [ ] **Batch 1.4.A — Protected Admin Shell & Dashboard**
+- [x] **Batch 1.4.A — Protected Admin Shell & Dashboard**
   - **Commit:** `feat(admin): add protected admin layout, KPI cards, charts, and low-stock alerts`
   - **Scope:** `ADMIN` route guard, collapsible sidebar (desktop) / drawer (mobile), date-range filter, KPIs, revenue/sales trend, COD cash flow, top 5 products, low-stock quick restock.
 - [ ] **Batch 1.4.B — Product, Variant & Media Manager**
