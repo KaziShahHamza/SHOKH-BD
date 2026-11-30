@@ -1,5 +1,4 @@
 // Zod request validation middleware for body, query, and route parameters.
-
 // Rejects malformed inputs with 400 Bad Request and structured field errors.
 
 import type { NextFunction, Request, Response } from 'express';

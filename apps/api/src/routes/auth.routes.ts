@@ -1,5 +1,4 @@
 // Express router for `/api/auth` endpoints.
-
 // Applies rate limiting, Zod schema validation, and requireAuth guards.
 
 import { Router } from 'express';

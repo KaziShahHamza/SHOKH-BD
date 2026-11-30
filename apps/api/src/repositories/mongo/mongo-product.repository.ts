@@ -1,5 +1,4 @@
 // MongoDB implementation of IProductRepository using Mongoose models.
-
 // Manages catalog products and delegates variant/stock ops to product-variant.helper.
 
 import type {

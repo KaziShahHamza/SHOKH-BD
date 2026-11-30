@@ -1,5 +1,4 @@
 // Persistence helpers for ProductVariant and StockMovement MongoDB records.
-
 // Keeps MongoProductRepository concise and under the 300-line file limit.
 
 import type { ProductVariant, StockMovement } from '@shokh/shared';

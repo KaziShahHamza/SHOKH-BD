@@ -1,5 +1,4 @@
 // Mongoose schema and model for the `phone_flags` collection.
-
 // Tracks admin COD risk flags for customer phone numbers.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';

@@ -1,5 +1,4 @@
 // Cryptographic, JWT, and HTTP-only cookie helpers for authentication.
-
 // Uses bcryptjs (cost 12), SHA-256 token hashing, and SameSite=Lax cookies.
 
 import crypto from 'node:crypto';

@@ -1,5 +1,4 @@
 // Mongoose schema and model for the `products` collection.
-
 // Stores catalog metadata, media assets, category specs, and denormalized stock.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';

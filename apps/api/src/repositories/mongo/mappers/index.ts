@@ -1,5 +1,4 @@
 // Barrel export for all MongoDB-to-domain mappers.
-
 // Preserves a single import path (`./mappers`) for Mongo repositories.
 
 export * from './common.mapper';

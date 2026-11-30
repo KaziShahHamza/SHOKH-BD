@@ -1,5 +1,4 @@
 // Repository interface for catalog products, variants, and inventory stock movements.
-
 // Abstracts all catalog persistence and stock recalculations behind opaque string IDs.
 
 import type {

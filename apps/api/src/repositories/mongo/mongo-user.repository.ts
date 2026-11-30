@@ -1,5 +1,4 @@
 // MongoDB implementation of IUserRepository using Mongoose models.
-
 // Handles user persistence, saved BD addresses, and hashed auth tokens.
 
 import type { Address } from '@shokh/shared';

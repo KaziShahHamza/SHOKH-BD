@@ -1,5 +1,4 @@
 // Shared conversion helpers for MongoDB repository mappers.
-
 // Normalizes ObjectIds, Mongoose Maps, and Dates into opaque primitives.
 
 import mongoose from 'mongoose';

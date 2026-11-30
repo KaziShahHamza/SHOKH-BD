@@ -1,5 +1,4 @@
 // Mongoose schema and model for the `users` collection.
-
 // Supports email/password accounts, Google OAuth accounts, and role-based access.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';

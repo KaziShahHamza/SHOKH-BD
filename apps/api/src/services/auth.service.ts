@@ -1,5 +1,4 @@
 // Authentication, Google OAuth, password reset, and user address service.
-
 // Enforces Repository Pattern via IUserRepository with zero direct DB imports.
 
 import type {

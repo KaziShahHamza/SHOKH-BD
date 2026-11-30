@@ -1,5 +1,4 @@
 // Validates and exports runtime environment configuration for the SHOKH API.
-
 // Uses Zod to fail fast on invalid configuration values.
 
 import 'dotenv/config';

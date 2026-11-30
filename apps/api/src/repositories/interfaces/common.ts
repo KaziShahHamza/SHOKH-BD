@@ -1,5 +1,4 @@
 // Shared pagination and query types used across all repository interfaces.
-
 // Ensures consistent paging contracts between MongoDB and future SQL repositories.
 
 export interface PaginationParams {

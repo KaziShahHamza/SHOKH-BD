@@ -1,5 +1,4 @@
 // MongoDB implementation of IOrderRepository using Mongoose transactions.
-
 // Guarantees atomic stock deduction on order placement and restoration on cancel.
 
 import type {

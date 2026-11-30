@@ -1,5 +1,4 @@
 // Configures and exports the Express application instance for SHOKH API.
-
 // Includes security headers, strict CORS, JSON/cookie parsing, and API routes.
 
 import cookieParser from 'cookie-parser';

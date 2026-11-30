@@ -1,5 +1,4 @@
 // Barrel export for all Mongoose models used by MongoDB repository implementations.
-
 // Repositories import from here so services and controllers remain DB-agnostic.
 
 export * from './address.model';

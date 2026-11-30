@@ -1,5 +1,4 @@
 // MongoDB implementation of IAnalyticsRepository using Mongoose aggregation pipelines.
-
 // Isolates all dashboard KPIs, revenue charts, and low-stock queries from services.
 
 import type { ProductVariant } from '@shokh/shared';

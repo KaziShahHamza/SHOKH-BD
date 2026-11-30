@@ -1,5 +1,4 @@
 // Mongoose schema and model for the `store_settings` collection.
-
 // Persists singleton storefront configuration such as BD shipping rates and announcements.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';

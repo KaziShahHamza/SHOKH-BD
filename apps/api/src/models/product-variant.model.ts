@@ -1,5 +1,4 @@
 // Mongoose schema and model for the `product_variants` collection.
-
 // Tracks SKU-level attributes, optional price overrides, and atomic stock counts.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';

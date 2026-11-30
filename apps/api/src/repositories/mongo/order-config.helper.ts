@@ -1,5 +1,4 @@
 // Persistence helpers for StoreSettings and COD PhoneFlag records.
-
 // Keeps MongoOrderRepository focused on transactional order lifecycle logic.
 
 import type { PhoneFlag, StoreSettings } from '@shokh/shared';

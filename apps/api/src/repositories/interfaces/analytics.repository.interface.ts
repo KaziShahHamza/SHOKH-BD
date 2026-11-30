@@ -1,5 +1,4 @@
 // Repository interface for Admin dashboard KPIs, revenue series, and low-stock alerts.
-
 // Keeps MongoDB aggregation pipelines isolated for future SQL GROUP BY migration.
 
 import type { ProductCategory, ProductVariant } from '@shokh/shared';

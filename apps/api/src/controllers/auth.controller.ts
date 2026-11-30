@@ -1,5 +1,4 @@
 // Express HTTP controller for authentication, profile, and saved BD address endpoints.
-
 // Delegates all business logic to AuthService and manages HTTP-only auth cookies.
 
 import type { NextFunction, Request, Response } from 'express';

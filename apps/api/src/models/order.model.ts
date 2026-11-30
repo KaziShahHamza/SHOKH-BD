@@ -1,5 +1,4 @@
 // Mongoose schema and model for the `orders` collection.
-
 // Captures guest and logged-in COD orders, item snapshots, and status audit history.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';

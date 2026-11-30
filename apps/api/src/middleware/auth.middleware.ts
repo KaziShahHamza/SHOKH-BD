@@ -1,5 +1,4 @@
 // Authentication and role-based access control (RBAC) Express middleware.
-
 // Extracts JWT access tokens from HTTP-only cookies or Bearer headers.
 
 import type { NextFunction, Request, Response } from 'express';
