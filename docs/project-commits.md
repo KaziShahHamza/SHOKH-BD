@@ -59,7 +59,7 @@
 - [x] **Batch 1.3.B — Home & Shop/Category Pages**
   - **Commit:** `feat(web): implement Home page and Shop/Category catalog with filters`
   - **Scope:** Hero, category highlights, featured products, `/shop` & `/category/[slug]` filters (category, price, in-stock, sort) matching Desktop `1440px` & Mobile `390px` SVGs.
-- [ ] **Batch 1.3.C — Product Detail Page (PDP)**
+- [x] **Batch 1.3.C — Product Detail Page (PDP)**
   - **Commit:** `feat(web): build PDP with bottom thumbs, color-slide gallery, zoom modal, and specs tabs`
   - **Scope:** `/product/[slug]` with thumbnails below main image, color-swatch-to-image sliding, Image Lightbox & Zoom Modal (`03c`), YouTube lite-embed facade, and StarTech-style Specifications/Description tabs.
 - [ ] **Batch 1.3.D — Checkout & Order Tracking**
