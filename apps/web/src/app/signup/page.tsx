@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { AuthCard } from '@/components/auth/AuthCard';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { useAuth } from '@/context/AuthContext';
 import { api, ApiError } from '@/lib/api';
 
@@ -168,6 +169,15 @@ export default function SignupPage() {
           {isSubmitting ? 'Creating Account...' : 'Create Account →'}
         </button>
       </form>
+
+      <GoogleSignInButton
+        text="signup_with"
+        onSuccess={(signedUpUser) => {
+          setUser(signedUpUser);
+          router.push('/account/orders');
+        }}
+        onError={setErrorMessage}
+      />
     </AuthCard>
   );
 }

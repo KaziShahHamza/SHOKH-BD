@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useState, type FormEvent } from 'react';
 import { AuthCard } from '@/components/auth/AuthCard';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { useAuth } from '@/context/AuthContext';
 import { api, ApiError } from '@/lib/api';
 
@@ -35,6 +36,18 @@ function LoginForm() {
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const completeSignIn = (loggedInUser: User) => {
+    setUser(loggedInUser);
+    const nextPath = getSafeNextPath(searchParams.get('next'));
+    if (nextPath) {
+      router.push(nextPath);
+    } else if (loggedInUser.role === 'ADMIN') {
+      router.push('/admin');
+    } else {
+      router.push('/account/orders');
+    }
+  };
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setErrorMessage('');
@@ -50,15 +63,7 @@ function LoginForm() {
     setIsSubmitting(true);
     try {
       const data = await api.post<{ user: User }>('/auth/login', parsed.data);
-      setUser(data.user);
-      const nextPath = getSafeNextPath(searchParams.get('next'));
-      if (nextPath) {
-        router.push(nextPath);
-      } else if (data.user.role === 'ADMIN') {
-        router.push('/admin');
-      } else {
-        router.push('/account/orders');
-      }
+      completeSignIn(data.user);
     } catch (error) {
       if (error instanceof ApiError) {
         setErrorMessage(error.message);
@@ -161,6 +166,12 @@ function LoginForm() {
           {isSubmitting ? 'Signing In...' : 'Sign In →'}
         </button>
       </form>
+
+      <GoogleSignInButton
+        text="continue_with"
+        onSuccess={completeSignIn}
+        onError={setErrorMessage}
+      />
     </AuthCard>
   );
 }
