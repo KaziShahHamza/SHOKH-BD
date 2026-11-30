@@ -53,10 +53,10 @@ export const productMediaSchema = z
     isPrimary: z.boolean().default(false),
     sortOrder: z.number().int().min(0).max(100).default(0),
   })
-  .refine(
-    (media) => media.type !== 'YOUTUBE_VIDEO' || extractYouTubeVideoId(media.url) !== null,
-    { message: 'Invalid YouTube video URL', path: ['url'] },
-  );
+  .refine((media) => media.type !== 'YOUTUBE_VIDEO' || extractYouTubeVideoId(media.url) !== null, {
+    message: 'Invalid YouTube video URL',
+    path: ['url'],
+  });
 
 export const productVariantInputSchema = z.object({
   id: z.string().trim().min(1).optional(),
