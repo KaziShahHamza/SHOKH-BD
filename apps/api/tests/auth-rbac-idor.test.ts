@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { after, before, describe, it } from 'node:test';
+import mongoose from 'mongoose';
 import { createOrderSchema } from '@shokh/shared';
 import { createApp } from '../src/app';
 import { ConsoleEmailProvider } from '../src/providers/email';
@@ -40,6 +41,7 @@ describe('Auth, RBAC, IDOR, NoSQLi & Media Validation', () => {
     await new Promise<void>((resolve, reject) => {
       server.close((err) => (err ? reject(err) : resolve()));
     });
+    await mongoose.disconnect().catch(() => undefined);
   });
 
   // --- HTTP RBAC & NoSQLi Boundary Tests ---
