@@ -65,7 +65,7 @@
 - [x] **Batch 1.3.D — Checkout & Order Tracking**
   - **Commit:** `feat(web): implement guest/user COD checkout and order tracking timeline`
   - **Scope:** `/checkout` (cascading Division → District, BD phone `01XXXXXXXXX`, live Dhaka/Outside-Dhaka fee), `/order/[orderNumber]` visual timeline, `/track-order` guest lookup.
-- [ ] **Batch 1.3.E — Auth & Account Pages**
+- [x] **Batch 1.3.E — Auth & Account Pages**
   - **Commit:** `feat(web): add login, signup, forgot/reset password, and customer account pages`
   - **Scope:** `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/account/orders`, `/account/addresses`, `/account/profile` (plus `/cart` full-page bag view).
 - [ ] **Batch 1.3.F — Minimal Luxe Motion & Hero Auto-Slide**
