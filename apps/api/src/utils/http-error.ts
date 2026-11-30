@@ -1,7 +1,6 @@
-/**
- * HTTP error classes for clean service-to-controller error propagation.
- * Mapped to JSON responses in the centralized Express error middleware.
- */
+// HTTP error classes for clean service-to-controller error propagation.
+
+// Mapped to JSON responses in the centralized Express error middleware.
 
 export class AppError extends Error {
   readonly statusCode: number;

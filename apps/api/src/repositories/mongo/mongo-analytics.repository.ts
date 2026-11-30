@@ -1,7 +1,6 @@
-/**
- * MongoDB implementation of IAnalyticsRepository using Mongoose aggregation pipelines.
- * Isolates all dashboard KPIs, revenue charts, and low-stock queries from services.
- */
+// MongoDB implementation of IAnalyticsRepository using Mongoose aggregation pipelines.
+
+// Isolates all dashboard KPIs, revenue charts, and low-stock queries from services.
 
 import type { ProductVariant } from '@shokh/shared';
 import { OrderModel, ProductVariantModel } from '../../models';
@@ -15,9 +14,7 @@ import type {
 } from '../interfaces/analytics.repository.interface';
 import { mapProductVariant } from './mappers';
 
-/**
- * Mongoose-backed implementation of IAnalyticsRepository.
- */
+// Mongoose-backed implementation of IAnalyticsRepository.
 export class MongoAnalyticsRepository implements IAnalyticsRepository {
   async getDashboardSummary(
     fromDate: Date,

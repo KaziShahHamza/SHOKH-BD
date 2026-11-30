@@ -1,7 +1,6 @@
-/**
- * MongoDB implementation of IProductRepository using Mongoose models.
- * Manages catalog products and delegates variant/stock ops to product-variant.helper.
- */
+// MongoDB implementation of IProductRepository using Mongoose models.
+
+// Manages catalog products and delegates variant/stock ops to product-variant.helper.
 
 import type {
   Product,
@@ -44,9 +43,7 @@ function isDuplicateKeyError(error: unknown): boolean {
   );
 }
 
-/**
- * Mongoose-backed implementation of IProductRepository.
- */
+// Mongoose-backed implementation of IProductRepository.
 
 export class MongoProductRepository implements IProductRepository {
   // --- Product Queries ---

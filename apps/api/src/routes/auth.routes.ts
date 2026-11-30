@@ -1,7 +1,6 @@
-/**
- * Express router for `/api/auth` endpoints.
- * Applies rate limiting, Zod schema validation, and requireAuth guards.
- */
+// Express router for `/api/auth` endpoints.
+
+// Applies rate limiting, Zod schema validation, and requireAuth guards.
 
 import { Router } from 'express';
 import {
@@ -37,9 +36,7 @@ import { validateBody } from '../middleware/validate.middleware';
 
 const partialAddressSchema = addressSchema.innerType().partial();
 
-/**
- * Creates and returns the configured `/api/auth` Express router.
- */
+// Creates and returns the configured `/api/auth` Express router.
 export function createAuthRouter(): Router {
   const router = Router();
 

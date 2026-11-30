@@ -1,7 +1,6 @@
-/**
- * Root Next.js App Router layout for SHOKH.
- * Loads Inter & JetBrains Mono fonts and applies Minimal Luxe canvas defaults.
- */
+// Root Next.js App Router layout for SHOKH.
+// Loads Inter & JetBrains Mono fonts and applies Minimal Luxe canvas defaults.
+
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
@@ -25,9 +24,7 @@ export const metadata: Metadata = {
     'Minimalist luxury essentials crafted for Bangladesh. Nationwide Cash on Delivery.',
 };
 
-/**
- * Wraps all storefront and admin pages with typography variables and base canvas styles.
- */
+// Wraps all storefront and admin pages with typography variables and base canvas styles.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>

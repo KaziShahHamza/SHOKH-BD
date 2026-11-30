@@ -1,7 +1,6 @@
-/**
- * Mongoose schema and model for the `products` collection.
- * Stores catalog metadata, media assets, category specs, and denormalized stock.
- */
+// Mongoose schema and model for the `products` collection.
+
+// Stores catalog metadata, media assets, category specs, and denormalized stock.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';
 import { PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '@shokh/shared';

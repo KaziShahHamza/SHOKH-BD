@@ -1,7 +1,6 @@
-/**
- * Validates and exports runtime environment configuration for the SHOKH API.
- * Uses Zod to fail fast on invalid configuration values.
- */
+// Validates and exports runtime environment configuration for the SHOKH API.
+
+// Uses Zod to fail fast on invalid configuration values.
 
 import 'dotenv/config';
 import { z } from 'zod';
@@ -60,7 +59,7 @@ const envSchema = z
 
 // --- Loader & Export ---
 
-/** Parses process.env once at startup and returns typed configuration. */
+// Parses process.env once at startup and returns typed configuration.
 
 function loadEnv() {
   const parsed = envSchema.safeParse(process.env);

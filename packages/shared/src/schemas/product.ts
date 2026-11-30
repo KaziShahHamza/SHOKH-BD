@@ -4,9 +4,7 @@ import { PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '../constants/store';
 const YOUTUBE_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be']);
 const YOUTUBE_ID_REGEX = /^[A-Za-z0-9_-]{11}$/;
 
-/**
- * Extracts and validates an 11-character YouTube video ID from standard, short, or Shorts URLs.
- */
+// Extracts and validates an 11-character YouTube video ID from standard, short, or Shorts URLs.
 export function extractYouTubeVideoId(rawUrl: string): string | null {
   try {
     const url = new URL(rawUrl.trim());

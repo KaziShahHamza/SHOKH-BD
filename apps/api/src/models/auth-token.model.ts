@@ -1,7 +1,6 @@
-/**
- * Mongoose schema and model for the `auth_tokens` collection.
- * Stores SHA-256 hashed refresh and password-reset tokens with TTL auto-purge.
- */
+// Mongoose schema and model for the `auth_tokens` collection.
+
+// Stores SHA-256 hashed refresh and password-reset tokens with TTL auto-purge.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';
 

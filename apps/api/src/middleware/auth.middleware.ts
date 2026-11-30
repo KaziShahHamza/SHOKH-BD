@@ -1,7 +1,6 @@
-/**
- * Authentication and role-based access control (RBAC) Express middleware.
- * Extracts JWT access tokens from HTTP-only cookies or Bearer headers.
- */
+// Authentication and role-based access control (RBAC) Express middleware.
+
+// Extracts JWT access tokens from HTTP-only cookies or Bearer headers.
 
 import type { NextFunction, Request, Response } from 'express';
 import { ACCESS_COOKIE_NAME, verifyAccessToken } from '../utils/auth-crypto';
@@ -21,9 +20,7 @@ function extractAccessToken(req: Request): string | null {
   return null;
 }
 
-/**
- * Requires a valid JWT access token and populates `req.user`.
- */
+// Requires a valid JWT access token and populates `req.user`.
 export function requireAuth(
   req: Request,
   _res: Response,
@@ -44,9 +41,7 @@ export function requireAuth(
   }
 }
 
-/**
- * Attaches `req.user` when a valid access token is present, allowing guest access otherwise.
- */
+// Attaches `req.user` when a valid access token is present, allowing guest access otherwise.
 export function optionalAuth(
   req: Request,
   _res: Response,
@@ -67,9 +62,7 @@ export function optionalAuth(
   next();
 }
 
-/**
- * Enforces that the authenticated user has the `ADMIN` role.
- */
+// Enforces that the authenticated user has the `ADMIN` role.
 export function requireAdmin(
   req: Request,
   _res: Response,

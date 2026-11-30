@@ -1,7 +1,6 @@
-/**
- * Configures and exports the Express application instance for SHOKH API.
- * Includes security headers, strict CORS, JSON/cookie parsing, and API routes.
- */
+// Configures and exports the Express application instance for SHOKH API.
+
+// Includes security headers, strict CORS, JSON/cookie parsing, and API routes.
 
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -23,9 +22,7 @@ import {
 import { createAuthRouter } from './routes/auth.routes';
 import { AppError } from './utils/http-error';
 
-/**
- * Ensures a MongoDB connection is established before DB-backed routes execute.
- */
+// Ensures a MongoDB connection is established before DB-backed routes execute.
 async function ensureDatabase(
   _req: Request,
   _res: Response,
@@ -41,10 +38,8 @@ async function ensureDatabase(
   }
 }
 
-/**
- * Creates and configures the Express app without binding a port
- * so it can run both locally and as a Vercel serverless handler.
- */
+// Creates and configures the Express app without binding a port
+// so it can run both locally and as a Vercel serverless handler.
 export function createApp() {
   const app = express();
 
@@ -59,7 +54,7 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
-  /** Health check endpoint used by monitoring and Vercel deployments. */
+  // Health check endpoint used by monitoring and Vercel deployments.
   app.get('/api/health', (_req: Request, res: Response) => {
     res.status(200).json({
       status: 'ok',
@@ -72,12 +67,12 @@ export function createApp() {
 
   app.use('/api/auth', ensureDatabase, createAuthRouter());
 
-  /** Fallback 404 handler for unmatched API routes. */
+  // Fallback 404 handler for unmatched API routes.
   app.use((_req: Request, res: Response) => {
     res.status(404).json({ error: 'Not Found' });
   });
 
-  /** Centralized error handler preventing internal stack leaks in production. */
+  // Centralized error handler preventing internal stack leaks in production.
   app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof AppError) {
       res.status(err.statusCode).json({

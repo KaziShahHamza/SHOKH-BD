@@ -1,7 +1,6 @@
-/**
- * Mongoose schema and model for the `stock_movements` collection.
- * Provides an immutable audit trail for every inventory change.
- */
+// Mongoose schema and model for the `stock_movements` collection.
+
+// Provides an immutable audit trail for every inventory change.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';
 import { STOCK_MOVEMENT_REASONS } from '@shokh/shared';

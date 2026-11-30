@@ -1,7 +1,6 @@
-/**
- * Typed domain and repository error classes shared across repository implementations.
- * Keeps database-specific error codes isolated from services and HTTP controllers.
- */
+// Typed domain and repository error classes shared across repository implementations.
+
+// Keeps database-specific error codes isolated from services and HTTP controllers.
 
 export class RepositoryError extends Error {
   constructor(message: string) {

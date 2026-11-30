@@ -1,7 +1,6 @@
-/**
- * Authentication, Google OAuth, password reset, and user address service.
- * Enforces Repository Pattern via IUserRepository with zero direct DB imports.
- */
+// Authentication, Google OAuth, password reset, and user address service.
+
+// Enforces Repository Pattern via IUserRepository with zero direct DB imports.
 
 import type {
   Address,
@@ -61,9 +60,7 @@ function toPublicUser(record: UserAuthRecord): User {
   };
 }
 
-/**
- * Business logic for authentication, session rotation, and saved BD addresses.
- */
+// Business logic for authentication, session rotation, and saved BD addresses.
 export class AuthService {
   private readonly googleClient: OAuth2Client | null;
 

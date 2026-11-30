@@ -1,12 +1,9 @@
-/**
- * Temporary Minimal Luxe landing page verifying Next.js, Tailwind tokens, and @shokh/shared.
- * Will be replaced by the full storefront home page in Milestone 1.3.
- */
+// Temporary Minimal Luxe landing page verifying Next.js, Tailwind tokens, and @shokh/shared.
+// Will be replaced by the full storefront home page in Milestone 1.3.
+
 import { CATEGORY_LABELS, PRODUCT_CATEGORIES } from '@shokh/shared';
 
-/**
- * Renders the Milestone 1.1 bootstrap verification view.
- */
+// Renders the Milestone 1.1 bootstrap verification view.
 export default function HomePage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-container flex-col items-center justify-center px-6 py-16 text-center">

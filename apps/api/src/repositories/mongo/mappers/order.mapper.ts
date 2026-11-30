@@ -1,7 +1,6 @@
-/**
- * Domain mappers for Order, StoreSettings, and PhoneFlag Mongoose documents.
- * Normalizes nested order snapshots and status history into opaque string IDs.
- */
+// Domain mappers for Order, StoreSettings, and PhoneFlag Mongoose documents.
+
+// Normalizes nested order snapshots and status history into opaque string IDs.
 
 import type {
   Order,

@@ -1,7 +1,6 @@
-/**
- * Express HTTP controller for authentication, profile, and saved BD address endpoints.
- * Delegates all business logic to AuthService and manages HTTP-only auth cookies.
- */
+// Express HTTP controller for authentication, profile, and saved BD address endpoints.
+
+// Delegates all business logic to AuthService and manages HTTP-only auth cookies.
 
 import type { NextFunction, Request, Response } from 'express';
 import { authService } from '../services/auth.service';
@@ -12,9 +11,7 @@ import {
 } from '../utils/auth-crypto';
 import { UnauthorizedError } from '../utils/http-error';
 
-/**
- * Handles customer signup and issues HTTP-only session cookies.
- */
+// Handles customer signup and issues HTTP-only session cookies.
 export async function signupHandler(
   req: Request,
   res: Response,
@@ -29,9 +26,7 @@ export async function signupHandler(
   }
 }
 
-/**
- * Handles email/password login and issues HTTP-only session cookies.
- */
+// Handles email/password login and issues HTTP-only session cookies.
 export async function loginHandler(
   req: Request,
   res: Response,
@@ -46,9 +41,7 @@ export async function loginHandler(
   }
 }
 
-/**
- * Handles Google OAuth ID token login/registration and issues session cookies.
- */
+// Handles Google OAuth ID token login/registration and issues session cookies.
 export async function googleAuthHandler(
   req: Request,
   res: Response,
@@ -63,9 +56,7 @@ export async function googleAuthHandler(
   }
 }
 
-/**
- * Rotates the refresh token cookie and issues a fresh access/refresh cookie pair.
- */
+// Rotates the refresh token cookie and issues a fresh access/refresh cookie pair.
 export async function refreshHandler(
   req: Request,
   res: Response,
@@ -87,9 +78,7 @@ export async function refreshHandler(
   }
 }
 
-/**
- * Revokes the active refresh token and clears authentication cookies.
- */
+// Revokes the active refresh token and clears authentication cookies.
 export async function logoutHandler(
   req: Request,
   res: Response,
@@ -107,9 +96,7 @@ export async function logoutHandler(
   }
 }
 
-/**
- * Initiates a password reset without revealing whether the email exists.
- */
+// Initiates a password reset without revealing whether the email exists.
 export async function forgotPasswordHandler(
   req: Request,
   res: Response,
@@ -126,9 +113,7 @@ export async function forgotPasswordHandler(
   }
 }
 
-/**
- * Completes password reset using the raw reset token and revokes active sessions.
- */
+// Completes password reset using the raw reset token and revokes active sessions.
 export async function resetPasswordHandler(
   req: Request,
   res: Response,
@@ -143,9 +128,7 @@ export async function resetPasswordHandler(
   }
 }
 
-/**
- * Returns the authenticated user's profile.
- */
+// Returns the authenticated user's profile.
 export async function getMeHandler(
   req: Request,
   res: Response,
@@ -159,9 +142,7 @@ export async function getMeHandler(
   }
 }
 
-/**
- * Updates the authenticated user's name or phone number.
- */
+// Updates the authenticated user's name or phone number.
 export async function updateMeHandler(
   req: Request,
   res: Response,
@@ -175,9 +156,7 @@ export async function updateMeHandler(
   }
 }
 
-/**
- * Lists all saved delivery addresses belonging to the authenticated user.
- */
+// Lists all saved delivery addresses belonging to the authenticated user.
 export async function listAddressesHandler(
   req: Request,
   res: Response,
@@ -191,9 +170,7 @@ export async function listAddressesHandler(
   }
 }
 
-/**
- * Creates a new saved Bangladesh delivery address for the authenticated user.
- */
+// Creates a new saved Bangladesh delivery address for the authenticated user.
 export async function createAddressHandler(
   req: Request,
   res: Response,
@@ -207,9 +184,7 @@ export async function createAddressHandler(
   }
 }
 
-/**
- * Updates an existing saved address owned by the authenticated user.
- */
+// Updates an existing saved address owned by the authenticated user.
 export async function updateAddressHandler(
   req: Request,
   res: Response,
@@ -227,9 +202,7 @@ export async function updateAddressHandler(
   }
 }
 
-/**
- * Deletes a saved address owned by the authenticated user.
- */
+// Deletes a saved address owned by the authenticated user.
 export async function deleteAddressHandler(
   req: Request,
   res: Response,

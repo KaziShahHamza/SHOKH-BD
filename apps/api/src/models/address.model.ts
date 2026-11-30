@@ -1,7 +1,6 @@
-/**
- * Mongoose schema and model for the `addresses` collection.
- * Stores saved Bangladesh delivery addresses for logged-in customers.
- */
+// Mongoose schema and model for the `addresses` collection.
+
+// Stores saved Bangladesh delivery addresses for logged-in customers.
 
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';
 import { BD_DIVISIONS } from '@shokh/shared';

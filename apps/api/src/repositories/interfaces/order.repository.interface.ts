@@ -1,7 +1,6 @@
-/**
- * Repository interface for orders, atomic COD stock updates, store settings, and phone flags.
- * Isolates transactional stock deduction/restoration from service business logic.
- */
+// Repository interface for orders, atomic COD stock updates, store settings, and phone flags.
+
+// Isolates transactional stock deduction/restoration from service business logic.
 
 import type {
   Order,

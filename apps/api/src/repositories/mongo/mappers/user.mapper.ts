@@ -1,7 +1,6 @@
-/**
- * Domain mappers for User, Address, and AuthToken Mongoose documents.
- * Strips Mongoose internals and exposes opaque string IDs.
- */
+// Domain mappers for User, Address, and AuthToken Mongoose documents.
+
+// Strips Mongoose internals and exposes opaque string IDs.
 
 import type { Address } from '@shokh/shared';
 import type {

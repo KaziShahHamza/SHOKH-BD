@@ -1,7 +1,6 @@
-/**
- * Domain mappers for Product, ProductVariant, and StockMovement documents.
- * Converts Mongoose maps and ObjectIds into clean shared domain types.
- */
+// Domain mappers for Product, ProductVariant, and StockMovement documents.
+
+// Converts Mongoose maps and ObjectIds into clean shared domain types.
 
 import type {
   Product,

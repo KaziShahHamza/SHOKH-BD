@@ -50,8 +50,9 @@
 - Keep animations **subtle and restrained** (`150ms–250ms`, ease-out curves) — never heavy parallax or distracting effects.
 - Preserve existing comments and documentation unless explicitly asked to change them.
 - **Code Comments & Formatting Standard:**
-  - Every code file (`.ts`, `.tsx`, `.js`, `.mjs` — excluding `.json`, `.env*`, and auto-generated files) must start with a concise 2–3 line header comment explaining the file's purpose, followed by **one blank line** before imports/code.
-  - Add **2–4 concise section comments** per file explaining what each major section/function does — keep comments meaningful and avoid 5–10+ noisy comments in a single file.
+  - **All comments must use `//`** (no `/* ... */` or `/** ... */` block comments). For multi-line comments, use 2–3 consecutive `//` lines.
+  - Every code file (`.ts`, `.tsx`, `.js`, `.mjs` — excluding `.json`, `.env*`, and auto-generated files) must start with a concise 2–3 line `//` header comment explaining the file's purpose, followed by **one blank line** before imports/code.
+  - Add **2–4 concise `//` section comments** per file explaining what each major section/function does — keep comments meaningful and avoid 5–10+ noisy comments in a single file.
   - Use **vertical ("up-to-down") formatting** (`printWidth: 80` in `.prettierrc`; break wide schemas, option objects, and method chains onto multiple lines).
   - **Keep every code file under 300–350 lines**; split larger files into smaller, single-purpose modules.
 

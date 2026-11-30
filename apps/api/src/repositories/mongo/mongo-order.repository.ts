@@ -1,7 +1,6 @@
-/**
- * MongoDB implementation of IOrderRepository using Mongoose transactions.
- * Guarantees atomic stock deduction on order placement and restoration on cancel.
- */
+// MongoDB implementation of IOrderRepository using Mongoose transactions.
+
+// Guarantees atomic stock deduction on order placement and restoration on cancel.
 
 import type {
   Order,
@@ -40,16 +39,14 @@ const STOCK_RESTORING_STATUSES: ReadonlySet<OrderStatus> = new Set([
   'RETURNED',
 ]);
 
-/**
- * Mongoose-backed implementation of IOrderRepository.
- */
+// Mongoose-backed implementation of IOrderRepository.
 
 export class MongoOrderRepository implements IOrderRepository {
   private readonly productRepo = new MongoProductRepository();
 
   // --- Transactional Order Creation ---
 
-  /** Atomically decrements variant stock (`stock >= qty`) and creates order. */
+  // Atomically decrements variant stock (`stock >= qty`) and creates order.
   async createWithAtomicStock(input: CreateOrderInput): Promise<Order> {
     const session = await mongoose.startSession();
     try {
@@ -229,7 +226,7 @@ export class MongoOrderRepository implements IOrderRepository {
 
   // --- Status Transitions & Stock Restoration ---
 
-  /** Updates order status, marks COD PAID on delivery, and restores stock. */
+  // Updates order status, marks COD PAID on delivery, and restores stock.
   async updateStatusWithStockAdjustment(
     orderId: string,
     input: UpdateOrderStatusInput,

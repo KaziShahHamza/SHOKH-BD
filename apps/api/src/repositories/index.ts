@@ -1,7 +1,6 @@
-/**
- * Repository registry exporting interfaces, errors, and active MongoDB instances.
- * Services import repositories from this module to remain decoupled from Mongoose.
- */
+// Repository registry exporting interfaces, errors, and active MongoDB instances.
+
+// Services import repositories from this module to remain decoupled from Mongoose.
 
 import { MongoAnalyticsRepository } from './mongo/mongo-analytics.repository';
 import { MongoOrderRepository } from './mongo/mongo-order.repository';

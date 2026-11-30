@@ -1,7 +1,6 @@
-/**
- * MongoDB implementation of IUserRepository using Mongoose models.
- * Handles user persistence, saved BD addresses, and hashed auth tokens.
- */
+// MongoDB implementation of IUserRepository using Mongoose models.
+
+// Handles user persistence, saved BD addresses, and hashed auth tokens.
 
 import type { Address } from '@shokh/shared';
 import { AddressModel, AuthTokenModel, UserModel } from '../../models';
@@ -28,9 +27,7 @@ function isDuplicateKeyError(error: unknown): boolean {
   );
 }
 
-/**
- * Mongoose-backed implementation of IUserRepository.
- */
+// Mongoose-backed implementation of IUserRepository.
 export class MongoUserRepository implements IUserRepository {
   async findById(id: string): Promise<UserAuthRecord | null> {
     const doc = await UserModel.findById(toObjectId(id, 'userId')).lean();

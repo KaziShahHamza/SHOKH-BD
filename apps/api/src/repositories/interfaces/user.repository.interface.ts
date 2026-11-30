@@ -1,7 +1,6 @@
-/**
- * Repository interface for users, saved Bangladesh addresses, and auth tokens.
- * Exposes opaque string IDs so services remain independent of MongoDB/ObjectId.
- */
+// Repository interface for users, saved Bangladesh addresses, and auth tokens.
+
+// Exposes opaque string IDs so services remain independent of MongoDB/ObjectId.
 
 import type { Address, BdDivision, User, UserRole } from '@shokh/shared';
 

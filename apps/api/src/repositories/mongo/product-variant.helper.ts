@@ -1,7 +1,6 @@
-/**
- * Persistence helpers for ProductVariant and StockMovement MongoDB records.
- * Keeps MongoProductRepository concise and under the 300-line file limit.
- */
+// Persistence helpers for ProductVariant and StockMovement MongoDB records.
+
+// Keeps MongoProductRepository concise and under the 300-line file limit.
 
 import type { ProductVariant, StockMovement } from '@shokh/shared';
 import type mongoose from 'mongoose';
@@ -29,7 +28,7 @@ function isDuplicateKeyError(error: unknown): boolean {
 
 // --- Total Stock Recalculation ---
 
-/** Recomputes denormalized active variant stock sum on the parent product. */
+// Recomputes denormalized active variant stock sum on the parent product.
 
 export async function recalculateProductStock(
   productId: string,

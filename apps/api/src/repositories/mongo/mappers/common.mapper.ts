@@ -1,7 +1,6 @@
-/**
- * Shared conversion helpers for MongoDB repository mappers.
- * Normalizes ObjectIds, Mongoose Maps, and Dates into opaque primitives.
- */
+// Shared conversion helpers for MongoDB repository mappers.
+
+// Normalizes ObjectIds, Mongoose Maps, and Dates into opaque primitives.
 
 import mongoose from 'mongoose';
 import { InvalidReferenceError } from '../../errors';
@@ -10,7 +9,7 @@ export type IdLike = mongoose.Types.ObjectId | string;
 
 // --- ID & Record Normalization ---
 
-/** Validates and converts an opaque string ID into a MongoDB ObjectId. */
+// Validates and converts an opaque string ID into a MongoDB ObjectId.
 
 export function toObjectId(
   id: string,
@@ -22,7 +21,7 @@ export function toObjectId(
   return new mongoose.Types.ObjectId(id);
 }
 
-/** Normalizes a Mongoose Map or plain object into a plain string record. */
+// Normalizes a Mongoose Map or plain object into a plain string record.
 export function toStringRecord(
   value: Map<string, string> | Record<string, string> | undefined,
 ): Record<string, string> {
@@ -35,7 +34,7 @@ export function toStringRecord(
   return { ...value };
 }
 
-/** Converts a Date or date string into an ISO-8601 timestamp string. */
+// Converts a Date or date string into an ISO-8601 timestamp string.
 export function toIsoString(value: Date | string | undefined): string {
   if (!value) {
     return new Date(0).toISOString();

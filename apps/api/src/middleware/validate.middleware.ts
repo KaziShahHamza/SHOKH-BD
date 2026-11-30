@@ -1,15 +1,12 @@
-/**
- * Zod request validation middleware for body, query, and route parameters.
- * Rejects malformed inputs with 400 Bad Request and structured field errors.
- */
+// Zod request validation middleware for body, query, and route parameters.
+
+// Rejects malformed inputs with 400 Bad Request and structured field errors.
 
 import type { NextFunction, Request, Response } from 'express';
 import type { ZodTypeAny } from 'zod';
 import { BadRequestError } from '../utils/http-error';
 
-/**
- * Validates `req.body` against a Zod schema and replaces it with parsed data.
- */
+// Validates `req.body` against a Zod schema and replaces it with parsed data.
 export function validateBody<T extends ZodTypeAny>(schema: T) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     const parsed = schema.safeParse(req.body);
@@ -27,9 +24,7 @@ export function validateBody<T extends ZodTypeAny>(schema: T) {
   };
 }
 
-/**
- * Validates `req.query` against a Zod schema and attaches parsed values.
- */
+// Validates `req.query` against a Zod schema and attaches parsed values.
 export function validateQuery<T extends ZodTypeAny>(schema: T) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     const parsed = schema.safeParse(req.query);
@@ -47,9 +42,7 @@ export function validateQuery<T extends ZodTypeAny>(schema: T) {
   };
 }
 
-/**
- * Validates `req.params` against a Zod schema.
- */
+// Validates `req.params` against a Zod schema.
 export function validateParams<T extends ZodTypeAny>(schema: T) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     const parsed = schema.safeParse(req.params);
