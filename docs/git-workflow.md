@@ -38,10 +38,10 @@ Format: `<type>: <concise summary>`
 
 ## 3. Pull Request & Branch Cleanup Loop
 
-1. Push active branch: `git push -u origin <branch>`
-2. Open Pull Request targeting `main` on GitHub (`SHOKH-BD`).
-3. Review & Merge PR into `main`.
-4. **Delete old branch** on GitHub and locally:
+1. Push active branch: `git push -u origin <branch>` (performed by the agent at milestone completion).
+2. Open Pull Request targeting `main` on GitHub (`SHOKH-BD`) (performed by the agent).
+3. Review & Merge PR into `main` (**merged manually by the user**).
+4. **Delete old branch** on GitHub and locally (after the user merges):
    ```bash
    git checkout main
    git pull origin main

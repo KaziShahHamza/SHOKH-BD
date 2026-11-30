@@ -5,7 +5,7 @@
 ## Execution Rules
 1. **One Active Branch Per Milestone:** Stay on the milestone branch (`feat/*` or `chore/*`) across all its batches; never commit directly to `main`.
 2. **Per-Batch Check (Fast & Local):** After each batch, run only `tsc --noEmit` / `eslint` (and relevant unit tests if applicable), then commit with the planned Conventional Commit message.
-3. **End-of-Milestone PR Gate (Once Per Branch):** After the final batch of a milestone, run `.agents/skills/pr-checklist/SKILL.md` on `git diff main...HEAD` (`security-audit` #1 → full tests → `chrome-e2e-qa` → `code-review`), open PR, merge to `main`, tag (if milestone has a tag), and delete the branch.
+3. **End-of-Milestone PR Gate (Once Per Branch):** After the final batch of a milestone, run `.agents/skills/pr-checklist/SKILL.md` on `git diff main...HEAD` (`security-audit` #1 → full tests → `chrome-e2e-qa` → `code-review`), **push the branch and open the PR to `main`**, then stop for the user to merge manually. After merge, tag (if milestone has a tag) and delete the branch.
 
 ---
 
