@@ -40,7 +40,7 @@
 - [x] **Batch 1.2.D — COD Orders & Atomic Stock**
   - **Commit:** `feat(api): implement guest/user COD checkout with server-side shipping and atomic stock`
   - **Scope:** Order creation (server-side price + Dhaka/Outside-Dhaka shipping + free-shipping threshold), atomic stock deduction (`stock >= qty`), status pipeline + stock restoration on `Cancelled`/`Returned`, rate limit on `/orders`.
-- [ ] **Batch 1.2.E — Transactional Email Service (Customer & Admin)**
+- [x] **Batch 1.2.E — Transactional Email Service (Customer & Admin)**
   - **Commit:** `feat(api): add non-blocking IEmailProvider for customer order confirmation and admin alerts`
   - **Scope:** `IEmailProvider` (Gmail SMTP / Resend), async non-blocking dispatch for `order-confirmation-customer`, `new-order-alert-admin` (`ADMIN_ORDER_EMAIL`), `order-status-update`, and `password-reset`.
 - [ ] **Batch 1.2.F — Admin Analytics, Settings & API Security Tests**

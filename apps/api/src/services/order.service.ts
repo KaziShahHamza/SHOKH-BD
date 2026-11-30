@@ -26,6 +26,10 @@ import {
   ForbiddenError,
   NotFoundHttpError,
 } from '../utils/http-error';
+import {
+  notificationService,
+  type NotificationService,
+} from './notification.service';
 
 const ALLOWED_STATUS_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> =
   {
@@ -68,6 +72,7 @@ export class OrderService {
   constructor(
     private readonly orders: IOrderRepository = orderRepository,
     private readonly products: IProductRepository = productRepository,
+    private readonly notifications: NotificationService = notificationService,
   ) {}
 
   // --- COD Order Creation ---
@@ -147,7 +152,7 @@ export class OrderService {
     const total = subtotal + deliveryFee - discount;
 
     try {
-      return await this.orders.createWithAtomicStock({
+      const order = await this.orders.createWithAtomicStock({
         orderNumber: generateOrderNumber(),
         userId,
         customer: input.customer,
@@ -166,6 +171,8 @@ export class OrderService {
         paymentMethod: 'COD',
         note: input.shippingAddress.note,
       });
+      this.notifications.notifyOrderPlaced(order);
+      return order;
     } catch (error) {
       if (error instanceof InsufficientStockError) {
         throw new ConflictHttpError(
@@ -257,6 +264,7 @@ export class OrderService {
       throw new NotFoundHttpError('Order not found');
     }
 
+    this.notifications.notifyOrderStatusUpdated(updated);
     return updated;
   }
 }

@@ -32,6 +32,10 @@ import {
   NotFoundHttpError,
   UnauthorizedError,
 } from '../utils/http-error';
+import {
+  notificationService,
+  type NotificationService,
+} from './notification.service';
 
 export interface AuthSessionResult {
   user: User;
@@ -63,7 +67,10 @@ function toPublicUser(record: UserAuthRecord): User {
 export class AuthService {
   private readonly googleClient: OAuth2Client | null;
 
-  constructor(private readonly users: IUserRepository = userRepository) {
+  constructor(
+    private readonly users: IUserRepository = userRepository,
+    private readonly notifications: NotificationService = notificationService,
+  ) {
     this.googleClient = env.GOOGLE_CLIENT_ID
       ? new OAuth2Client(env.GOOGLE_CLIENT_ID)
       : null;
@@ -239,6 +246,8 @@ export class AuthService {
       tokenHash: sha256Hex(resetToken),
       expiresAt,
     });
+
+    this.notifications.notifyPasswordReset(user.email, user.name, resetToken);
 
     return {
       dispatched: true,
