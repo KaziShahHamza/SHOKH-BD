@@ -71,7 +71,7 @@
 - [x] **Batch 1.3.F — Minimal Luxe Motion & Hero Auto-Slide**
   - **Commit:** `feat(web): add Framer Motion page/grid transitions and smooth hero auto-slide`
   - **Scope:** Fix HeroSlider auto-advance & animated progress bar, add `AnimatePresence` slide transitions, subtle `150ms–250ms` section reveals, staggered product grids, and micro-interactions.
-- [ ] **Batch 1.3.G — Demo Seed Data & Chrome E2E**
+- [x] **Batch 1.3.G — Demo Seed Data & Chrome E2E**
   - **Commit 1:** `chore(api): add idempotent seed script for demo products, admin, and orders`
   - **Commit 2:** `test(e2e): verify storefront, PDP, checkout, and auth flows in Chrome (1440px & 390px)`
   - **Verify:** **Run PR #3 Gate (`security-audit` + `chrome-e2e-qa` + `code-review`) & Merge + Tag `v0.5.0-storefront`**.
