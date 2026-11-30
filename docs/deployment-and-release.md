@@ -24,7 +24,8 @@
 - **Vercel Config:** Uses [apps/api/vercel.json](../apps/api/vercel.json) routing all requests to [apps/api/api/index.ts](../apps/api/api/index.ts).
 - **Required Environment Variables:**
   - `NODE_ENV=production`
-  - `WEB_ORIGIN=https://shokh.bd` *(or your exact Vercel web domain)*
+  - `WEB_ORIGIN=https://shokh.bd` *(or `https://shokh-web.vercel.app` before custom domain)*
+  - `GOOGLE_CLIENT_ID=<optional-google-oauth-client-id>`
   - `MONGODB_URI=mongodb+srv://...`
   - `MONGODB_DB_NAME=shokh`
   - `JWT_ACCESS_SECRET=<64-char random hex>`
@@ -42,8 +43,9 @@
 ### Project B — Next.js Storefront & Admin (`apps/web`)
 - **Root Directory:** `apps/web`
 - **Framework Preset:** `Next.js`
-- **Required Environment Variable:**
-  - `NEXT_PUBLIC_API_URL=https://api.shokh.bd/api` *(must end in `/api`)*
+- **Required Environment Variables:**
+  - `NEXT_PUBLIC_API_URL=https://api.shokh.bd/api` *(or `https://shokh-api.vercel.app/api` before custom domain; must end in `/api`)*
+  - `NEXT_PUBLIC_GOOGLE_CLIENT_ID=<optional-same-google-oauth-client-id>`
 
 ---
 
