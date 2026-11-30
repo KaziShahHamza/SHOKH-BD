@@ -20,7 +20,7 @@ Build **SHOKH**, a fast, reliable, modern minimalist online store for Bangladesh
 
 ---
 
-### Phase 1: MVP Build (Current — Next Branch: `feat/monorepo-setup`)
+### Phase 1: MVP Build (Completed — `v1.0.0-mvp` Deployed on Vercel)
 Each milestone uses **one branch at a time**, merged to `main` via PR, then deleted.
 
 #### Milestone 1.1 — Monorepo Bootstrap (`feat/monorepo-setup` → PR → delete branch)
