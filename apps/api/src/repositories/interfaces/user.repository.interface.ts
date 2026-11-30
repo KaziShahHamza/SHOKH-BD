@@ -2,6 +2,7 @@
  * Repository interface for users, saved Bangladesh addresses, and auth tokens.
  * Exposes opaque string IDs so services remain independent of MongoDB/ObjectId.
  */
+
 import type { Address, BdDivision, User, UserRole } from '@shokh/shared';
 
 export type AuthTokenType = 'REFRESH' | 'PASSWORD_RESET';
@@ -72,16 +73,26 @@ export interface IUserRepository {
   findByEmail(email: string): Promise<UserAuthRecord | null>;
   findByGoogleId(googleId: string): Promise<UserAuthRecord | null>;
   create(input: CreateUserInput): Promise<UserAuthRecord>;
-  updateById(id: string, patch: UpdateUserInput): Promise<UserAuthRecord | null>;
+  updateById(
+    id: string,
+    patch: UpdateUserInput,
+  ): Promise<UserAuthRecord | null>;
 
   listAddresses(userId: string): Promise<Address[]>;
   findAddressById(id: string, userId: string): Promise<Address | null>;
   createAddress(userId: string, input: CreateAddressInput): Promise<Address>;
-  updateAddress(id: string, userId: string, patch: UpdateAddressInput): Promise<Address | null>;
+  updateAddress(
+    id: string,
+    userId: string,
+    patch: UpdateAddressInput,
+  ): Promise<Address | null>;
   deleteAddress(id: string, userId: string): Promise<boolean>;
 
   createAuthToken(input: CreateAuthTokenInput): Promise<AuthTokenRecord>;
-  findValidAuthToken(type: AuthTokenType, tokenHash: string): Promise<AuthTokenRecord | null>;
+  findValidAuthToken(
+    type: AuthTokenType,
+    tokenHash: string,
+  ): Promise<AuthTokenRecord | null>;
   revokeAuthToken(id: string): Promise<void>;
   revokeAllUserTokens(userId: string, type?: AuthTokenType): Promise<void>;
 }

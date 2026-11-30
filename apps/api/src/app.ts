@@ -2,9 +2,14 @@
  * Configures and exports the Express application instance for SHOKH API.
  * Includes security headers, strict CORS, JSON/cookie parsing, and API routes.
  */
+
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
-import express, { type NextFunction, type Request, type Response } from 'express';
+import express, {
+  type NextFunction,
+  type Request,
+  type Response,
+} from 'express';
 import helmet from 'helmet';
 import { PRODUCT_CATEGORIES } from '@shokh/shared';
 import { connectDatabase, isDatabaseConnected } from './config/database';
@@ -21,7 +26,11 @@ import { AppError } from './utils/http-error';
 /**
  * Ensures a MongoDB connection is established before DB-backed routes execute.
  */
-async function ensureDatabase(_req: Request, _res: Response, next: NextFunction): Promise<void> {
+async function ensureDatabase(
+  _req: Request,
+  _res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     if (!isDatabaseConnected() && env.MONGODB_URI) {
       await connectDatabase();
@@ -96,7 +105,8 @@ export function createApp() {
 
     console.error('[API Error]', err.message);
     res.status(500).json({
-      error: env.NODE_ENV === 'production' ? 'Internal Server Error' : err.message,
+      error:
+        env.NODE_ENV === 'production' ? 'Internal Server Error' : err.message,
     });
   });
 

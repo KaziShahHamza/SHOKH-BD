@@ -2,6 +2,7 @@
  * Manages the MongoDB Atlas connection via Mongoose with connection caching
  * so both standalone Node and Vercel serverless invocations reuse the pool.
  */
+
 import mongoose from 'mongoose';
 import { env } from './env';
 

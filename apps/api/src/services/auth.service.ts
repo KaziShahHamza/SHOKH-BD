@@ -2,6 +2,7 @@
  * Authentication, Google OAuth, password reset, and user address service.
  * Enforces Repository Pattern via IUserRepository with zero direct DB imports.
  */
+
 import type {
   Address,
   AddressInput,
@@ -67,15 +68,21 @@ export class AuthService {
   private readonly googleClient: OAuth2Client | null;
 
   constructor(private readonly users: IUserRepository = userRepository) {
-    this.googleClient = env.GOOGLE_CLIENT_ID ? new OAuth2Client(env.GOOGLE_CLIENT_ID) : null;
+    this.googleClient = env.GOOGLE_CLIENT_ID
+      ? new OAuth2Client(env.GOOGLE_CLIENT_ID)
+      : null;
   }
 
-  private async issueSession(record: UserAuthRecord): Promise<AuthSessionResult> {
+  private async issueSession(
+    record: UserAuthRecord,
+  ): Promise<AuthSessionResult> {
     const jti = generateOpaqueToken(16);
     const accessToken = signAccessToken({ sub: record.id, role: record.role });
     const refreshToken = signRefreshToken({ sub: record.id, jti });
 
-    const expiresAt = new Date(Date.now() + env.JWT_REFRESH_DAYS * 24 * 60 * 60 * 1000);
+    const expiresAt = new Date(
+      Date.now() + env.JWT_REFRESH_DAYS * 24 * 60 * 60 * 1000,
+    );
     await this.users.createAuthToken({
       userId: record.id,
       type: 'REFRESH',
@@ -104,7 +111,9 @@ export class AuthService {
       return this.issueSession(created);
     } catch (error) {
       if (error instanceof ConflictError) {
-        throw new ConflictHttpError('An account with this email already exists');
+        throw new ConflictHttpError(
+          'An account with this email already exists',
+        );
       }
       throw error;
     }
@@ -126,7 +135,9 @@ export class AuthService {
 
   async googleAuth(idToken: string): Promise<AuthSessionResult> {
     if (!this.googleClient || !env.GOOGLE_CLIENT_ID) {
-      throw new BadRequestError('Google OAuth is not configured on this server');
+      throw new BadRequestError(
+        'Google OAuth is not configured on this server',
+      );
     }
 
     let payload;
@@ -179,7 +190,10 @@ export class AuthService {
     }
 
     const tokenHash = sha256Hex(rawRefreshToken);
-    const storedToken = await this.users.findValidAuthToken('REFRESH', tokenHash);
+    const storedToken = await this.users.findValidAuthToken(
+      'REFRESH',
+      tokenHash,
+    );
 
     if (!storedToken) {
       // Possible token reuse after rotation; revoke all active refresh tokens for safety.
@@ -201,7 +215,10 @@ export class AuthService {
     if (!rawRefreshToken) {
       return;
     }
-    const stored = await this.users.findValidAuthToken('REFRESH', sha256Hex(rawRefreshToken));
+    const stored = await this.users.findValidAuthToken(
+      'REFRESH',
+      sha256Hex(rawRefreshToken),
+    );
     if (stored) {
       await this.users.revokeAuthToken(stored.id);
     }
@@ -216,7 +233,9 @@ export class AuthService {
     await this.users.revokeAllUserTokens(user.id, 'PASSWORD_RESET');
 
     const resetToken = generateOpaqueToken(32);
-    const expiresAt = new Date(Date.now() + env.RESET_PASSWORD_TOKEN_TTL_MINUTES * 60 * 1000);
+    const expiresAt = new Date(
+      Date.now() + env.RESET_PASSWORD_TOKEN_TTL_MINUTES * 60 * 1000,
+    );
 
     await this.users.createAuthToken({
       userId: user.id,
@@ -235,13 +254,18 @@ export class AuthService {
 
   async resetPassword(token: string, newPassword: string): Promise<void> {
     const tokenHash = sha256Hex(token);
-    const stored = await this.users.findValidAuthToken('PASSWORD_RESET', tokenHash);
+    const stored = await this.users.findValidAuthToken(
+      'PASSWORD_RESET',
+      tokenHash,
+    );
     if (!stored) {
       throw new BadRequestError('Invalid or expired password reset token');
     }
 
     const passwordHash = await hashPassword(newPassword);
-    const updated = await this.users.updateById(stored.userId, { passwordHash });
+    const updated = await this.users.updateById(stored.userId, {
+      passwordHash,
+    });
     if (!updated) {
       throw new NotFoundHttpError('User account not found');
     }
@@ -258,7 +282,10 @@ export class AuthService {
     return toPublicUser(user);
   }
 
-  async updateProfile(userId: string, patch: UpdateProfileInput): Promise<User> {
+  async updateProfile(
+    userId: string,
+    patch: UpdateProfileInput,
+  ): Promise<User> {
     const updated = await this.users.updateById(userId, patch);
     if (!updated) {
       throw new NotFoundHttpError('User not found');

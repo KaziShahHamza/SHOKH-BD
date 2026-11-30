@@ -2,6 +2,7 @@
  * Mongoose schema and model for the `orders` collection.
  * Captures guest and logged-in COD orders, item snapshots, and status audit history.
  */
+
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';
 import {
   BD_DIVISIONS,
@@ -11,7 +12,10 @@ import {
   type DeliveryZone,
 } from '@shokh/shared';
 
-const DELIVERY_ZONES = ['INSIDE_DHAKA', 'OUTSIDE_DHAKA'] as const satisfies readonly DeliveryZone[];
+const DELIVERY_ZONES = [
+  'INSIDE_DHAKA',
+  'OUTSIDE_DHAKA',
+] as const satisfies readonly DeliveryZone[];
 
 const orderCustomerSchema = new Schema(
   {
@@ -36,7 +40,11 @@ const orderShippingAddressSchema = new Schema(
 const orderItemSchema = new Schema(
   {
     productId: { type: Schema.Types.ObjectId, ref: 'Product', required: true },
-    variantId: { type: Schema.Types.ObjectId, ref: 'ProductVariant', required: true },
+    variantId: {
+      type: Schema.Types.ObjectId,
+      ref: 'ProductVariant',
+      required: true,
+    },
     sku: { type: String, required: true },
     title: { type: String, required: true },
     attributes: { type: Map, of: String, default: {} },
@@ -68,8 +76,18 @@ const orderSchema = new Schema(
     deliveryFee: { type: Number, required: true, min: 0 },
     discount: { type: Number, required: true, min: 0, default: 0 },
     total: { type: Number, required: true, min: 0 },
-    paymentMethod: { type: String, enum: PAYMENT_METHODS, default: 'COD', required: true },
-    paymentStatus: { type: String, enum: PAYMENT_STATUSES, default: 'UNPAID', required: true },
+    paymentMethod: {
+      type: String,
+      enum: PAYMENT_METHODS,
+      default: 'COD',
+      required: true,
+    },
+    paymentStatus: {
+      type: String,
+      enum: PAYMENT_STATUSES,
+      default: 'UNPAID',
+      required: true,
+    },
     orderStatus: {
       type: String,
       enum: ORDER_STATUSES,

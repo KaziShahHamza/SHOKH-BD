@@ -2,6 +2,7 @@
  * Express router for `/api/auth` endpoints.
  * Applies rate limiting, Zod schema validation, and requireAuth guards.
  */
+
 import { Router } from 'express';
 import {
   addressSchema,
@@ -28,7 +29,10 @@ import {
   updateMeHandler,
 } from '../controllers/auth.controller';
 import { requireAuth } from '../middleware/auth.middleware';
-import { authRateLimiter, passwordResetRateLimiter } from '../middleware/rate-limit.middleware';
+import {
+  authRateLimiter,
+  passwordResetRateLimiter,
+} from '../middleware/rate-limit.middleware';
 import { validateBody } from '../middleware/validate.middleware';
 
 const partialAddressSchema = addressSchema.innerType().partial();
@@ -60,10 +64,20 @@ export function createAuthRouter(): Router {
   );
 
   router.get('/me', requireAuth, getMeHandler);
-  router.patch('/me', requireAuth, validateBody(updateProfileSchema), updateMeHandler);
+  router.patch(
+    '/me',
+    requireAuth,
+    validateBody(updateProfileSchema),
+    updateMeHandler,
+  );
 
   router.get('/addresses', requireAuth, listAddressesHandler);
-  router.post('/addresses', requireAuth, validateBody(addressSchema), createAddressHandler);
+  router.post(
+    '/addresses',
+    requireAuth,
+    validateBody(addressSchema),
+    createAddressHandler,
+  );
   router.patch(
     '/addresses/:id',
     requireAuth,

@@ -2,6 +2,7 @@
  * Local development and standalone HTTP server entrypoint for SHOKH API.
  * Binds the Express app to the configured port.
  */
+
 import { app } from './app';
 import { env } from './config/env';
 

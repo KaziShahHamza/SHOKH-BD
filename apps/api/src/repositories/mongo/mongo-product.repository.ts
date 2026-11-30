@@ -1,10 +1,16 @@
 /**
  * MongoDB implementation of IProductRepository using Mongoose models.
- * Manages products, variants, denormalized totalStock, and stock movement logs.
+ * Manages catalog products and delegates variant/stock ops to product-variant.helper.
  */
-import type { Product, ProductVariant, ProductWithVariants, StockMovement } from '@shokh/shared';
+
+import type {
+  Product,
+  ProductVariant,
+  ProductWithVariants,
+  StockMovement,
+} from '@shokh/shared';
 import type mongoose from 'mongoose';
-import { ProductModel, ProductVariantModel, StockMovementModel } from '../../models';
+import { ProductModel, ProductVariantModel } from '../../models';
 import { ConflictError } from '../errors';
 import type { PaginatedResult, PaginationParams } from '../interfaces/common';
 import type {
@@ -16,7 +22,18 @@ import type {
   UpdateProductInput,
   UpdateProductVariantInput,
 } from '../interfaces/product.repository.interface';
-import { mapProduct, mapProductVariant, mapStockMovement, toObjectId } from './mappers';
+import { mapProduct, toObjectId } from './mappers';
+import {
+  createStockMovementRecord,
+  createVariantRecord,
+  deleteVariantRecord,
+  findVariantByIdRecord,
+  findVariantBySkuRecord,
+  listStockMovementRecords,
+  listVariantsByProduct,
+  recalculateProductStock,
+  updateVariantRecord,
+} from './product-variant.helper';
 
 function isDuplicateKeyError(error: unknown): boolean {
   return (
@@ -30,22 +47,25 @@ function isDuplicateKeyError(error: unknown): boolean {
 /**
  * Mongoose-backed implementation of IProductRepository.
  */
+
 export class MongoProductRepository implements IProductRepository {
+  // --- Product Queries ---
+
   async findById(id: string): Promise<ProductWithVariants | null> {
     const productObjectId = toObjectId(id, 'productId');
     const doc = await ProductModel.findById(productObjectId).lean();
-    if (!doc) {
-      return null;
-    }
+    if (!doc) return null;
+
     const variants = await this.listVariantsByProductId(id);
     return { ...mapProduct(doc), variants };
   }
 
   async findBySlug(slug: string): Promise<ProductWithVariants | null> {
-    const doc = await ProductModel.findOne({ slug: slug.trim().toLowerCase() }).lean();
-    if (!doc) {
-      return null;
-    }
+    const doc = await ProductModel.findOne({
+      slug: slug.trim().toLowerCase(),
+    }).lean();
+    if (!doc) return null;
+
     const variants = await this.listVariantsByProductId(doc._id.toString());
     return { ...mapProduct(doc), variants };
   }
@@ -56,12 +76,8 @@ export class MongoProductRepository implements IProductRepository {
   ): Promise<PaginatedResult<Product>> {
     const query: Record<string, unknown> = {};
 
-    if (filter.category) {
-      query.category = filter.category;
-    }
-    if (filter.status) {
-      query.status = filter.status;
-    }
+    if (filter.category) query.category = filter.category;
+    if (filter.status) query.status = filter.status;
     if (typeof filter.isFeatured === 'boolean') {
       query.isFeatured = filter.isFeatured;
     }
@@ -70,19 +86,18 @@ export class MongoProductRepository implements IProductRepository {
     }
     if (filter.minPrice !== undefined || filter.maxPrice !== undefined) {
       const priceFilter: Record<string, number> = {};
-      if (filter.minPrice !== undefined) {
-        priceFilter.$gte = filter.minPrice;
-      }
-      if (filter.maxPrice !== undefined) {
-        priceFilter.$lte = filter.maxPrice;
-      }
+      if (filter.minPrice !== undefined) priceFilter.$gte = filter.minPrice;
+      if (filter.maxPrice !== undefined) priceFilter.$lte = filter.maxPrice;
       query.basePrice = priceFilter;
     }
     if (filter.search && filter.search.trim().length > 0) {
       query.$text = { $search: filter.search.trim() };
     }
 
-    const sortMap: Record<NonNullable<ProductListFilter['sort']>, Record<string, 1 | -1>> = {
+    const sortMap: Record<
+      NonNullable<ProductListFilter['sort']>,
+      Record<string, 1 | -1>
+    > = {
       newest: { createdAt: -1 },
       price_asc: { basePrice: 1, createdAt: -1 },
       price_desc: { basePrice: -1, createdAt: -1 },
@@ -98,13 +113,10 @@ export class MongoProductRepository implements IProductRepository {
       ProductModel.countDocuments(query),
     ]);
 
-    return {
-      items: docs.map(mapProduct),
-      total,
-      page,
-      limit,
-    };
+    return { items: docs.map(mapProduct), total, page, limit };
   }
+
+  // --- Product Mutations ---
 
   async create(input: CreateProductInput): Promise<Product> {
     try {
@@ -121,28 +133,28 @@ export class MongoProductRepository implements IProductRepository {
     }
   }
 
-  async updateById(id: string, patch: UpdateProductInput): Promise<Product | null> {
+  async updateById(
+    id: string,
+    patch: UpdateProductInput,
+  ): Promise<Product | null> {
     const setFields: Record<string, unknown> = {};
     const unsetFields: Record<string, 1> = {};
 
     for (const [key, value] of Object.entries(patch)) {
-      if (value === undefined) {
-        continue;
-      }
+      if (value === undefined) continue;
       if (value === null) {
         unsetFields[key] = 1;
       } else {
-        setFields[key] = key === 'slug' && typeof value === 'string' ? value.toLowerCase() : value;
+        setFields[key] =
+          key === 'slug' && typeof value === 'string'
+            ? value.toLowerCase()
+            : value;
       }
     }
 
     const updateQuery: Record<string, unknown> = {};
-    if (Object.keys(setFields).length > 0) {
-      updateQuery.$set = setFields;
-    }
-    if (Object.keys(unsetFields).length > 0) {
-      updateQuery.$unset = unsetFields;
-    }
+    if (Object.keys(setFields).length > 0) updateQuery.$set = setFields;
+    if (Object.keys(unsetFields).length > 0) updateQuery.$unset = unsetFields;
 
     try {
       const updated = await ProductModel.findByIdAndUpdate(
@@ -166,145 +178,47 @@ export class MongoProductRepository implements IProductRepository {
     return res.deletedCount > 0;
   }
 
-  async findVariantById(variantId: string): Promise<ProductVariant | null> {
-    const doc = await ProductVariantModel.findById(toObjectId(variantId, 'variantId')).lean();
-    return doc ? mapProductVariant(doc) : null;
+  // --- Variant & Stock Movement Delegation ---
+
+  findVariantById(variantId: string): Promise<ProductVariant | null> {
+    return findVariantByIdRecord(variantId);
   }
 
-  async findVariantBySku(sku: string): Promise<ProductVariant | null> {
-    const doc = await ProductVariantModel.findOne({ sku: sku.trim().toUpperCase() }).lean();
-    return doc ? mapProductVariant(doc) : null;
+  findVariantBySku(sku: string): Promise<ProductVariant | null> {
+    return findVariantBySkuRecord(sku);
   }
 
-  async listVariantsByProductId(productId: string): Promise<ProductVariant[]> {
-    const docs = await ProductVariantModel.find({
-      productId: toObjectId(productId, 'productId'),
-    })
-      .sort({ createdAt: 1 })
-      .lean();
-    return docs.map(mapProductVariant);
+  listVariantsByProductId(productId: string): Promise<ProductVariant[]> {
+    return listVariantsByProduct(productId);
   }
 
-  async createVariant(input: CreateProductVariantInput): Promise<ProductVariant> {
-    try {
-      const created = await ProductVariantModel.create({
-        ...input,
-        productId: toObjectId(input.productId, 'productId'),
-        sku: input.sku.trim().toUpperCase(),
-      });
-      await this.recalculateProductTotalStock(input.productId);
-      return mapProductVariant(created.toObject());
-    } catch (error) {
-      if (isDuplicateKeyError(error)) {
-        throw new ConflictError(`Variant SKU "${input.sku}" already exists`);
-      }
-      throw error;
-    }
+  createVariant(input: CreateProductVariantInput): Promise<ProductVariant> {
+    return createVariantRecord(input);
   }
 
-  async updateVariantById(
+  updateVariantById(
     variantId: string,
     patch: UpdateProductVariantInput,
   ): Promise<ProductVariant | null> {
-    const setFields: Record<string, unknown> = {};
-    const unsetFields: Record<string, 1> = {};
-
-    for (const [key, value] of Object.entries(patch)) {
-      if (value === undefined) {
-        continue;
-      }
-      if (value === null) {
-        unsetFields[key] = 1;
-      } else {
-        setFields[key] = key === 'sku' && typeof value === 'string' ? value.toUpperCase() : value;
-      }
-    }
-
-    const updateQuery: Record<string, unknown> = {};
-    if (Object.keys(setFields).length > 0) {
-      updateQuery.$set = setFields;
-    }
-    if (Object.keys(unsetFields).length > 0) {
-      updateQuery.$unset = unsetFields;
-    }
-
-    try {
-      const updated = await ProductVariantModel.findByIdAndUpdate(
-        toObjectId(variantId, 'variantId'),
-        updateQuery,
-        { new: true, runValidators: true },
-      ).lean();
-
-      if (!updated) {
-        return null;
-      }
-
-      await this.recalculateProductTotalStock(updated.productId.toString());
-      return mapProductVariant(updated);
-    } catch (error) {
-      if (isDuplicateKeyError(error)) {
-        throw new ConflictError('Variant SKU already exists');
-      }
-      throw error;
-    }
+    return updateVariantRecord(variantId, patch);
   }
 
-  async deleteVariantById(variantId: string): Promise<boolean> {
-    const deleted = await ProductVariantModel.findByIdAndDelete(
-      toObjectId(variantId, 'variantId'),
-    ).lean();
-    if (!deleted) {
-      return false;
-    }
-    await this.recalculateProductTotalStock(deleted.productId.toString());
-    return true;
+  deleteVariantById(variantId: string): Promise<boolean> {
+    return deleteVariantRecord(variantId);
   }
 
-  /**
-   * Recomputes and stores the denormalized sum of active variant stocks on the parent product.
-   */
-  async recalculateProductTotalStock(
+  recalculateProductTotalStock(
     productId: string,
     session?: mongoose.ClientSession,
   ): Promise<number> {
-    const productObjectId = toObjectId(productId, 'productId');
-    const agg = ProductVariantModel.aggregate<{ totalStock: number }>([
-      { $match: { productId: productObjectId, isActive: true } },
-      { $group: { _id: null, totalStock: { $sum: '$stock' } } },
-    ]);
-    if (session) {
-      agg.session(session);
-    }
-    const result = await agg;
-    const totalStock = result[0]?.totalStock ?? 0;
-
-    await ProductModel.updateOne(
-      { _id: productObjectId },
-      { $set: { totalStock } },
-      session ? { session } : undefined,
-    );
-
-    return totalStock;
+    return recalculateProductStock(productId, session);
   }
 
-  async createStockMovement(input: CreateStockMovementInput): Promise<StockMovement> {
-    const created = await StockMovementModel.create({
-      productId: toObjectId(input.productId, 'productId'),
-      variantId: toObjectId(input.variantId, 'variantId'),
-      delta: input.delta,
-      reason: input.reason,
-      referenceId: input.referenceId,
-    });
-    return mapStockMovement(created.toObject());
+  createStockMovement(input: CreateStockMovementInput): Promise<StockMovement> {
+    return createStockMovementRecord(input);
   }
 
-  async listStockMovements(productId: string, limit = 50): Promise<StockMovement[]> {
-    const docs = await StockMovementModel.find({
-      productId: toObjectId(productId, 'productId'),
-    })
-      .sort({ createdAt: -1 })
-      .limit(Math.max(1, Math.min(200, limit)))
-      .lean();
-    return docs.map(mapStockMovement);
+  listStockMovements(productId: string, limit = 50): Promise<StockMovement[]> {
+    return listStockMovementRecords(productId, limit);
   }
 }

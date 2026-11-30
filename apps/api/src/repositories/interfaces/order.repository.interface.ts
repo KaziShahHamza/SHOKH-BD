@@ -2,6 +2,7 @@
  * Repository interface for orders, atomic COD stock updates, store settings, and phone flags.
  * Isolates transactional stock deduction/restoration from service business logic.
  */
+
 import type {
   Order,
   OrderCustomer,
@@ -64,8 +65,14 @@ export interface IOrderRepository {
   createWithAtomicStock(input: CreateOrderInput): Promise<Order>;
   findById(id: string): Promise<Order | null>;
   findByOrderNumber(orderNumber: string): Promise<Order | null>;
-  listByUserId(userId: string, pagination: PaginationParams): Promise<PaginatedResult<Order>>;
-  listAdmin(filter: OrderListFilter, pagination: PaginationParams): Promise<PaginatedResult<Order>>;
+  listByUserId(
+    userId: string,
+    pagination: PaginationParams,
+  ): Promise<PaginatedResult<Order>>;
+  listAdmin(
+    filter: OrderListFilter,
+    pagination: PaginationParams,
+  ): Promise<PaginatedResult<Order>>;
   updateStatusWithStockAdjustment(
     orderId: string,
     input: UpdateOrderStatusInput,

@@ -2,6 +2,7 @@
  * Repository interface for Admin dashboard KPIs, revenue series, and low-stock alerts.
  * Keeps MongoDB aggregation pipelines isolated for future SQL GROUP BY migration.
  */
+
 import type { ProductCategory, ProductVariant } from '@shokh/shared';
 
 export type RevenueGranularity = 'day' | 'month';
@@ -41,7 +42,14 @@ export interface IAnalyticsRepository {
     toDate: Date,
     granularity: RevenueGranularity,
   ): Promise<RevenueSeriesPoint[]>;
-  getTopProducts(fromDate: Date, toDate: Date, limit?: number): Promise<TopProductMetric[]>;
+  getTopProducts(
+    fromDate: Date,
+    toDate: Date,
+    limit?: number,
+  ): Promise<TopProductMetric[]>;
   getLowStockVariants(limit?: number): Promise<ProductVariant[]>;
-  getCategoryBreakdown(fromDate: Date, toDate: Date): Promise<CategoryBreakdownMetric[]>;
+  getCategoryBreakdown(
+    fromDate: Date,
+    toDate: Date,
+  ): Promise<CategoryBreakdownMetric[]>;
 }

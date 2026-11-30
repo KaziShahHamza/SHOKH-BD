@@ -2,6 +2,7 @@
  * Repository interface for catalog products, variants, and inventory stock movements.
  * Abstracts all catalog persistence and stock recalculations behind opaque string IDs.
  */
+
 import type {
   Product,
   ProductCategory,
@@ -85,7 +86,10 @@ export interface CreateStockMovementInput {
 export interface IProductRepository {
   findById(id: string): Promise<ProductWithVariants | null>;
   findBySlug(slug: string): Promise<ProductWithVariants | null>;
-  list(filter: ProductListFilter, pagination: PaginationParams): Promise<PaginatedResult<Product>>;
+  list(
+    filter: ProductListFilter,
+    pagination: PaginationParams,
+  ): Promise<PaginatedResult<Product>>;
   create(input: CreateProductInput): Promise<Product>;
   updateById(id: string, patch: UpdateProductInput): Promise<Product | null>;
   deleteById(id: string): Promise<boolean>;
@@ -102,5 +106,8 @@ export interface IProductRepository {
   recalculateProductTotalStock(productId: string): Promise<number>;
 
   createStockMovement(input: CreateStockMovementInput): Promise<StockMovement>;
-  listStockMovements(productId: string, limit?: number): Promise<StockMovement[]>;
+  listStockMovements(
+    productId: string,
+    limit?: number,
+  ): Promise<StockMovement[]>;
 }

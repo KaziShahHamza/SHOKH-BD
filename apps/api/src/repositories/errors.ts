@@ -19,7 +19,10 @@ export class InvalidReferenceError extends RepositoryError {}
 export class InsufficientStockError extends RepositoryError {
   readonly variantId: string;
 
-  constructor(variantId: string, message = `Insufficient stock for variant ${variantId}`) {
+  constructor(
+    variantId: string,
+    message = `Insufficient stock for variant ${variantId}`,
+  ) {
     super(message);
     this.variantId = variantId;
   }

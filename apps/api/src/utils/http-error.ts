@@ -2,12 +2,18 @@
  * HTTP error classes for clean service-to-controller error propagation.
  * Mapped to JSON responses in the centralized Express error middleware.
  */
+
 export class AppError extends Error {
   readonly statusCode: number;
   readonly code: string;
   readonly details?: unknown;
 
-  constructor(statusCode: number, message: string, code = 'APP_ERROR', details?: unknown) {
+  constructor(
+    statusCode: number,
+    message: string,
+    code = 'APP_ERROR',
+    details?: unknown,
+  ) {
     super(message);
     this.name = new.target.name;
     this.statusCode = statusCode;

@@ -2,6 +2,7 @@
  * MongoDB implementation of IAnalyticsRepository using Mongoose aggregation pipelines.
  * Isolates all dashboard KPIs, revenue charts, and low-stock queries from services.
  */
+
 import type { ProductVariant } from '@shokh/shared';
 import { OrderModel, ProductVariantModel } from '../../models';
 import type {
@@ -18,7 +19,10 @@ import { mapProductVariant } from './mappers';
  * Mongoose-backed implementation of IAnalyticsRepository.
  */
 export class MongoAnalyticsRepository implements IAnalyticsRepository {
-  async getDashboardSummary(fromDate: Date, toDate: Date): Promise<DashboardSummary> {
+  async getDashboardSummary(
+    fromDate: Date,
+    toDate: Date,
+  ): Promise<DashboardSummary> {
     const [result] = await OrderModel.aggregate<{
       totalRevenue: number;
       totalOrders: number;
@@ -32,7 +36,11 @@ export class MongoAnalyticsRepository implements IAnalyticsRepository {
           _id: null,
           totalRevenue: {
             $sum: {
-              $cond: [{ $in: ['$orderStatus', ['CANCELLED', 'RETURNED']] }, 0, '$total'],
+              $cond: [
+                { $in: ['$orderStatus', ['CANCELLED', 'RETURNED']] },
+                0,
+                '$total',
+              ],
             },
           },
           totalOrders: { $sum: 1 },
@@ -43,7 +51,13 @@ export class MongoAnalyticsRepository implements IAnalyticsRepository {
             $sum: { $cond: [{ $eq: ['$orderStatus', 'PENDING'] }, 1, 0] },
           },
           cancelledOrders: {
-            $sum: { $cond: [{ $in: ['$orderStatus', ['CANCELLED', 'RETURNED']] }, 1, 0] },
+            $sum: {
+              $cond: [
+                { $in: ['$orderStatus', ['CANCELLED', 'RETURNED']] },
+                1,
+                0,
+              ],
+            },
           },
         },
       },
@@ -67,7 +81,8 @@ export class MongoAnalyticsRepository implements IAnalyticsRepository {
       deliveredOrders: result.deliveredOrders,
       pendingOrders: result.pendingOrders,
       cancelledOrders: result.cancelledOrders,
-      averageOrderValue: activeOrders > 0 ? Math.round(result.totalRevenue / activeOrders) : 0,
+      averageOrderValue:
+        activeOrders > 0 ? Math.round(result.totalRevenue / activeOrders) : 0,
     };
   }
 
@@ -104,7 +119,11 @@ export class MongoAnalyticsRepository implements IAnalyticsRepository {
     ]);
   }
 
-  async getTopProducts(fromDate: Date, toDate: Date, limit = 10): Promise<TopProductMetric[]> {
+  async getTopProducts(
+    fromDate: Date,
+    toDate: Date,
+    limit = 10,
+  ): Promise<TopProductMetric[]> {
     return OrderModel.aggregate<TopProductMetric>([
       {
         $match: {
@@ -118,7 +137,9 @@ export class MongoAnalyticsRepository implements IAnalyticsRepository {
           _id: '$items.productId',
           title: { $first: '$items.title' },
           unitsSold: { $sum: '$items.quantity' },
-          revenue: { $sum: { $multiply: ['$items.unitPrice', '$items.quantity'] } },
+          revenue: {
+            $sum: { $multiply: ['$items.unitPrice', '$items.quantity'] },
+          },
         },
       },
       { $sort: { revenue: -1, unitsSold: -1 } },
@@ -147,7 +168,10 @@ export class MongoAnalyticsRepository implements IAnalyticsRepository {
     return docs.map(mapProductVariant);
   }
 
-  async getCategoryBreakdown(fromDate: Date, toDate: Date): Promise<CategoryBreakdownMetric[]> {
+  async getCategoryBreakdown(
+    fromDate: Date,
+    toDate: Date,
+  ): Promise<CategoryBreakdownMetric[]> {
     return OrderModel.aggregate<CategoryBreakdownMetric>([
       {
         $match: {
@@ -169,7 +193,9 @@ export class MongoAnalyticsRepository implements IAnalyticsRepository {
         $group: {
           _id: { $ifNull: ['$product.category', 'unknown'] },
           orders: { $sum: '$items.quantity' },
-          revenue: { $sum: { $multiply: ['$items.unitPrice', '$items.quantity'] } },
+          revenue: {
+            $sum: { $multiply: ['$items.unitPrice', '$items.quantity'] },
+          },
         },
       },
       { $sort: { revenue: -1 } },

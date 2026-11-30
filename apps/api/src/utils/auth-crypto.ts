@@ -2,6 +2,7 @@
  * Cryptographic, JWT, and HTTP-only cookie helpers for authentication.
  * Uses bcryptjs (cost 12), SHA-256 token hashing, and SameSite=Lax cookies.
  */
+
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import type { CookieOptions, Response } from 'express';
@@ -34,7 +35,10 @@ export async function hashPassword(password: string): Promise<string> {
 /**
  * Compares a plaintext password against a stored bcrypt hash.
  */
-export async function verifyPassword(password: string, passwordHash: string): Promise<boolean> {
+export async function verifyPassword(
+  password: string,
+  passwordHash: string,
+): Promise<boolean> {
   return bcrypt.compare(password, passwordHash);
 }
 
@@ -111,7 +115,11 @@ function getBaseCookieOptions(): CookieOptions {
 /**
  * Attaches HTTP-only access and refresh cookies to the response.
  */
-export function setAuthCookies(res: Response, accessToken: string, refreshToken: string): void {
+export function setAuthCookies(
+  res: Response,
+  accessToken: string,
+  refreshToken: string,
+): void {
   const base = getBaseCookieOptions();
   res.cookie(ACCESS_COOKIE_NAME, accessToken, {
     ...base,

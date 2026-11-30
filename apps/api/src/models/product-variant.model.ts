@@ -2,12 +2,24 @@
  * Mongoose schema and model for the `product_variants` collection.
  * Tracks SKU-level attributes, optional price overrides, and atomic stock counts.
  */
+
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';
 
 const productVariantSchema = new Schema(
   {
-    productId: { type: Schema.Types.ObjectId, ref: 'Product', required: true, index: true },
-    sku: { type: String, required: true, unique: true, uppercase: true, trim: true },
+    productId: {
+      type: Schema.Types.ObjectId,
+      ref: 'Product',
+      required: true,
+      index: true,
+    },
+    sku: {
+      type: String,
+      required: true,
+      unique: true,
+      uppercase: true,
+      trim: true,
+    },
     attributes: { type: Map, of: String, default: {} },
     priceOverride: { type: Number, min: 0 },
     stock: { type: Number, required: true, min: 0, default: 0 },
@@ -23,10 +35,16 @@ const productVariantSchema = new Schema(
 
 productVariantSchema.index({ productId: 1, isActive: 1 });
 
-export type ProductVariantDocument = InferSchemaType<typeof productVariantSchema> & {
+export type ProductVariantDocument = InferSchemaType<
+  typeof productVariantSchema
+> & {
   _id: mongoose.Types.ObjectId;
 };
 
 export const ProductVariantModel: Model<ProductVariantDocument> =
-  (mongoose.models.ProductVariant as Model<ProductVariantDocument> | undefined) ??
-  mongoose.model<ProductVariantDocument>('ProductVariant', productVariantSchema);
+  (mongoose.models.ProductVariant as
+    Model<ProductVariantDocument> | undefined) ??
+  mongoose.model<ProductVariantDocument>(
+    'ProductVariant',
+    productVariantSchema,
+  );

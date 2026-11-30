@@ -2,6 +2,7 @@
  * Express rate-limiting middleware for auth, password-reset, and checkout endpoints.
  * Mitigates credential stuffing, brute-force attacks, and automated abuse.
  */
+
 import rateLimit from 'express-rate-limit';
 
 /**
@@ -12,7 +13,9 @@ export const authRateLimiter = rateLimit({
   max: 30,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Too many authentication requests, please try again later.' },
+  message: {
+    error: 'Too many authentication requests, please try again later.',
+  },
 });
 
 /**
@@ -23,5 +26,7 @@ export const passwordResetRateLimiter = rateLimit({
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Too many password reset attempts, please try again later.' },
+  message: {
+    error: 'Too many password reset attempts, please try again later.',
+  },
 });

@@ -1,15 +1,19 @@
 /**
- * MongoDB implementation of IOrderRepository using Mongoose models and transactions.
- * Guarantees atomic stock deduction on order placement and restoration on cancellation/return.
+ * MongoDB implementation of IOrderRepository using Mongoose transactions.
+ * Guarantees atomic stock deduction on order placement and restoration on cancel.
  */
-import type { Order, OrderStatus, PhoneFlag, StoreSettings } from '@shokh/shared';
+
+import type {
+  Order,
+  OrderStatus,
+  PhoneFlag,
+  StoreSettings,
+} from '@shokh/shared';
 import mongoose from 'mongoose';
 import {
   OrderModel,
-  PhoneFlagModel,
   ProductVariantModel,
   StockMovementModel,
-  StoreSettingsModel,
 } from '../../models';
 import { InsufficientStockError } from '../errors';
 import type { PaginatedResult, PaginationParams } from '../interfaces/common';
@@ -21,20 +25,31 @@ import type {
   UpdateStoreSettingsInput,
   UpsertPhoneFlagInput,
 } from '../interfaces/order.repository.interface';
-import { mapOrder, mapPhoneFlag, mapStoreSettings, toObjectId } from './mappers';
+import { mapOrder, toObjectId } from './mappers';
 import { MongoProductRepository } from './mongo-product.repository';
+import {
+  findPhoneFlagByPhone,
+  getDefaultStoreSettings,
+  listAllPhoneFlags,
+  upsertDefaultStoreSettings,
+  upsertPhoneFlagRecord,
+} from './order-config.helper';
 
-const STOCK_RESTORING_STATUSES: ReadonlySet<OrderStatus> = new Set(['CANCELLED', 'RETURNED']);
+const STOCK_RESTORING_STATUSES: ReadonlySet<OrderStatus> = new Set([
+  'CANCELLED',
+  'RETURNED',
+]);
 
 /**
  * Mongoose-backed implementation of IOrderRepository.
  */
+
 export class MongoOrderRepository implements IOrderRepository {
   private readonly productRepo = new MongoProductRepository();
 
-  /**
-   * Atomically decrements variant stock (`stock >= qty`) and creates the order inside a transaction.
-   */
+  // --- Transactional Order Creation ---
+
+  /** Atomically decrements variant stock (`stock >= qty`) and creates order. */
   async createWithAtomicStock(input: CreateOrderInput): Promise<Order> {
     const session = await mongoose.startSession();
     try {
@@ -65,7 +80,9 @@ export class MongoOrderRepository implements IOrderRepository {
           [
             {
               orderNumber: input.orderNumber,
-              ...(input.userId ? { userId: toObjectId(input.userId, 'userId') } : {}),
+              ...(input.userId
+                ? { userId: toObjectId(input.userId, 'userId') }
+                : {}),
               customer: input.customer,
               shippingAddress: input.shippingAddress,
               items: input.items.map((item) => ({
@@ -84,7 +101,9 @@ export class MongoOrderRepository implements IOrderRepository {
                 {
                   status: 'PENDING',
                   ...(input.note ? { note: input.note } : {}),
-                  ...(input.userId ? { updatedBy: toObjectId(input.userId, 'userId') } : {}),
+                  ...(input.userId
+                    ? { updatedBy: toObjectId(input.userId, 'userId') }
+                    : {}),
                   at: new Date(),
                 },
               ],
@@ -109,7 +128,10 @@ export class MongoOrderRepository implements IOrderRepository {
         );
 
         for (const productId of touchedProductIds) {
-          await this.productRepo.recalculateProductTotalStock(productId, session);
+          await this.productRepo.recalculateProductTotalStock(
+            productId,
+            session,
+          );
         }
 
         createdOrder = mapOrder(orderDoc.toObject());
@@ -124,13 +146,17 @@ export class MongoOrderRepository implements IOrderRepository {
     }
   }
 
+  // --- Order Queries ---
+
   async findById(id: string): Promise<Order | null> {
     const doc = await OrderModel.findById(toObjectId(id, 'orderId')).lean();
     return doc ? mapOrder(doc) : null;
   }
 
   async findByOrderNumber(orderNumber: string): Promise<Order | null> {
-    const doc = await OrderModel.findOne({ orderNumber: orderNumber.trim() }).lean();
+    const doc = await OrderModel.findOne({
+      orderNumber: orderNumber.trim(),
+    }).lean();
     return doc ? mapOrder(doc) : null;
   }
 
@@ -144,16 +170,15 @@ export class MongoOrderRepository implements IOrderRepository {
     const query = { userId: toObjectId(userId, 'userId') };
 
     const [docs, total] = await Promise.all([
-      OrderModel.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      OrderModel.find(query)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
       OrderModel.countDocuments(query),
     ]);
 
-    return {
-      items: docs.map(mapOrder),
-      total,
-      page,
-      limit,
-    };
+    return { items: docs.map(mapOrder), total, page, limit };
   }
 
   async listAdmin(
@@ -170,18 +195,20 @@ export class MongoOrderRepository implements IOrderRepository {
     }
     if (filter.fromDate || filter.toDate) {
       const dateQuery: Record<string, Date> = {};
-      if (filter.fromDate) {
-        dateQuery.$gte = filter.fromDate;
-      }
-      if (filter.toDate) {
-        dateQuery.$lte = filter.toDate;
-      }
+      if (filter.fromDate) dateQuery.$gte = filter.fromDate;
+      if (filter.toDate) dateQuery.$lte = filter.toDate;
       query.createdAt = dateQuery;
     }
     if (filter.search && filter.search.trim().length > 0) {
-      const escaped = filter.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escaped = filter.search
+        .trim()
+        .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const regex = new RegExp(escaped, 'i');
-      query.$or = [{ orderNumber: regex }, { 'customer.phone': regex }, { 'customer.name': regex }];
+      query.$or = [
+        { orderNumber: regex },
+        { 'customer.phone': regex },
+        { 'customer.name': regex },
+      ];
     }
 
     const page = Math.max(1, pagination.page);
@@ -189,21 +216,20 @@ export class MongoOrderRepository implements IOrderRepository {
     const skip = (page - 1) * limit;
 
     const [docs, total] = await Promise.all([
-      OrderModel.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      OrderModel.find(query)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
       OrderModel.countDocuments(query),
     ]);
 
-    return {
-      items: docs.map(mapOrder),
-      total,
-      page,
-      limit,
-    };
+    return { items: docs.map(mapOrder), total, page, limit };
   }
 
-  /**
-   * Transitions order status, marks COD orders PAID on delivery, and restores stock on cancel/return.
-   */
+  // --- Status Transitions & Stock Restoration ---
+
+  /** Updates order status, marks COD PAID on delivery, and restores stock. */
   async updateStatusWithStockAdjustment(
     orderId: string,
     input: UpdateOrderStatusInput,
@@ -213,17 +239,21 @@ export class MongoOrderRepository implements IOrderRepository {
       let updatedOrder: Order | null = null;
 
       await session.withTransaction(async () => {
-        const existing = await OrderModel.findById(toObjectId(orderId, 'orderId')).session(session);
+        const existing = await OrderModel.findById(
+          toObjectId(orderId, 'orderId'),
+        ).session(session);
         if (!existing) {
           return;
         }
 
         const wasRestored = STOCK_RESTORING_STATUSES.has(existing.orderStatus);
         const willRestore = STOCK_RESTORING_STATUSES.has(input.orderStatus);
-        const shouldRestoreStock = !wasRestored && willRestore;
 
-        if (shouldRestoreStock) {
-          const reason = input.orderStatus === 'CANCELLED' ? 'ORDER_CANCELLED' : 'ORDER_RETURNED';
+        if (!wasRestored && willRestore) {
+          const reason =
+            input.orderStatus === 'CANCELLED'
+              ? 'ORDER_CANCELLED'
+              : 'ORDER_RETURNED';
           const touchedProductIds = new Set<string>();
 
           for (const item of existing.items) {
@@ -247,14 +277,20 @@ export class MongoOrderRepository implements IOrderRepository {
           );
 
           for (const productId of touchedProductIds) {
-            await this.productRepo.recalculateProductTotalStock(productId, session);
+            await this.productRepo.recalculateProductTotalStock(
+              productId,
+              session,
+            );
           }
         }
 
         existing.orderStatus = input.orderStatus;
         if (input.paymentStatus) {
           existing.paymentStatus = input.paymentStatus;
-        } else if (input.orderStatus === 'DELIVERED' && existing.paymentMethod === 'COD') {
+        } else if (
+          input.orderStatus === 'DELIVERED' &&
+          existing.paymentMethod === 'COD'
+        ) {
           existing.paymentStatus = 'PAID';
         }
         if (input.trackingCode !== undefined) {
@@ -264,7 +300,9 @@ export class MongoOrderRepository implements IOrderRepository {
         existing.statusHistory.push({
           status: input.orderStatus,
           note: input.note,
-          updatedBy: input.updatedBy ? toObjectId(input.updatedBy, 'updatedBy') : undefined,
+          updatedBy: input.updatedBy
+            ? toObjectId(input.updatedBy, 'updatedBy')
+            : undefined,
           at: new Date(),
         });
 
@@ -278,46 +316,25 @@ export class MongoOrderRepository implements IOrderRepository {
     }
   }
 
-  async getStoreSettings(): Promise<StoreSettings> {
-    const doc = await StoreSettingsModel.findOneAndUpdate(
-      { key: 'default' },
-      { $setOnInsert: { key: 'default' } },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
-    ).lean();
-    return mapStoreSettings(doc);
+  // --- Store Settings & Phone Flags ---
+
+  getStoreSettings(): Promise<StoreSettings> {
+    return getDefaultStoreSettings();
   }
 
-  async upsertStoreSettings(patch: UpdateStoreSettingsInput): Promise<StoreSettings> {
-    const doc = await StoreSettingsModel.findOneAndUpdate(
-      { key: 'default' },
-      { $set: patch, $setOnInsert: { key: 'default' } },
-      { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true },
-    ).lean();
-    return mapStoreSettings(doc);
+  upsertStoreSettings(patch: UpdateStoreSettingsInput): Promise<StoreSettings> {
+    return upsertDefaultStoreSettings(patch);
   }
 
-  async findPhoneFlag(phone: string): Promise<PhoneFlag | null> {
-    const doc = await PhoneFlagModel.findOne({ phone: phone.trim() }).lean();
-    return doc ? mapPhoneFlag(doc) : null;
+  findPhoneFlag(phone: string): Promise<PhoneFlag | null> {
+    return findPhoneFlagByPhone(phone);
   }
 
-  async upsertPhoneFlag(input: UpsertPhoneFlagInput): Promise<PhoneFlag> {
-    const doc = await PhoneFlagModel.findOneAndUpdate(
-      { phone: input.phone.trim() },
-      {
-        $set: {
-          isFlagged: input.isFlagged,
-          reason: input.reason,
-          updatedBy: toObjectId(input.updatedBy, 'updatedBy'),
-        },
-      },
-      { upsert: true, new: true, runValidators: true },
-    ).lean();
-    return mapPhoneFlag(doc);
+  upsertPhoneFlag(input: UpsertPhoneFlagInput): Promise<PhoneFlag> {
+    return upsertPhoneFlagRecord(input);
   }
 
-  async listPhoneFlags(): Promise<PhoneFlag[]> {
-    const docs = await PhoneFlagModel.find().sort({ updatedAt: -1 }).lean();
-    return docs.map(mapPhoneFlag);
+  listPhoneFlags(): Promise<PhoneFlag[]> {
+    return listAllPhoneFlags();
   }
 }

@@ -2,15 +2,24 @@
  * Validates and exports runtime environment configuration for the SHOKH API.
  * Uses Zod to fail fast on invalid configuration values.
  */
+
 import 'dotenv/config';
 import { z } from 'zod';
 
-const DEV_ACCESS_SECRET = 'shokh-dev-access-secret-change-in-production-32chars';
-const DEV_REFRESH_SECRET = 'shokh-dev-refresh-secret-change-in-production-32chars';
+// --- Development Fallbacks ---
+
+const DEV_ACCESS_SECRET =
+  'shokh-dev-access-secret-change-in-production-32chars';
+const DEV_REFRESH_SECRET =
+  'shokh-dev-refresh-secret-change-in-production-32chars';
+
+// --- Environment Validation Schema ---
 
 const envSchema = z
   .object({
-    NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+    NODE_ENV: z
+      .enum(['development', 'production', 'test'])
+      .default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(4000),
     WEB_ORIGIN: z.string().url().default('http://localhost:3000'),
     MONGODB_URI: z
@@ -23,7 +32,12 @@ const envSchema = z
     JWT_ACCESS_TTL: z.string().min(1).default('15m'),
     JWT_REFRESH_DAYS: z.coerce.number().int().min(1).max(30).default(14),
     GOOGLE_CLIENT_ID: z.string().min(1).optional(),
-    RESET_PASSWORD_TOKEN_TTL_MINUTES: z.coerce.number().int().min(5).max(120).default(30),
+    RESET_PASSWORD_TOKEN_TTL_MINUTES: z.coerce
+      .number()
+      .int()
+      .min(5)
+      .max(120)
+      .default(30),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === 'production') {
@@ -44,13 +58,17 @@ const envSchema = z
     }
   });
 
-/**
- * Parses process.env once at startup and returns typed configuration.
- */
+// --- Loader & Export ---
+
+/** Parses process.env once at startup and returns typed configuration. */
+
 function loadEnv() {
   const parsed = envSchema.safeParse(process.env);
   if (!parsed.success) {
-    console.error('Invalid environment configuration:', parsed.error.flatten().fieldErrors);
+    console.error(
+      'Invalid environment configuration:',
+      parsed.error.flatten().fieldErrors,
+    );
     throw new Error('Invalid environment configuration');
   }
 

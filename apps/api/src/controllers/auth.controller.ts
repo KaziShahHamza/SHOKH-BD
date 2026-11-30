@@ -2,9 +2,14 @@
  * Express HTTP controller for authentication, profile, and saved BD address endpoints.
  * Delegates all business logic to AuthService and manages HTTP-only auth cookies.
  */
+
 import type { NextFunction, Request, Response } from 'express';
 import { authService } from '../services/auth.service';
-import { clearAuthCookies, REFRESH_COOKIE_NAME, setAuthCookies } from '../utils/auth-crypto';
+import {
+  clearAuthCookies,
+  REFRESH_COOKIE_NAME,
+  setAuthCookies,
+} from '../utils/auth-crypto';
 import { UnauthorizedError } from '../utils/http-error';
 
 /**
@@ -27,7 +32,11 @@ export async function signupHandler(
 /**
  * Handles email/password login and issues HTTP-only session cookies.
  */
-export async function loginHandler(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function loginHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const session = await authService.login(req.body);
     setAuthCookies(res, session.accessToken, session.refreshToken);
@@ -88,7 +97,9 @@ export async function logoutHandler(
 ): Promise<void> {
   try {
     const rawRefreshToken = req.cookies?.[REFRESH_COOKIE_NAME];
-    await authService.logout(typeof rawRefreshToken === 'string' ? rawRefreshToken : undefined);
+    await authService.logout(
+      typeof rawRefreshToken === 'string' ? rawRefreshToken : undefined,
+    );
     clearAuthCookies(res);
     res.status(200).json({ ok: true });
   } catch (error) {
@@ -107,7 +118,8 @@ export async function forgotPasswordHandler(
   try {
     await authService.forgotPassword(req.body.email);
     res.status(200).json({
-      message: 'If an account exists for that email, a password reset link has been sent.',
+      message:
+        'If an account exists for that email, a password reset link has been sent.',
     });
   } catch (error) {
     next(error);
@@ -134,7 +146,11 @@ export async function resetPasswordHandler(
 /**
  * Returns the authenticated user's profile.
  */
-export async function getMeHandler(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getMeHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const user = await authService.getMe(req.user!.id);
     res.status(200).json({ user });
@@ -200,7 +216,11 @@ export async function updateAddressHandler(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const address = await authService.updateAddress(String(req.params.id), req.user!.id, req.body);
+    const address = await authService.updateAddress(
+      String(req.params.id),
+      req.user!.id,
+      req.body,
+    );
     res.status(200).json({ address });
   } catch (error) {
     next(error);

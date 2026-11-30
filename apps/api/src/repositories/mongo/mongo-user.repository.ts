@@ -2,6 +2,7 @@
  * MongoDB implementation of IUserRepository using Mongoose models.
  * Handles user persistence, saved BD addresses, and hashed auth tokens.
  */
+
 import type { Address } from '@shokh/shared';
 import { AddressModel, AuthTokenModel, UserModel } from '../../models';
 import { ConflictError } from '../errors';
@@ -37,7 +38,9 @@ export class MongoUserRepository implements IUserRepository {
   }
 
   async findByEmail(email: string): Promise<UserAuthRecord | null> {
-    const doc = await UserModel.findOne({ email: email.trim().toLowerCase() }).lean();
+    const doc = await UserModel.findOne({
+      email: email.trim().toLowerCase(),
+    }).lean();
     return doc ? mapUser(doc) : null;
   }
 
@@ -60,13 +63,18 @@ export class MongoUserRepository implements IUserRepository {
       return mapUser(created.toObject());
     } catch (error) {
       if (isDuplicateKeyError(error)) {
-        throw new ConflictError('A user with this email or Google account already exists');
+        throw new ConflictError(
+          'A user with this email or Google account already exists',
+        );
       }
       throw error;
     }
   }
 
-  async updateById(id: string, patch: UpdateUserInput): Promise<UserAuthRecord | null> {
+  async updateById(
+    id: string,
+    patch: UpdateUserInput,
+  ): Promise<UserAuthRecord | null> {
     const updated = await UserModel.findByIdAndUpdate(
       toObjectId(id, 'userId'),
       { $set: patch },
@@ -76,7 +84,9 @@ export class MongoUserRepository implements IUserRepository {
   }
 
   async listAddresses(userId: string): Promise<Address[]> {
-    const docs = await AddressModel.find({ userId: toObjectId(userId, 'userId') })
+    const docs = await AddressModel.find({
+      userId: toObjectId(userId, 'userId'),
+    })
       .sort({ isDefault: -1, createdAt: -1 })
       .lean();
     return docs.map(mapAddress);
@@ -90,10 +100,16 @@ export class MongoUserRepository implements IUserRepository {
     return doc ? mapAddress(doc) : null;
   }
 
-  async createAddress(userId: string, input: CreateAddressInput): Promise<Address> {
+  async createAddress(
+    userId: string,
+    input: CreateAddressInput,
+  ): Promise<Address> {
     const userObjectId = toObjectId(userId, 'userId');
     if (input.isDefault) {
-      await AddressModel.updateMany({ userId: userObjectId }, { $set: { isDefault: false } });
+      await AddressModel.updateMany(
+        { userId: userObjectId },
+        { $set: { isDefault: false } },
+      );
     }
     const created = await AddressModel.create({
       ...input,
@@ -164,7 +180,10 @@ export class MongoUserRepository implements IUserRepository {
     );
   }
 
-  async revokeAllUserTokens(userId: string, type?: AuthTokenType): Promise<void> {
+  async revokeAllUserTokens(
+    userId: string,
+    type?: AuthTokenType,
+  ): Promise<void> {
     const filter: Record<string, unknown> = {
       userId: toObjectId(userId, 'userId'),
       revokedAt: { $exists: false },
@@ -172,6 +191,8 @@ export class MongoUserRepository implements IUserRepository {
     if (type) {
       filter.type = type;
     }
-    await AuthTokenModel.updateMany(filter, { $set: { revokedAt: new Date() } });
+    await AuthTokenModel.updateMany(filter, {
+      $set: { revokedAt: new Date() },
+    });
   }
 }
