@@ -45,7 +45,7 @@ export function ProductCard({ product }: ProductCardProps) {
       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
     >
       <Link href={`/product/${product.slug}`} className="group block">
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xs border border-border-subtle bg-bg-surface">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md border border-border-subtle bg-bg-surface transition-shadow duration-base group-hover:shadow-sm">
           {primaryImage ? (
             <Image
               src={primaryImage.url}

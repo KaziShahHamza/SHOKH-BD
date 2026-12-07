@@ -52,9 +52,9 @@ const config: Config = {
         container: '1280px',
       },
       borderRadius: {
-        xs: '2px',
-        sm: '4px',
-        md: '6px',
+        xs: '6px',
+        sm: '8px',
+        md: '10px',
       },
       boxShadow: {
         drawer: '0 12px 32px rgba(0, 0, 0, 0.08)',

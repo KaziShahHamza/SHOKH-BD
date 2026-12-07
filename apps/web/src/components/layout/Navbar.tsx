@@ -5,27 +5,44 @@
 'use client';
 
 import { CATEGORY_LABELS, PRODUCT_CATEGORIES } from '@shokh/shared';
-import { motion } from 'framer-motion';
-import { Menu, Search, ShoppingBag } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, Search, ShoppingBag, X } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { AccountDropdown } from './AccountDropdown';
 import { MobileNavDrawer } from './MobileNavDrawer';
-import { SearchOverlay } from './SearchOverlay';
 
 // --- Component ---
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { itemCount, openDrawer } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isSearchOpen) {
+      searchInputRef.current?.focus();
+    }
+  }, [isSearchOpen]);
+
+  const handleSearchSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmed = searchQuery.trim();
+    setIsSearchOpen(false);
+    router.push(
+      trimmed ? `/shop?search=${encodeURIComponent(trimmed)}` : '/shop',
+    );
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-primary/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-container items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-border-subtle/50 bg-bg-primary/85 shadow-[0_2px_16px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+      <div className="relative mx-auto flex h-14 max-w-container items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-8">
         {/* Mobile Hamburger */}
         <div className="flex items-center lg:hidden">
           <button
@@ -54,14 +71,14 @@ export function Navbar() {
         {/* Desktop Category Links */}
         <nav
           aria-label="Primary categories"
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-8 lg:absolute lg:left-1/2 lg:flex lg:-translate-x-1/2"
         >
           <Link
             href="/shop"
             className={`relative py-1 text-[15px] font-medium transition-colors duration-fast ${
               pathname === '/shop'
                 ? 'text-text-primary'
-                : 'text-text-secondary hover:text-text-primary'
+                : 'text-text-primary/75 hover:text-text-primary'
             }`}
           >
             All
@@ -83,7 +100,7 @@ export function Navbar() {
                 className={`relative py-1 text-[15px] font-medium transition-colors duration-fast ${
                   isActive
                     ? 'text-text-primary'
-                    : 'text-text-secondary hover:text-text-primary'
+                    : 'text-text-primary/75 hover:text-text-primary'
                 }`}
               >
                 {CATEGORY_LABELS[category]}
@@ -99,17 +116,49 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Utility Icons */}
+        {/* Right Utility Bar (Dynamic Inline Search + Account + Bag) */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => setIsSearchOpen((prev) => !prev)}
-            aria-label="Toggle search"
-            aria-expanded={isSearchOpen}
-            className="flex h-8 w-8 items-center justify-center rounded-xs text-text-primary transition-colors duration-fast hover:bg-bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
-          >
-            <Search className="h-[18px] w-[18px]" strokeWidth={1.6} />
-          </button>
+          <div className="hidden items-center lg:flex">
+            <AnimatePresence initial={false}>
+              {isSearchOpen && (
+                <motion.form
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 'auto', opacity: 1 }}
+                  exit={{ width: 0, opacity: 0 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  onSubmit={handleSearchSubmit}
+                  className="flex items-center overflow-hidden"
+                >
+                  <input
+                    ref={searchInputRef}
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setIsSearchOpen(false);
+                    }}
+                    placeholder="Search watches, tees..."
+                    aria-label="Search products"
+                    className="h-8 w-32 border-b border-border-strong bg-transparent px-1.5 text-xs text-text-primary placeholder:text-text-muted focus:border-accent-gold focus:outline-none sm:w-44 lg:w-52 lg:text-[13px]"
+                  />
+                </motion.form>
+              )}
+            </AnimatePresence>
+
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen((prev) => !prev)}
+              aria-label={isSearchOpen ? 'Close search' : 'Open search'}
+              aria-expanded={isSearchOpen}
+              className="flex h-8 w-8 items-center justify-center rounded-xs text-text-primary transition-colors duration-fast hover:bg-bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+            >
+              {isSearchOpen ? (
+                <X className="h-[18px] w-[18px]" strokeWidth={1.6} />
+              ) : (
+                <Search className="h-[18px] w-[18px]" strokeWidth={1.6} />
+              )}
+            </button>
+          </div>
 
           <div className="hidden lg:block">
             <AccountDropdown />
@@ -130,11 +179,6 @@ export function Navbar() {
           </button>
         </div>
       </div>
-
-      <SearchOverlay
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-      />
 
       <MobileNavDrawer
         isOpen={isMobileMenuOpen}

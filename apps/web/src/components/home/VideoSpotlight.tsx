@@ -17,7 +17,7 @@ export function VideoSpotlight() {
   return (
     <LuxeReveal>
       <section className="mx-auto max-w-container px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
-        <div className="grid grid-cols-1 overflow-hidden rounded-xs border border-border-subtle bg-bg-card lg:grid-cols-12">
+        <div className="grid grid-cols-1 overflow-hidden rounded-md border border-border-subtle bg-bg-card lg:grid-cols-12">
           <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:col-span-5 lg:px-14 lg:py-16">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-accent-gold">
               SPOTLIGHT · YOUTUBE PREVIEW

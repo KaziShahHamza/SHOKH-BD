@@ -60,7 +60,7 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryCtaLabel: 'View All',
     secondaryCtaHref: '/shop',
     imageUrl:
-      'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1600&q=80',
   },
   {
     id: 'tshirts',
@@ -76,7 +76,7 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryCtaLabel: 'Explore Watches',
     secondaryCtaHref: '/category/watches',
     imageUrl:
-      'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=1600&q=80',
   },
   {
     id: 'gift',
@@ -86,13 +86,13 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineLine1: 'Thoughtful',
     headlineLine2: 'Gift Editions.',
     description:
-      'Monochrome gift boxes and collector pieces ready for doorstep delivery anywhere in Bangladesh.',
+      'Leather moneybags, oud perfumes, silk ties, belts & bracelets ready for doorstep delivery anywhere in Bangladesh.',
     primaryCtaLabel: 'Shop Gifts →',
     primaryCtaHref: '/category/gift',
     secondaryCtaLabel: 'Track Order',
     secondaryCtaHref: '/track-order',
     imageUrl:
-      'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1600&q=80',
   },
 ];
 
@@ -141,9 +141,8 @@ export function HeroSlider() {
               fill
               priority
               sizes="100vw"
-              className="object-cover opacity-55"
+              className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/90 via-[#0A0A0A]/70 to-[#0A0A0A]/35" />
           </motion.div>
         </AnimatePresence>
 
@@ -155,30 +154,30 @@ export function HeroSlider() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: LUXE_EASE }}
-              className="my-auto max-w-2xl py-6"
+              className="my-auto max-w-xl rounded-md border border-white/60 bg-white/60 p-6 shadow-lg backdrop-blur-2xl sm:p-8"
             >
-              <p className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-accent-gold">
-                {current.code} · {current.label}
+              <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[1.4px] text-accent-gold">
+                {current.label}
               </p>
-              <h1 className="text-4xl font-medium leading-[1.08] tracking-[-1px] text-text-inverse sm:text-5xl lg:text-[52px]">
+              <h1 className="text-3xl font-semibold leading-[1.1] tracking-[-0.8px] text-text-primary sm:text-5xl lg:text-[50px]">
                 {current.headlineLine1}
                 <br />
                 {current.headlineLine2}
               </h1>
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-border-strong sm:text-base">
+              <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-text-secondary sm:text-base">
                 {current.description}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link
                   href={current.primaryCtaHref}
-                  className="inline-flex h-12 items-center justify-center rounded-xs bg-accent-gold px-7 text-sm font-semibold text-text-primary transition-all duration-fast hover:bg-accent-goldHover active:scale-[0.98]"
+                  className="inline-flex h-12 items-center justify-center rounded-xs border border-white/15 bg-bg-inverse/85 px-7 text-sm font-semibold text-text-inverse shadow-sm backdrop-blur-md transition-all duration-fast hover:bg-bg-inverse active:scale-[0.98]"
                 >
                   {current.primaryCtaLabel}
                 </Link>
                 <Link
                   href={current.secondaryCtaHref}
-                  className="inline-flex h-12 items-center justify-center rounded-xs border border-text-inverse/60 bg-bg-inverse/60 px-6 text-sm font-medium text-text-inverse transition-all duration-fast hover:border-text-inverse hover:bg-bg-inverse active:scale-[0.98]"
+                  className="inline-flex h-12 items-center justify-center rounded-xs border border-white/60 bg-white/60 px-6 text-sm font-medium text-text-primary shadow-sm backdrop-blur-md transition-all duration-fast hover:bg-white/80 active:scale-[0.98]"
                 >
                   {current.secondaryCtaLabel}
                 </Link>
@@ -187,11 +186,7 @@ export function HeroSlider() {
           </AnimatePresence>
 
           {/* Bottom Controls */}
-          <div
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="flex items-center justify-between pt-4"
-          >
+          <div className="flex items-center justify-between pt-4">
             <div
               className="flex items-center gap-2.5"
               role="tablist"
