@@ -44,55 +44,55 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryCtaLabel: 'Explore Gifts',
     secondaryCtaHref: '/category/gift',
     imageUrl:
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1649357585015-179ed98f513d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
   {
     id: 'glasses',
     code: 'SLIDE 02',
-    label: 'UV400 Eyewear',
-    subtitle: 'Hand-finished acetate frames',
+    label: 'Brushed Steel Chrono',
+    subtitle: 'Sapphire crystal precision',
     headlineLine1: 'Sharp Lines.',
-    headlineLine2: 'UV400 Clarity.',
+    headlineLine2: 'Timeless Precision.',
     description:
-      'Lightweight optical-grade acetate sunglasses built for bright Dhaka afternoons and effortless everyday wear.',
-    primaryCtaLabel: 'Shop Glasses →',
-    primaryCtaHref: '/category/glasses',
+      'Brushed stainless steel timepieces engineered for Dhaka office days and effortless evening wear.',
+    primaryCtaLabel: 'Shop Watches →',
+    primaryCtaHref: '/category/watches',
     secondaryCtaLabel: 'View All',
     secondaryCtaHref: '/shop',
     imageUrl:
-      'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1670404160620-a3a86428560e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
   {
     id: 'tshirts',
     code: 'SLIDE 03',
-    label: '220 GSM Boxy Tees',
-    subtitle: 'Combed cotton everyday fit',
-    headlineLine1: 'Heavyweight',
-    headlineLine2: '220 GSM Cotton.',
+    label: 'Obsidian Diver 42mm',
+    subtitle: '5 ATM water-resistant steel',
+    headlineLine1: 'Bold Steel.',
+    headlineLine2: 'Built for Daily Wear.',
     description:
-      'Breathable combed cotton silhouettes tailored for structure, drape, and humid Bangladesh summers.',
-    primaryCtaLabel: 'Shop T-Shirts →',
-    primaryCtaHref: '/category/tshirts',
-    secondaryCtaLabel: 'Explore Watches',
-    secondaryCtaHref: '/category/watches',
+      'Solid 316L steel links, luminous hands, and unidirectional bezels — delivered Cash on Delivery across 64 districts.',
+    primaryCtaLabel: 'Shop Watches →',
+    primaryCtaHref: '/category/watches',
+    secondaryCtaLabel: 'Explore Gifts',
+    secondaryCtaHref: '/category/gift',
     imageUrl:
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1766595898967-22c61e0be796?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
   {
     id: 'gift',
     code: 'SLIDE 04',
-    label: 'Curated Gift Sets',
-    subtitle: 'Monochrome gift boxes',
-    headlineLine1: 'Thoughtful',
-    headlineLine2: 'Gift Editions.',
+    label: 'Heritage Dress Editions',
+    subtitle: 'Gift-ready watch boxes',
+    headlineLine1: 'Refined',
+    headlineLine2: 'Watch Editions.',
     description:
-      'Leather moneybags, oud perfumes, silk ties, belts & bracelets ready for doorstep delivery anywhere in Bangladesh.',
-    primaryCtaLabel: 'Shop Gifts →',
-    primaryCtaHref: '/category/gift',
+      'Ultra-slim dress watches and curated gift-ready boxes ready for doorstep delivery anywhere in Bangladesh.',
+    primaryCtaLabel: 'Shop Watches →',
+    primaryCtaHref: '/category/watches',
     secondaryCtaLabel: 'Track Order',
     secondaryCtaHref: '/track-order',
     imageUrl:
-      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1704783354115-a59dcf0bd2ac?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
 ];
 
@@ -154,9 +154,9 @@ export function HeroSlider() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: LUXE_EASE }}
-              className="my-auto max-w-xl rounded-md border border-white/60 bg-white/60 p-6 shadow-lg backdrop-blur-2xl sm:p-8"
+              className="mt-auto mb-4 max-w-xl rounded-md bg-white/65 p-5 shadow-lg backdrop-blur-3xl sm:my-auto sm:p-8"
             >
-              <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[1.4px] text-accent-gold">
+              <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[1.4px] text-[#8A6D3B]">
                 {current.label}
               </p>
               <h1 className="text-3xl font-semibold leading-[1.1] tracking-[-0.8px] text-text-primary sm:text-5xl lg:text-[50px]">
@@ -164,7 +164,7 @@ export function HeroSlider() {
                 <br />
                 {current.headlineLine2}
               </h1>
-              <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-text-secondary sm:text-base">
+              <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-text-primary/90 sm:text-base">
                 {current.description}
               </p>
 
