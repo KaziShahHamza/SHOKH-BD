@@ -123,7 +123,7 @@ export function HeroSlider() {
   const current = HERO_SLIDES[activeIndex] ?? HERO_SLIDES[0]!;
 
   return (
-    <section aria-label="Featured collections">
+    <section aria-label="Featured collections" className="-mt-14 lg:-mt-[72px]">
       {/* Full-Bleed Dark Editorial Banner */}
       <div className="relative overflow-hidden bg-bg-inverse text-text-inverse">
         <AnimatePresence mode="wait">
@@ -147,7 +147,7 @@ export function HeroSlider() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="relative mx-auto flex min-h-[420px] max-w-container flex-col justify-between px-4 py-12 sm:px-6 lg:min-h-[560px] lg:px-8 lg:py-16">
+        <div className="relative mx-auto flex min-h-[100svh] max-w-container flex-col justify-between px-4 pb-12 pt-20 sm:px-6 lg:px-8 lg:pb-16 lg:pt-28">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}

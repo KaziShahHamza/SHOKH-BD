@@ -24,7 +24,7 @@ export function Navbar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-bg-primary/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-bg-primary/85 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-container items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-8">
         {/* Mobile Hamburger */}
         <div className="flex items-center lg:hidden">
@@ -46,7 +46,7 @@ export function Navbar() {
           <img
             src="/brand-icon.jpg"
             alt="SEVEN WEAR"
-            className="h-9 w-9 object-contain lg:h-11 lg:w-11"
+            className="h-9 w-9 object-contain mix-blend-multiply lg:h-11 lg:w-11"
           />
           <span>SEVEN WEAR</span>
         </Link>
