@@ -40,7 +40,7 @@ const envSchema = z
     CLOUDINARY_API_KEY: z.string().min(1).optional(),
     CLOUDINARY_API_SECRET: z.string().min(1).optional(),
     EMAIL_PROVIDER: z.enum(['console', 'smtp', 'resend']).default('console'),
-    EMAIL_FROM: z.string().min(1).default('SHOKH <no-reply@shokh.com>'),
+    EMAIL_FROM: z.string().min(1).default('SEVEN WEAR <no-reply@sevenwear.live>'),
     ADMIN_ORDER_EMAIL: z.string().email().optional(),
     SMTP_HOST: z.string().min(1).optional(),
     SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(465),

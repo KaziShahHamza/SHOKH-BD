@@ -51,7 +51,7 @@ export function VideoSpotlight() {
               >
                 <Image
                   src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=1200&q=80"
-                  alt="SHOKH Studio Lookbook"
+                  alt="SEVEN WEAR Studio Lookbook"
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover opacity-80 transition-transform duration-slow ease-luxe group-hover:scale-[1.03]"
@@ -61,7 +61,7 @@ export function VideoSpotlight() {
                   <Play className="ml-0.5 h-6 w-6 fill-current" />
                 </span>
                 <span className="relative z-10 font-mono text-[11px] uppercase tracking-wider text-text-inverse">
-                  SHOKH STUDIO LOOKBOOK
+                  SEVEN WEAR STUDIO LOOKBOOK
                 </span>
               </button>
             ) : (

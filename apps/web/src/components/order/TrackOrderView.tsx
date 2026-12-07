@@ -64,7 +64,7 @@ export function TrackOrderView() {
           Track Your Order
         </h1>
         <p className="mt-1.5 text-sm text-text-secondary">
-          Enter your SHOKH Order ID and the Bangladesh phone number used at
+          Enter your SEVEN WEAR Order ID and the Bangladesh phone number used at
           checkout.
         </p>
 

@@ -41,9 +41,14 @@ export function Navbar() {
         {/* Brand Wordmark */}
         <Link
           href="/"
-          className="text-lg font-semibold tracking-[1.6px] text-text-primary lg:text-[22px] lg:tracking-[1.8px]"
+          className="flex items-center gap-2 text-lg font-semibold tracking-[1.6px] text-text-primary lg:text-[22px] lg:tracking-[1.8px]"
         >
-          SHOKH
+          <img
+            src="/brand-icon.jpg"
+            alt="SEVEN WEAR"
+            className="h-9 w-9 object-contain lg:h-11 lg:w-11"
+          />
+          <span>SEVEN WEAR</span>
         </Link>
 
         {/* Desktop Category Links */}

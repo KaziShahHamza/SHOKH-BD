@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '@/context/AuthContext';
 
 // --- Props ---
@@ -43,7 +44,11 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
     await logout();
   };
 
-  return (
+  if (typeof document === 'undefined') {
+    return null;
+  }
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
@@ -53,7 +58,7 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-bg-inverse/35"
+            className="fixed inset-0 z-50 bg-bg-inverse/35"
             aria-hidden="true"
           />
 
@@ -65,7 +70,7 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col border-r border-bg-inverse bg-bg-card shadow-drawer"
+            className="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col border-r border-bg-inverse bg-bg-card shadow-drawer"
           >
             <div className="flex h-14 items-center justify-between border-b border-border-subtle px-6">
               <Link
@@ -73,7 +78,7 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
                 onClick={onClose}
                 className="text-lg font-semibold tracking-[1.6px] text-text-primary"
               >
-                SHOKH
+                SEVEN WEAR
               </Link>
               <button
                 type="button"
@@ -202,6 +207,7 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
           </motion.aside>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

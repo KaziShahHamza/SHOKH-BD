@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 // --- Metadata ---
 
 export const metadata: Metadata = {
-  title: 'SHOKH — Minimalist Watches, Glasses, T-Shirts & Gifts',
+  title: 'SEVEN WEAR — Minimalist Watches, Glasses, T-Shirts & Gifts',
   description:
     'Minimalist luxury essentials crafted for Bangladesh. Nationwide Cash on Delivery.',
 };

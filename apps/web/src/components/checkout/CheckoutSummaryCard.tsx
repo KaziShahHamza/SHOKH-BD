@@ -58,7 +58,7 @@ export function CheckoutSummaryCard({
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-[9px] text-text-muted">
-                      SHOKH
+                      SEVEN WEAR
                     </div>
                   )}
                 </div>

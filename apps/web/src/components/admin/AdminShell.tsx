@@ -67,7 +67,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </h1>
           <p className="mt-2 text-xs leading-relaxed text-text-secondary">
             Signed in as <span className="font-medium">{user?.email}</span>.
-            Only administrator accounts can access the SHOKH Admin Console.
+            Only administrator accounts can access the SEVEN WEAR Admin Console.
           </p>
           <Link
             href="/"
@@ -123,7 +123,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               href="/admin"
               className="block text-xl font-semibold tracking-[1.6px] text-text-inverse"
             >
-              SHOKH
+              SEVEN WEAR
             </Link>
             <span className="font-mono text-[10px] font-semibold tracking-wider text-accent-gold">
               ADMIN CONSOLE
@@ -164,7 +164,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <div className="flex items-center justify-between border-b border-[#2A2A2A] px-5 py-4">
                 <div>
                   <span className="block text-lg font-semibold tracking-[1.5px]">
-                    SHOKH
+                    SEVEN WEAR
                   </span>
                   <span className="font-mono text-[10px] text-accent-gold">
                     ADMIN CONSOLE

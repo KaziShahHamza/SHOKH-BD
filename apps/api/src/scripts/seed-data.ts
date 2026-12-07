@@ -3,6 +3,7 @@
 
 import type { ProductCategory, ProductMedia } from '@shokh/shared';
 import { SEED_CATALOG_B } from './seed-catalog-b';
+import { SEED_CATALOG_C } from './seed-catalog-c';
 
 export interface SeedVariant {
   sku: string;
@@ -241,4 +242,5 @@ const SEED_CATALOG_A: SeedProduct[] = [
 export const SEED_PRODUCTS: SeedProduct[] = [
   ...SEED_CATALOG_A,
   ...SEED_CATALOG_B,
+  ...SEED_CATALOG_C,
 ];

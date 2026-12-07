@@ -118,7 +118,7 @@ export default function CartPage() {
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center text-[10px] text-text-muted">
-                          SHOKH
+                          SEVEN WEAR
                         </div>
                       )}
                     </Link>

@@ -178,7 +178,7 @@ export function AdminSettingsView() {
             type="email"
             value={adminOrderEmail}
             onChange={(e) => setAdminOrderEmail(e.target.value)}
-            placeholder="orders@shokh.bd"
+            placeholder="orders@sevenwear.live"
             className="h-10 w-full rounded-xs border border-border-strong px-3 text-sm"
           />
         </div>

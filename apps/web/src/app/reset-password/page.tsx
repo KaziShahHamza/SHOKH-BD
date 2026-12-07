@@ -62,7 +62,7 @@ function ResetPasswordForm() {
     <AuthCard
       eyebrow="PASSWORD RECOVERY"
       title="Set New Password"
-      subtitle="Choose a strong password (at least 8 characters) for your SHOKH account."
+      subtitle="Choose a strong password (at least 8 characters) for your SEVEN WEAR account."
       footer={
         <Link
           href="/login"

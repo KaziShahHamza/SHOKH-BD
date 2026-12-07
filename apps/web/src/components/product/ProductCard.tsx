@@ -56,7 +56,7 @@ export function ProductCard({ product }: ProductCardProps) {
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center font-mono text-[11px] text-text-muted">
-              SHOKH
+              SEVEN WEAR
             </div>
           )}
 
