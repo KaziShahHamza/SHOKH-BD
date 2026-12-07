@@ -1,0 +1,260 @@
+// Curated 5 Watches demo catalog for SEVEN WEAR Bangladesh.
+// Each product has 2 unique product-only images, detailed specs, and BD BDT pricing.
+
+import type { SeedProduct } from './seed-data';
+
+export const SEED_CATALOG_WATCHES: SeedProduct[] = [
+  {
+    title: 'Minimalist Matte Chrono 40mm',
+    slug: 'minimalist-matte-chrono-40mm',
+    category: 'watches',
+    description:
+      'Brushed 316L stainless steel chronograph with Japanese Miyota movement and scratch-resistant mineral glass. Built for daily Dhaka office wear and festive evenings, packed in a matte black gift box.',
+    basePrice: 2850,
+    compareAtPrice: 3400,
+    isFeatured: true,
+    specs: {
+      'Case Diameter': '40mm (10.2mm Slim)',
+      'Case Material': 'Brushed 316L Stainless Steel',
+      Movement: 'Japanese Miyota Quartz Chronograph',
+      'Water Resistance': '3 ATM Splash Resistant',
+      Warranty: '12 Months Service Warranty (BD)',
+    },
+    media: [
+      {
+        id: 'wch-01a',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
+        alt: 'Minimalist Matte Chrono 40mm front dial',
+        isPrimary: true,
+        sortOrder: 0,
+      },
+      {
+        id: 'wch-01b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=80',
+        alt: 'Minimalist Matte Chrono 40mm side profile',
+        isPrimary: false,
+        sortOrder: 1,
+      },
+      {
+        id: 'wch-01-vid',
+        type: 'YOUTUBE_VIDEO',
+        source: 'YOUTUBE',
+        url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        youtubeId: 'dQw4w9WgXcQ',
+        alt: 'Minimalist Matte Chrono 40mm Showcase Video',
+        isPrimary: false,
+        sortOrder: 2,
+      },
+    ],
+    variants: [
+      {
+        sku: 'SW-WCH-CHR-BLK',
+        attributes: { Color: 'Obsidian Black', Size: '40mm' },
+        stock: 15,
+        lowStockThreshold: 4,
+      },
+      {
+        sku: 'SW-WCH-CHR-SLV',
+        attributes: { Color: 'Brushed Silver', Size: '40mm' },
+        stock: 10,
+        lowStockThreshold: 4,
+      },
+    ],
+  },
+  {
+    title: 'Brushed Silver Dress Watch 40mm',
+    slug: 'brushed-silver-dress-watch-40mm',
+    category: 'watches',
+    description:
+      'Ultra-slim 7.5mm brushed silver steel case paired with a sunray dial and soft calfskin strap. Ideal for corporate meetings, university presentations, and formal occasions across Bangladesh.',
+    basePrice: 3600,
+    compareAtPrice: 4200,
+    isFeatured: true,
+    specs: {
+      'Case Diameter': '40mm (7.5mm Ultra-Slim)',
+      Strap: 'Quick-Release Genuine Leather',
+      Movement: 'Japanese Quartz 3-Hand',
+      Glass: 'Hardened Mineral Crystal',
+      Warranty: '12 Months Service Warranty (BD)',
+    },
+    media: [
+      {
+        id: 'wch-02a',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=80',
+        alt: 'Brushed Silver Dress Watch 40mm studio shot',
+        isPrimary: true,
+        sortOrder: 0,
+      },
+      {
+        id: 'wch-02b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=900&q=80',
+        alt: 'Brushed Silver Dress Watch 40mm dial close-up',
+        isPrimary: false,
+        sortOrder: 1,
+      },
+    ],
+    variants: [
+      {
+        sku: 'SW-WCH-SLV-BLK',
+        attributes: { Color: 'Silver / Black Strap', Size: '40mm' },
+        stock: 14,
+        lowStockThreshold: 4,
+      },
+      {
+        sku: 'SW-WCH-SLV-TAN',
+        attributes: { Color: 'Silver / Tan Strap', Size: '40mm' },
+        stock: 9,
+        lowStockThreshold: 4,
+      },
+    ],
+  },
+  {
+    title: 'Obsidian Diver Steel 42mm',
+    slug: 'obsidian-diver-steel-42mm',
+    category: 'watches',
+    description:
+      'Bold 42mm unidirectional bezel timepiece with luminous hands, solid stainless steel link bracelet, and reinforced screw-down caseback built for monsoon weather and travel.',
+    basePrice: 5200,
+    compareAtPrice: 5900,
+    isFeatured: false,
+    specs: {
+      'Case Diameter': '42mm',
+      Bracelet: 'Solid 316L Steel Links',
+      'Water Resistance': '5 ATM Rain & Splash Proof',
+      Lume: 'Super-LumiNova Hands & Markers',
+      Warranty: '12 Months Service Warranty (BD)',
+    },
+    media: [
+      {
+        id: 'wch-03a',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=80',
+        alt: 'Obsidian Diver Steel 42mm front view',
+        isPrimary: true,
+        sortOrder: 0,
+      },
+      {
+        id: 'wch-03b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=80',
+        alt: 'Obsidian Diver Steel 42mm bezel detail',
+        isPrimary: false,
+        sortOrder: 1,
+      },
+    ],
+    variants: [
+      {
+        sku: 'SW-WCH-DIV-OBS',
+        attributes: { Color: 'Obsidian Black', Size: '42mm' },
+        stock: 8,
+        lowStockThreshold: 3,
+      },
+    ],
+  },
+  {
+    title: 'Champagne Gold Heritage 38mm',
+    slug: 'champagne-gold-heritage-38mm',
+    category: 'watches',
+    description:
+      'Timeless 38mm brushed gold-tone case with minimalist baton indices. Designed to pair effortlessly with panjabi, blazers, and formal Eid attire.',
+    basePrice: 3250,
+    compareAtPrice: 3800,
+    isFeatured: false,
+    specs: {
+      'Case Diameter': '38mm Classic Fit',
+      Plating: 'IP Brushed Champagne Gold',
+      Movement: 'Japanese Quartz',
+      Strap: '20mm Quick-Release Leather',
+      Warranty: '12 Months Service Warranty (BD)',
+    },
+    media: [
+      {
+        id: 'wch-04a',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=900&q=80',
+        alt: 'Champagne Gold Heritage 38mm front view',
+        isPrimary: true,
+        sortOrder: 0,
+      },
+      {
+        id: 'wch-04b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80',
+        alt: 'Champagne Gold Heritage 38mm flat lay',
+        isPrimary: false,
+        sortOrder: 1,
+      },
+    ],
+    variants: [
+      {
+        sku: 'SW-WCH-GLD-38',
+        attributes: { Color: 'Champagne Gold', Size: '38mm' },
+        stock: 11,
+        lowStockThreshold: 3,
+      },
+    ],
+  },
+  {
+    title: 'Steel Mesh Field Watch 38mm',
+    slug: 'steel-mesh-field-watch-38mm',
+    category: 'watches',
+    description:
+      'Breathable Milanese stainless steel mesh bracelet engineered for humid Bangladesh summers, paired with a crisp high-contrast dial and date window.',
+    basePrice: 2650,
+    compareAtPrice: 3100,
+    isFeatured: true,
+    specs: {
+      'Case Diameter': '38mm',
+      Strap: 'Breathable Milanese Steel Mesh',
+      Movement: 'Japanese Quartz with Date',
+      'Water Resistance': '3 ATM Splash Resistant',
+      Warranty: '12 Months Service Warranty (BD)',
+    },
+    media: [
+      {
+        id: 'wch-05a',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=900&q=80',
+        alt: 'Steel Mesh Field Watch 38mm front view',
+        isPrimary: true,
+        sortOrder: 0,
+      },
+      {
+        id: 'wch-05b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=900&q=80',
+        alt: 'Steel Mesh Field Watch 38mm mesh detail',
+        isPrimary: false,
+        sortOrder: 1,
+      },
+    ],
+    variants: [
+      {
+        sku: 'SW-WCH-MSH-SLV',
+        attributes: { Color: 'Steel Mesh Silver', Size: '38mm' },
+        stock: 16,
+        lowStockThreshold: 4,
+      },
+      {
+        sku: 'SW-WCH-MSH-BLK',
+        attributes: { Color: 'Steel Mesh Black', Size: '38mm' },
+        stock: 12,
+        lowStockThreshold: 4,
+      },
+    ],
+  },
+];

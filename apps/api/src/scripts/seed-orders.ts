@@ -70,7 +70,7 @@ const DEMO_ORDERS: DemoOrderSpec[] = [
     division: 'Dhaka',
     district: 'Dhaka',
     addressLine: 'Sector 7, Road 12, Uttara, Dhaka 1230',
-    productSlug: 'curated-monochrome-gift-set',
+    productSlug: 'full-grain-leather-moneybag',
     quantity: 2,
   },
   {
@@ -123,7 +123,7 @@ const DEMO_ORDERS: DemoOrderSpec[] = [
     division: 'Dhaka',
     district: 'Gazipur',
     addressLine: 'Chowrasta, Gazipur 1700',
-    productSlug: '1-64-diecast-collector-gt',
+    productSlug: 'royal-oud-amber-eau-de-parfum-50ml',
     quantity: 1,
   },
 ];
