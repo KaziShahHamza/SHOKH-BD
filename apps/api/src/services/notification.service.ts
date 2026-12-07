@@ -46,11 +46,20 @@ export class NotificationService {
       .then((settings) => settings.adminOrderEmail || env.ADMIN_ORDER_EMAIL)
       .then((adminEmail) => {
         if (!adminEmail) return;
+        const recipients = adminEmail
+          .split(',')
+          .map((e) => e.trim())
+          .filter(Boolean);
+        if (recipients.length === 0) return;
         const adminMsg = buildNewOrderAlertAdminEmail(order);
-        return this.safeSend('new-order-alert-admin', {
-          to: adminEmail,
-          ...adminMsg,
-        });
+        return Promise.all(
+          recipients.map((to) =>
+            this.safeSend('new-order-alert-admin', {
+              to,
+              ...adminMsg,
+            }),
+          ),
+        );
       })
       .catch((error: unknown) => {
         const msg = error instanceof Error ? error.message : String(error);
