@@ -1,6 +1,7 @@
 // Root Next.js App Router layout for SHOKH.
 // Loads Inter & JetBrains Mono fonts and mounts global storefront providers and shell.
 
+import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
@@ -67,6 +68,7 @@ fbq('track', 'PageView');`}
         <StorefrontProviders>
           <StorefrontShell>{children}</StorefrontShell>
         </StorefrontProviders>
+        <Analytics />
       </body>
     </html>
   );
