@@ -165,43 +165,26 @@ export function CatalogView({ initialCategory }: CatalogViewProps) {
           <span className="text-text-primary">{pageTitle}</span>
         </nav>
 
-        <div className="mt-3 flex items-baseline justify-between gap-4 sm:justify-start">
-          <h1 className="text-2xl font-medium tracking-[-0.6px] text-text-primary sm:text-[32px]">
-            {pageTitle}
-          </h1>
-          <span className="font-mono text-xs text-text-muted sm:text-[13px]">
-            {total} {total === 1 ? 'ITEM' : 'ITEMS'}
-          </span>
-        </div>
+        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-baseline gap-4">
+            <h1 className="text-2xl font-medium tracking-[-0.6px] text-text-primary sm:text-[32px]">
+              {pageTitle}
+            </h1>
+            <span className="font-mono text-xs text-text-muted sm:text-[13px]">
+              {total} {total === 1 ? 'ITEM' : 'ITEMS'}
+            </span>
+          </div>
 
-        {/* Category Tabs */}
-        <div className="mt-5 flex items-center gap-2.5 overflow-x-auto pb-1">
-          <Link
-            href="/shop"
-            className={`shrink-0 rounded-xs border px-4 py-2 text-xs font-medium transition-colors sm:text-[13px] ${
-              !initialCategory
-                ? 'border-accent-gold bg-bg-inverse text-text-inverse ring-1 ring-accent-gold'
-                : 'border-border-subtle bg-bg-card text-text-secondary hover:text-text-primary'
-            }`}
-          >
-            All
-          </Link>
-          {PRODUCT_CATEGORIES.map((cat) => {
-            const isActive = initialCategory === cat;
-            return (
-              <Link
-                key={cat}
-                href={`/category/${cat}`}
-                className={`shrink-0 rounded-xs border px-4 py-2 text-xs font-medium transition-colors sm:text-[13px] ${
-                  isActive
-                    ? 'border-accent-gold bg-bg-inverse text-text-inverse ring-1 ring-accent-gold'
-                    : 'border-border-subtle bg-bg-card text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {CATEGORY_LABELS[cat]}
-              </Link>
-            );
-          })}
+          <div className="flex flex-wrap items-center gap-3 text-xs text-text-secondary">
+            <span className="inline-flex items-center gap-1.5 rounded-xs border border-border-subtle bg-bg-card px-3 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-gold" />
+              Cash on Delivery · 64 Districts
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-xs border border-border-subtle bg-bg-card px-3 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-bg-inverse" />
+              7-Day Easy Exchange
+            </span>
+          </div>
         </div>
       </div>
 

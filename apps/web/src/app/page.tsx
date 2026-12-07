@@ -1,6 +1,7 @@
-// SHOKH Home page composing HeroSlider, CategoryShowcase, NewArrivals, COD strip, and VideoSpotlight.
-// Matches Minimal Luxe Figma 01-landing-desktop.svg and 01-landing-mobile.svg.
+// SEVEN WEAR Home page composing HeroSlider, CategoryShowcase, NewArrivals,
+// curated Watches/Glasses/T-Shirts rows, COD strip, and VideoSpotlight.
 
+import { CategoryProductsSection } from '@/components/home/CategoryProductsSection';
 import { CategoryShowcase } from '@/components/home/CategoryShowcase';
 import { CodValueStrip } from '@/components/home/CodValueStrip';
 import { HeroSlider } from '@/components/home/HeroSlider';
@@ -15,6 +16,9 @@ export default function HomePage() {
       <HeroSlider />
       <CategoryShowcase />
       <NewArrivalsSection />
+      <CategoryProductsSection category="watches" title="Watches" />
+      <CategoryProductsSection category="glasses" title="Glasses" />
+      <CategoryProductsSection category="tshirts" title="T-Shirts" />
       <CodValueStrip />
       <VideoSpotlight />
     </div>

@@ -31,12 +31,12 @@ const CATEGORY_META: Record<
   tshirts: {
     tagline: '220 GSM Combed Cotton',
     imageUrl:
-      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=900&q=80',
   },
   gift: {
-    tagline: 'Curated Monochrome Sets',
+    tagline: 'Moneybags, Perfumes & More',
     imageUrl:
-      'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80',
   },
 };
 
@@ -65,7 +65,7 @@ export function CategoryShowcase() {
               <LuxeStaggerItem key={category}>
                 <Link
                   href={`/category/${category}`}
-                  className="group relative block aspect-square overflow-hidden rounded-xs border border-border-subtle bg-bg-surface transition-colors duration-fast hover:border-border-strong"
+                  className="group relative block aspect-square overflow-hidden rounded-md border border-border-subtle bg-bg-surface transition-all duration-fast hover:border-border-strong hover:shadow-sm"
                 >
                   <Image
                     src={meta.imageUrl}
@@ -76,7 +76,7 @@ export function CategoryShowcase() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-bg-inverse/45 via-transparent to-transparent" />
 
-                  <div className="absolute bottom-3 left-3 right-3 rounded-xs border border-border-subtle bg-bg-card/95 px-3.5 py-2.5 backdrop-blur-sm sm:right-auto sm:min-w-[168px]">
+                  <div className="absolute bottom-3 left-3 right-3 rounded-md border border-border-subtle bg-bg-card/95 px-3.5 py-2.5 backdrop-blur-sm sm:right-auto sm:min-w-[168px]">
                     <p className="text-sm font-medium text-text-primary sm:text-[15px]">
                       {CATEGORY_LABELS[category]}
                     </p>

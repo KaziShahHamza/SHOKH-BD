@@ -1,10 +1,11 @@
-# SHOKH — Minimalist E-Commerce Store for Bangladesh
+# SEVEN WEAR — Minimalist E-Commerce Store for Bangladesh
 
-**SHOKH** (*passion / hobby*) is a modern, minimalist e-commerce storefront and operations platform built for Bangladesh, offering **Watches, Glasses, T-Shirts, and Gift Products** with nationwide **Cash on Delivery (COD)**, guest & logged-in checkout across all 64 districts, live order tracking, and a full-featured Admin Panel.
+**SEVEN WEAR** (formerly *SHOKH*) is a modern, minimalist e-commerce storefront and operations platform built for Bangladesh, offering **Watches, Glasses, T-Shirts, and Gift Products** with nationwide **Cash on Delivery (COD)**, guest & logged-in checkout across all 64 districts, live order tracking, and a full-featured Admin Panel.
 
-> **Live MVP (`v1.0.0-mvp`):**
-> - **Storefront:** [shokh-web.vercel.app](https://shokh-web.vercel.app)
-> - **API Health:** [shokh-api.vercel.app/api/health](https://shokh-api.vercel.app/api/health)
+> **Live Production:**
+> - **Storefront:** [sevenwear.live](https://sevenwear.live)
+> - **API Health:** [api.sevenwear.live/api/health](https://api.sevenwear.live/api/health)
+> - **Figma Design:** [View Figma Workspace](https://www.figma.com/design/aKSMBxO1tECV6skImUilSm/Shokh?node-id=0-1&t=ghO8JugReTdcYFP3-1)
 
 ---
 
@@ -69,7 +70,7 @@ All 21 storefront, account, and admin screens were designed **Figma-first** for 
 | **Shared** | Shared types, Zod schemas, BD Divisions/Districts dataset (`packages/shared`) |
 | **Database** | MongoDB (Mongoose with atomic transactions for COD stock deduction) |
 | **Media & Email** | Cloudinary + YouTube URLs; Nodemailer (Gmail SMTP) / Resend |
-| **Hosting** | Vercel (`shokh-web` & `shokh-api`) + Hostinger DNS |
+| **Hosting** | Vercel (`sevenwear.live` & `api.sevenwear.live`) + Name.com DNS |
 
 ---
 

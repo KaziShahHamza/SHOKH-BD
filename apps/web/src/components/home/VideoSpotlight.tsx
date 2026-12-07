@@ -17,7 +17,7 @@ export function VideoSpotlight() {
   return (
     <LuxeReveal>
       <section className="mx-auto max-w-container px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
-        <div className="grid grid-cols-1 overflow-hidden rounded-xs border border-border-subtle bg-bg-card lg:grid-cols-12">
+        <div className="grid grid-cols-1 overflow-hidden rounded-md border border-border-subtle bg-bg-card lg:grid-cols-12">
           <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:col-span-5 lg:px-14 lg:py-16">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-accent-gold">
               SPOTLIGHT · YOUTUBE PREVIEW
@@ -50,7 +50,7 @@ export function VideoSpotlight() {
                 className="group relative flex h-full w-full flex-col items-center justify-center gap-4 focus-visible:outline-none"
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=1200&q=80"
+                  src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1200&q=80"
                   alt="SEVEN WEAR Studio Lookbook"
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"

@@ -5,9 +5,10 @@
 
 import { CATEGORY_LABELS, PRODUCT_CATEGORIES } from '@shokh/shared';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { type FormEvent, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '@/context/AuthContext';
 
@@ -22,6 +23,17 @@ interface MobileNavDrawerProps {
 
 export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearchSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmed = searchQuery.trim();
+    onClose();
+    router.push(
+      trimmed ? `/shop?search=${encodeURIComponent(trimmed)}` : '/shop',
+    );
+  };
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -91,6 +103,21 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
             </div>
 
             <div className="flex-1 overflow-y-auto px-6 py-6">
+              <form onSubmit={handleSearchSubmit} className="relative mb-6">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+                  strokeWidth={1.6}
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search watches, glasses, tees..."
+                  aria-label="Search products"
+                  className="h-10 w-full rounded-xs border border-border-strong bg-bg-primary pl-9 pr-3 text-sm text-text-primary placeholder:text-text-muted focus:border-accent-gold focus:outline-none"
+                />
+              </form>
+
               <p className="mb-3 text-[10px] font-medium uppercase tracking-[1px] text-text-muted">
                 SHOP CATEGORIES
               </p>
