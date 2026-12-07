@@ -50,7 +50,7 @@ export function VideoSpotlight() {
                 className="group relative flex h-full w-full flex-col items-center justify-center gap-4 focus-visible:outline-none"
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=1200&q=80"
+                  src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=1200&q=80"
                   alt="SEVEN WEAR Studio Lookbook"
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"

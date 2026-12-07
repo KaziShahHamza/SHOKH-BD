@@ -44,9 +44,9 @@ export function Navbar() {
           className="flex items-center gap-2 text-lg font-semibold tracking-[1.6px] text-text-primary lg:text-[22px] lg:tracking-[1.8px]"
         >
           <img
-            src="/brand-icon.jpg"
+            src="/brand-icon.svg"
             alt="SEVEN WEAR"
-            className="h-9 w-9 object-contain mix-blend-multiply lg:h-11 lg:w-11"
+            className="h-7 w-7 object-contain lg:h-8 lg:w-8"
           />
           <span>SEVEN WEAR</span>
         </Link>
@@ -54,8 +54,25 @@ export function Navbar() {
         {/* Desktop Category Links */}
         <nav
           aria-label="Primary categories"
-          className="hidden items-center gap-10 lg:flex"
+          className="hidden items-center gap-8 lg:flex"
         >
+          <Link
+            href="/shop"
+            className={`relative py-1 text-[15px] font-medium transition-colors duration-fast ${
+              pathname === '/shop'
+                ? 'text-text-primary'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            All
+            {pathname === '/shop' && (
+              <motion.span
+                layoutId="navbar-category-underline"
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-accent-gold"
+              />
+            )}
+          </Link>
           {PRODUCT_CATEGORIES.map((category) => {
             const href = `/category/${category}`;
             const isActive = pathname === href;
@@ -63,9 +80,9 @@ export function Navbar() {
               <Link
                 key={category}
                 href={href}
-                className={`relative py-1 text-[13px] transition-colors duration-fast ${
+                className={`relative py-1 text-[15px] font-medium transition-colors duration-fast ${
                   isActive
-                    ? 'font-medium text-text-primary'
+                    ? 'text-text-primary'
                     : 'text-text-secondary hover:text-text-primary'
                 }`}
               >

@@ -247,53 +247,6 @@ export function HeroSlider() {
           </div>
         </div>
       </div>
-
-      {/* Desktop 4-Slide Filmstrip Preview */}
-      <div className="mx-auto hidden max-w-container px-4 pt-6 sm:px-6 lg:block lg:px-8">
-        <div className="grid grid-cols-4 gap-6">
-          {HERO_SLIDES.map((slide, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`flex items-center gap-3.5 rounded-xs border bg-bg-card p-3 text-left transition-all duration-fast ${
-                  isActive
-                    ? 'border-accent-gold ring-1 ring-accent-gold'
-                    : 'border-border-subtle hover:border-border-strong'
-                }`}
-              >
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xs bg-bg-inverse">
-                  <Image
-                    src={slide.imageUrl}
-                    alt={slide.label}
-                    fill
-                    sizes="64px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p
-                    className={`font-mono text-[10px] font-semibold ${
-                      isActive ? 'text-accent-gold' : 'text-text-muted'
-                    }`}
-                  >
-                    {slide.code}
-                    {isActive ? ' (ACTIVE)' : ''}
-                  </p>
-                  <p className="truncate text-sm font-medium text-text-primary">
-                    {slide.label}
-                  </p>
-                  <p className="truncate text-[11px] text-text-secondary">
-                    {slide.subtitle}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
     </section>
   );
 }
