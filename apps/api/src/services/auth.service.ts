@@ -168,7 +168,7 @@ export class AuthService {
         });
       } else {
         user = await this.users.create({
-          name: payload.name ?? payload.email.split('@')[0] ?? 'SHOKH Customer',
+          name: payload.name ?? payload.email.split('@')[0] ?? 'SEVEN WEAR Customer',
           email: payload.email,
           googleId: payload.sub,
           role: 'CUSTOMER',

@@ -1,4 +1,4 @@
-// HTML and plain-text transactional email templates in SHOKH Minimal Luxe style.
+// HTML and plain-text transactional email templates in SEVEN WEAR Minimal Luxe style.
 // Escapes all dynamic customer and order values to prevent HTML injection.
 
 import type { Order } from '@shokh/shared';
@@ -16,10 +16,10 @@ function wrapLayout(title: string, bodyHtml: string): string {
   return [
     '<div style="background:#F8F9FA;padding:32px 16px;font-family:Arial,sans-serif;color:#1F1F1F;">',
     '<div style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #DCE0E6;padding:28px;">',
-    '<div style="letter-spacing:0.22em;font-weight:700;font-size:18px;border-bottom:1px solid #DCE0E6;padding-bottom:16px;margin-bottom:20px;">SHOKH</div>',
+    '<div style="letter-spacing:0.22em;font-weight:700;font-size:18px;border-bottom:1px solid #DCE0E6;padding-bottom:16px;margin-bottom:20px;">SEVEN WEAR</div>',
     `<h2 style="margin:0 0 12px;font-size:18px;font-weight:600;">${escapeHtml(title)}</h2>`,
     bodyHtml,
-    '<p style="margin-top:24px;padding-top:16px;border-top:1px solid #DCE0E6;font-size:12px;color:#6E7C7C;">SHOKH • Cash on Delivery across Bangladesh</p>',
+    '<p style="margin-top:24px;padding-top:16px;border-top:1px solid #DCE0E6;font-size:12px;color:#6E7C7C;">SEVEN WEAR • Cash on Delivery across Bangladesh</p>',
     '</div>',
     '</div>',
   ].join('');
@@ -41,7 +41,7 @@ export function buildOrderConfirmationCustomerEmail(order: Order) {
   const rows = buildOrderItemsRows(order);
   const html = wrapLayout(
     `Order Confirmed — ${order.orderNumber}`,
-    `<p style="font-size:14px;line-height:1.6;">Hi ${escapeHtml(order.customer.name)}, thank you for shopping with SHOKH. Your Cash on Delivery order has been received.</p>` +
+    `<p style="font-size:14px;line-height:1.6;">Hi ${escapeHtml(order.customer.name)}, thank you for shopping with SEVEN WEAR. Your Cash on Delivery order has been received.</p>` +
       `<table style="width:100%;border-collapse:collapse;margin:16px 0;border-top:1px solid #DCE0E6;border-bottom:1px solid #DCE0E6;">${rows}</table>` +
       `<p style="font-size:14px;margin:4px 0;">Delivery Fee: <strong>৳${order.deliveryFee}</strong></p>` +
       `<p style="font-size:15px;margin:6px 0;">Total Payable (COD): <strong>৳${order.total}</strong></p>` +
@@ -49,9 +49,9 @@ export function buildOrderConfirmationCustomerEmail(order: Order) {
   );
 
   return {
-    subject: `SHOKH Order Confirmation — ${order.orderNumber}`,
+    subject: `SEVEN WEAR Order Confirmation — ${order.orderNumber}`,
     html,
-    text: `Hi ${order.customer.name}, your SHOKH order ${order.orderNumber} (Total: ৳${order.total} COD) is confirmed.`,
+    text: `Hi ${order.customer.name}, your SEVEN WEAR order ${order.orderNumber} (Total: ৳${order.total} COD) is confirmed.`,
   };
 }
 
@@ -66,7 +66,7 @@ export function buildNewOrderAlertAdminEmail(order: Order) {
   );
 
   return {
-    subject: `[SHOKH] New COD Order ${order.orderNumber} — ৳${order.total}`,
+    subject: `[SEVEN WEAR] New COD Order ${order.orderNumber} — ৳${order.total}`,
     html,
     text: `New COD order ${order.orderNumber} from ${order.customer.name} (${order.customer.phone}) for ৳${order.total}.`,
   };
@@ -83,7 +83,7 @@ export function buildOrderStatusUpdateEmail(order: Order) {
   );
 
   return {
-    subject: `SHOKH Order ${order.orderNumber} Update: ${order.orderStatus}`,
+    subject: `SEVEN WEAR Order ${order.orderNumber} Update: ${order.orderStatus}`,
     html,
     text: `Order ${order.orderNumber} status updated to ${order.orderStatus}.`,
   };
@@ -98,15 +98,15 @@ export function buildPasswordResetEmail(
 ) {
   const safeUrl = escapeHtml(resetUrl);
   const html = wrapLayout(
-    'Reset Your SHOKH Password',
+    'Reset Your SEVEN WEAR Password',
     `<p style="font-size:14px;line-height:1.6;">Hi ${escapeHtml(name)}, click the button below to reset your password. This link expires in ${ttlMinutes} minutes.</p>` +
       `<p style="margin:20px 0;"><a href="${safeUrl}" style="display:inline-block;background:#1F1F1F;color:#FFFFFF;text-decoration:none;padding:12px 22px;font-size:14px;">Reset Password</a></p>` +
       `<p style="font-size:12px;color:#6E7C7C;">If you did not request this, you can safely ignore this email.</p>`,
   );
 
   return {
-    subject: 'Reset your SHOKH password',
+    subject: 'Reset your SEVEN WEAR password',
     html,
-    text: `Reset your SHOKH password within ${ttlMinutes} minutes: ${resetUrl}`,
+    text: `Reset your SEVEN WEAR password within ${ttlMinutes} minutes: ${resetUrl}`,
   };
 }

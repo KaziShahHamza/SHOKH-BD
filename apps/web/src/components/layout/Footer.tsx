@@ -23,7 +23,7 @@ export function Footer() {
               href="/"
               className="inline-block text-xl font-semibold tracking-[1.8px] text-text-inverse lg:text-[22px]"
             >
-              SHOKH
+              SEVEN WEAR
             </Link>
             <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-text-muted">
               Minimalist watches, glasses, t-shirts &amp; gift essentials
@@ -33,7 +33,7 @@ export function Footer() {
               Dhaka, Bangladesh · 64 Districts Delivery
             </p>
             <p className="mt-1.5 font-mono text-xs text-text-muted">
-              support@shokh.bd · +880 1XXX-XXXXXX
+              support@sevenwear.live · +880 1XXX-XXXXXX
             </p>
             <div className="mt-5 flex items-center gap-4 text-xs font-medium text-text-inverse">
               <span>Instagram</span>
@@ -141,7 +141,7 @@ export function Footer() {
 
         {/* Bottom Legal Bar */}
         <div className="mt-12 flex flex-col gap-3 border-t border-[#2A2A2A] pt-6 text-xs text-text-muted lg:flex-row lg:items-center lg:justify-between">
-          <p>© 2026 SHOKH Bangladesh. All rights reserved.</p>
+          <p>© 2026 SEVEN WEAR Bangladesh. All rights reserved.</p>
           <p className="text-text-secondary">
             Privacy Policy · Terms of Service
           </p>

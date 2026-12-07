@@ -188,7 +188,7 @@ export function OrderTimeline({ order }: { order: Order }) {
         >
           Continue Shopping
         </Link>
-        <p className="text-xs text-text-muted">Need help? support@shokh.bd</p>
+        <p className="text-xs text-text-muted">Need help? support@sevenwear.live</p>
       </div>
     </div>
   );

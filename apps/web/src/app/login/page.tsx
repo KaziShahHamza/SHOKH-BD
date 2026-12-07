@@ -77,13 +77,13 @@ function LoginForm() {
 
   return (
     <AuthCard
-      eyebrow="SHOKH ACCOUNT"
+      eyebrow="SEVEN WEAR ACCOUNT"
       title="Sign In"
       subtitle="Access your saved Bangladesh addresses, order history, and live parcel tracking."
       footer={
         <div className="space-y-2">
           <p>
-            New to SHOKH?{' '}
+            New to SEVEN WEAR?{' '}
             <Link
               href="/signup"
               className="font-medium text-text-primary underline hover:text-accent-gold"
