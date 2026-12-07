@@ -175,10 +175,10 @@ export function AdminSettingsView() {
             Admin Order Alert Email (Optional Override)
           </label>
           <input
-            type="email"
+            type="text"
             value={adminOrderEmail}
             onChange={(e) => setAdminOrderEmail(e.target.value)}
-            placeholder="orders@sevenwear.live"
+            placeholder="orders@sevenwear.live, partner@gmail.com"
             className="h-10 w-full rounded-xs border border-border-strong px-3 text-sm"
           />
         </div>

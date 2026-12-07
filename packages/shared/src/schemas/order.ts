@@ -50,7 +50,20 @@ export const updateStoreSettingsSchema = z.object({
   outsideDhakaFee: z.number().int().min(0).max(3000),
   freeShippingThreshold: z.number().int().min(0).max(100_000).nullable(),
   announcementText: z.string().trim().min(1).max(200),
-  adminOrderEmail: emailSchema.optional().or(z.literal('')),
+  adminOrderEmail: z
+    .string()
+    .trim()
+    .refine(
+      (val) =>
+        val === '' ||
+        val
+          .split(',')
+          .map((e) => e.trim())
+          .filter(Boolean)
+          .every((e) => emailSchema.safeParse(e).success),
+      { message: 'Enter one or more valid comma-separated email addresses' },
+    )
+    .optional(),
 });
 
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;
