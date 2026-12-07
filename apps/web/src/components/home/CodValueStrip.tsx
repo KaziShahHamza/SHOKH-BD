@@ -25,16 +25,12 @@ export function CodValueStrip() {
       title: 'Quality Checked',
       subtitle: 'Inspected before dispatch',
     },
-    {
-      title: '7-Day Easy Exchange',
-      subtitle: 'Hassle-free size & defect swap',
-    },
   ];
 
   return (
     <LuxeReveal>
       <section className="mx-auto max-w-container px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
-        <div className="grid grid-cols-1 divide-y divide-border-subtle rounded-xs border border-border-subtle bg-bg-card sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <div className="grid grid-cols-1 divide-y divide-border-subtle rounded-xs border border-border-subtle bg-bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {items.map((item) => (
             <div key={item.title} className="px-6 py-6 text-center">
               <p className="text-sm font-medium text-text-primary">

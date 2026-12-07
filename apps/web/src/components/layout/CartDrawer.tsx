@@ -299,7 +299,7 @@ export function CartDrawer() {
                 </div>
 
                 <p className="mt-3 text-center font-mono text-[10px] text-text-muted">
-                  PAYMENT: CASH ON DELIVERY (COD) · 7-DAY EXCHANGE
+                  PAYMENT: CASH ON DELIVERY (COD)
                 </p>
               </div>
             )}

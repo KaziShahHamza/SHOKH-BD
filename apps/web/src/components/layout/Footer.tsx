@@ -94,9 +94,6 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <span className="text-text-muted">7-Day Easy Exchange</span>
-                </li>
-                <li>
                   <span className="text-text-muted">Size &amp; Fit Guide</span>
                 </li>
               </ul>
