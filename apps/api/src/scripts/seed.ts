@@ -67,14 +67,12 @@ async function runSeed(): Promise<void> {
     console.log(`Demo customer already exists: ${CUSTOMER_EMAIL}`);
   }
 
-  // 3. Optionally Clear Existing Products & Variants (--reset-products)
-  if (process.argv.includes('--reset-products')) {
-    await ProductVariantModel.deleteMany({});
-    await ProductModel.deleteMany({});
-    console.log('Cleared all existing products and variants.');
-  }
+  // 3. Clear All Existing Products & Variants so DB always has exact 20 unique products
+  await ProductVariantModel.deleteMany({});
+  await ProductModel.deleteMany({});
+  console.log('Cleared all existing products and variants.');
 
-  // 4. Ensure Demo Products & Variants (5 per category = 20 total)
+  // 4. Seed Demo Products & Variants (5 per category = 20 total)
   for (const item of SEED_PRODUCTS) {
     const existing = await productRepository.findBySlug(item.slug);
     if (existing) {

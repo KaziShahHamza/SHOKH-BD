@@ -76,7 +76,7 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryCtaLabel: 'Explore Watches',
     secondaryCtaHref: '/category/watches',
     imageUrl:
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1600&q=80',
   },
   {
     id: 'gift',
