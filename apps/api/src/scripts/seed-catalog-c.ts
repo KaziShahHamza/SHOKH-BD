@@ -1,9 +1,10 @@
-// Additional 10 curated demo products across Watches, Glasses, T-Shirts, and Gifts.
-// Spread into SEED_PRODUCTS in seed-data.ts for idempotent seeding.
+// Additional 10 curated demo products across Watches, Glasses, T-Shirts, and BD Gifts.
+// Every product has 2 unique product-only images (no human models, no duplicates).
 
 import type { SeedProduct } from './seed-data';
 
 export const SEED_CATALOG_C: SeedProduct[] = [
+  // --- Watches (3) ---
   {
     title: 'Brushed Silver Dress Watch 40mm',
     slug: 'brushed-silver-dress-watch-40mm',
@@ -16,13 +17,22 @@ export const SEED_CATALOG_C: SeedProduct[] = [
     specs: { 'Case Diameter': '40mm', Movement: 'Japanese Quartz' },
     media: [
       {
-        id: 'med-c-01',
+        id: 'med-c-01a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
         url: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=80',
-        alt: 'Brushed Silver Dress Watch 40mm',
+        alt: 'Brushed Silver Dress Watch 40mm front view',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-01b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=900&q=80',
+        alt: 'Brushed Silver Dress Watch 40mm detail',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
@@ -52,13 +62,22 @@ export const SEED_CATALOG_C: SeedProduct[] = [
     specs: { 'Case Diameter': '42mm', 'Water Resistance': '100m' },
     media: [
       {
-        id: 'med-c-02',
+        id: 'med-c-02a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
         url: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=80',
-        alt: 'Obsidian Diver Automatic 42mm',
+        alt: 'Obsidian Diver Automatic 42mm front view',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-02b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=80',
+        alt: 'Obsidian Diver Automatic 42mm side dial',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
@@ -81,13 +100,22 @@ export const SEED_CATALOG_C: SeedProduct[] = [
     specs: { 'Case Diameter': '36mm', Strap: 'Quick-Release Leather' },
     media: [
       {
-        id: 'med-c-03',
+        id: 'med-c-03a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
         url: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=900&q=80',
-        alt: 'Champagne Gold Minimalist 36mm',
+        alt: 'Champagne Gold Minimalist 36mm front view',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-03b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80',
+        alt: 'Champagne Gold Minimalist 36mm flat lay',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
@@ -99,6 +127,8 @@ export const SEED_CATALOG_C: SeedProduct[] = [
       },
     ],
   },
+
+  // --- Glasses (2) ---
   {
     title: 'Tortoiseshell Round UV400 Frame',
     slug: 'tortoiseshell-round-uv400-frame',
@@ -111,13 +141,22 @@ export const SEED_CATALOG_C: SeedProduct[] = [
     specs: { Protection: 'UV400 Polarized', Material: 'Italian Acetate' },
     media: [
       {
-        id: 'med-c-04',
+        id: 'med-c-04a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
         url: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80',
-        alt: 'Tortoiseshell Round UV400 Frame',
+        alt: 'Tortoiseshell Round UV400 Frame front view',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-04b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&q=80',
+        alt: 'Tortoiseshell Round UV400 Frame angle view',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
@@ -140,13 +179,22 @@ export const SEED_CATALOG_C: SeedProduct[] = [
     specs: { Protection: 'UV400 Polarized', Frame: 'Lightweight TR90' },
     media: [
       {
-        id: 'med-c-05',
+        id: 'med-c-05a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
-        url: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80',
-        alt: 'Matte Graphite Wayfarer UV400',
+        url: 'https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=900&q=80',
+        alt: 'Matte Graphite Wayfarer UV400 front view',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-05b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=900&q=80',
+        alt: 'Matte Graphite Wayfarer UV400 flat lay',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
@@ -158,6 +206,8 @@ export const SEED_CATALOG_C: SeedProduct[] = [
       },
     ],
   },
+
+  // --- T-Shirts (2, flat-lay product-only) ---
   {
     title: 'Relaxed Drop-Shoulder Tee — Bone',
     slug: 'relaxed-drop-shoulder-tee-bone',
@@ -170,13 +220,22 @@ export const SEED_CATALOG_C: SeedProduct[] = [
     specs: { Fabric: '240 GSM Combed Cotton', Fit: 'Relaxed Boxy' },
     media: [
       {
-        id: 'med-c-06',
+        id: 'med-c-06a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
-        url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
-        alt: 'Relaxed Drop-Shoulder Tee — Bone',
+        url: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=900&q=80',
+        alt: 'Relaxed Drop-Shoulder Tee — Bone flat lay',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-06b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80',
+        alt: 'Relaxed Drop-Shoulder Tee — Bone folded stack',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
@@ -195,41 +254,6 @@ export const SEED_CATALOG_C: SeedProduct[] = [
     ],
   },
   {
-    title: 'Essential Charcoal Pima Tee',
-    slug: 'essential-charcoal-pima-tee',
-    category: 'tshirts',
-    description:
-      'Breathable long-staple Pima cotton tailored for humid Dhaka summers.',
-    basePrice: 890,
-    isFeatured: false,
-    specs: { Fabric: '100% Pima Cotton', Fit: 'Tailored Regular' },
-    media: [
-      {
-        id: 'med-c-07',
-        type: 'IMAGE',
-        source: 'EXTERNAL_URL',
-        url: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80',
-        alt: 'Essential Charcoal Pima Tee',
-        isPrimary: true,
-        sortOrder: 0,
-      },
-    ],
-    variants: [
-      {
-        sku: 'TEE-CHR-M',
-        attributes: { color: 'Charcoal', colorHex: '#2B2B2B', size: 'M' },
-        stock: 22,
-        lowStockThreshold: 5,
-      },
-      {
-        sku: 'TEE-CHR-XL',
-        attributes: { color: 'Charcoal', colorHex: '#2B2B2B', size: 'XL' },
-        stock: 12,
-        lowStockThreshold: 5,
-      },
-    ],
-  },
-  {
     title: 'Olive Heavyweight Pocket Tee',
     slug: 'olive-heavyweight-pocket-tee',
     category: 'tshirts',
@@ -240,13 +264,22 @@ export const SEED_CATALOG_C: SeedProduct[] = [
     specs: { Fabric: '230 GSM Garment-Dyed', Fit: 'Regular' },
     media: [
       {
-        id: 'med-c-08',
+        id: 'med-c-07a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
         url: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80',
-        alt: 'Olive Heavyweight Pocket Tee',
+        alt: 'Olive Heavyweight Pocket Tee hanger view',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-07b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80',
+        alt: 'Olive Heavyweight Pocket Tee fabric detail',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
@@ -258,60 +291,125 @@ export const SEED_CATALOG_C: SeedProduct[] = [
       },
     ],
   },
+
+  // --- BD-Context Gifts (3: Moneybag, Perfume, Silk Tie & Bracelet) ---
   {
-    title: 'Executive Leather Desk & Wallet Set',
-    slug: 'executive-leather-desk-wallet-set',
+    title: 'Full-Grain Leather Moneybag',
+    slug: 'full-grain-leather-moneybag',
     category: 'gift',
     description:
-      'Full-grain bifold cardholder, brass-accented pen, and leather valet tray in a gift box.',
-    basePrice: 2450,
-    compareAtPrice: 2900,
+      'Hand-stitched full-grain leather bifold moneybag with RFID lining and 8 card slots in a presentation box.',
+    basePrice: 1450,
+    compareAtPrice: 1750,
     isFeatured: true,
-    specs: { Contents: 'Cardholder, Pen, Valet Tray', Packaging: 'Gift Box' },
+    specs: { Material: 'Full-Grain Leather', Slots: '8 Card + 2 Cash' },
     media: [
       {
-        id: 'med-c-09',
+        id: 'med-c-08a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
-        url: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80',
-        alt: 'Executive Leather Desk & Wallet Set',
+        url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80',
+        alt: 'Full-Grain Leather Moneybag front view',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-08b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
+        alt: 'Full-Grain Leather Moneybag detail',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
       {
-        sku: 'GFT-EXC-BRN',
-        attributes: { color: 'Espresso Brown', colorHex: '#4A3525', size: 'Gift Box' },
-        stock: 10,
-        lowStockThreshold: 3,
+        sku: 'GFT-WLT-BRN',
+        attributes: { color: 'Espresso Brown', colorHex: '#4A3525', size: 'Standard' },
+        stock: 16,
+        lowStockThreshold: 4,
+      },
+      {
+        sku: 'GFT-WLT-BLK',
+        attributes: { color: 'Matte Black', colorHex: '#1F1F1F', size: 'Standard' },
+        stock: 12,
+        lowStockThreshold: 4,
       },
     ],
   },
   {
-    title: 'Minimalist Ceramic Pour-Over Gift Box',
-    slug: 'minimalist-ceramic-pour-over-gift-box',
+    title: 'Oud & Amber Eau de Parfum 50ml',
+    slug: 'oud-amber-eau-de-parfum-50ml',
     category: 'gift',
     description:
-      'Matte porcelain dripper, matching server mug, and brass measuring scoop.',
-    basePrice: 1850,
-    isFeatured: false,
-    specs: { Material: 'Matte Porcelain', Packaging: 'Gift Box' },
+      'Long-lasting woody oud, warm amber, and bergamot fragrance crafted for evening and festive wear in Bangladesh.',
+    basePrice: 2250,
+    compareAtPrice: 2650,
+    isFeatured: true,
+    specs: { Volume: '50ml EDP', Notes: 'Oud, Amber, Bergamot' },
     media: [
       {
-        id: 'med-c-10',
+        id: 'med-c-09a',
         type: 'IMAGE',
         source: 'EXTERNAL_URL',
-        url: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80',
-        alt: 'Minimalist Ceramic Pour-Over Gift Box',
+        url: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80',
+        alt: 'Oud & Amber Eau de Parfum 50ml bottle',
         isPrimary: true,
         sortOrder: 0,
+      },
+      {
+        id: 'med-c-09b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80',
+        alt: 'Oud & Amber Eau de Parfum 50ml studio shot',
+        isPrimary: false,
+        sortOrder: 1,
       },
     ],
     variants: [
       {
-        sku: 'GFT-COF-WHT',
-        attributes: { color: 'Porcelain White', colorHex: '#F2F3F5', size: 'Gift Box' },
+        sku: 'GFT-PRF-50ML',
+        attributes: { color: 'Amber Glass', colorHex: '#C8A96B', size: '50ml' },
+        stock: 15,
+        lowStockThreshold: 4,
+      },
+    ],
+  },
+  {
+    title: 'Executive Silk Necktie & Bracelet Set',
+    slug: 'executive-silk-necktie-bracelet-set',
+    category: 'gift',
+    description:
+      'Woven midnight silk necktie paired with a minimalist braided leather & brushed steel wrist bracelet.',
+    basePrice: 1650,
+    isFeatured: false,
+    specs: { Tie: '100% Woven Silk', Bracelet: 'Braided Leather & 316L Steel' },
+    media: [
+      {
+        id: 'med-c-10a',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1589756823695-278bc923f962?auto=format&fit=crop&w=900&q=80',
+        alt: 'Executive Silk Necktie & Bracelet Set',
+        isPrimary: true,
+        sortOrder: 0,
+      },
+      {
+        id: 'med-c-10b',
+        type: 'IMAGE',
+        source: 'EXTERNAL_URL',
+        url: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80',
+        alt: 'Braided Leather & Steel Bracelet detail',
+        isPrimary: false,
+        sortOrder: 1,
+      },
+    ],
+    variants: [
+      {
+        sku: 'GFT-TIE-BRC-01',
+        attributes: { color: 'Midnight Navy', colorHex: '#1B263B', size: 'Gift Box' },
         stock: 12,
         lowStockThreshold: 4,
       },
