@@ -180,10 +180,6 @@ export function CatalogView({ initialCategory }: CatalogViewProps) {
               <span className="h-1.5 w-1.5 rounded-full bg-accent-gold" />
               Cash on Delivery · 64 Districts
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-xs border border-border-subtle bg-bg-card px-3 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-bg-inverse" />
-              7-Day Easy Exchange
-            </span>
           </div>
         </div>
       </div>

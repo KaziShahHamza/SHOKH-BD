@@ -193,7 +193,7 @@ export default function CartPage() {
           <div className="mt-5 rounded-xs border border-border-subtle bg-bg-surface px-5 py-4 text-xs text-text-secondary">
             All-Bangladesh Cash on Delivery · Inside Dhaka{' '}
             {formatBdt(insideDhakaFee)} · Outside Dhaka{' '}
-            {formatBdt(outsideDhakaFee)} · 7-Day Easy Exchange
+            {formatBdt(outsideDhakaFee)}
           </div>
         </div>
 
