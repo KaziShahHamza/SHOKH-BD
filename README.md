@@ -7,22 +7,6 @@
 > - **API Health:** [api.sevenwear.live/api/health](https://api.sevenwear.live/api/health)
 > - **Figma Design:** [View Figma Workspace](https://www.figma.com/design/aKSMBxO1tECV6skImUilSm/Shokh?node-id=0-1&t=ghO8JugReTdcYFP3-1)
 
----
-
-## Key Features
-
-### For Shoppers
-- **Curated Catalog:** Browse **Watches**, **Glasses**, **T-Shirts**, and **Gifts** with category filters, attribute/price sorting, and animated search.
-- **Rich Product Detail Pages:** Color-to-image gallery sliding, zoomable image lightbox modal, StarTech-style specification & description tabs, and embedded YouTube showcase videos.
-- **Flexible Checkout (Guest & Account):** Order as a guest or sign in (Email/Password or **Continue with Google**) to save Bangladesh delivery addresses and view order history.
-- **Bangladesh-Ready Shipping:** 8 Divisions & 64 Districts selector, `01XXXXXXXXX` phone validation, 2-tier flat delivery fee (Inside Dhaka vs. Outside Dhaka), and configurable free-shipping threshold.
-- **Live Order Tracking:** Track any parcel via Order Number + Phone on `/track-order` through `Pending → Confirmed → Shipped → Delivered`.
-
-### For Store Admins (`/admin`)
-- **Analytics Dashboard:** Revenue, order status breakdown, COD cash flow, top-selling products, and low-stock restock alerts.
-- **Product & Variant Manager:** Full CRUD with SKU/color/size stock control, Cloudinary image uploads, external URLs, and YouTube video embeds.
-- **Order Pipeline & Printing:** Status updates (with automatic stock restoration on `Cancelled` / `Returned`), courier tracking, COD risk flags, and **1-click printable COD Packing Slip / Invoice**.
-- **Store Settings:** Configurable Inside/Outside Dhaka fees, free-shipping threshold, and announcement bar.
 
 ---
 
@@ -58,6 +42,24 @@ All 21 storefront, account, and admin screens were designed **Figma-first** for 
 ![SHOKH Design System Desktop](./design/figma/00-design-system-desktop.svg)
 
 </details>
+
+---
+
+## Key Features
+
+### For Shoppers
+- **Curated Catalog:** Browse **Watches**, **Glasses**, **T-Shirts**, and **Gifts** with category filters, attribute/price sorting, and animated search.
+- **Rich Product Detail Pages:** Color-to-image gallery sliding, zoomable image lightbox modal, StarTech-style specification & description tabs, and embedded YouTube showcase videos.
+- **Flexible Checkout (Guest & Account):** Order as a guest or sign in (Email/Password or **Continue with Google**) to save Bangladesh delivery addresses and view order history.
+- **Bangladesh-Ready Shipping:** 8 Divisions & 64 Districts selector, `01XXXXXXXXX` phone validation, 2-tier flat delivery fee (Inside Dhaka vs. Outside Dhaka), and configurable free-shipping threshold.
+- **Live Order Tracking:** Track any parcel via Order Number + Phone on `/track-order` through `Pending → Confirmed → Shipped → Delivered`.
+
+### For Store Admins (`/admin`)
+- **Analytics Dashboard:** Revenue, order status breakdown, COD cash flow, top-selling products, and low-stock restock alerts.
+- **Product & Variant Manager:** Full CRUD with SKU/color/size stock control, Cloudinary image uploads, external URLs, and YouTube video embeds.
+- **Order Pipeline & Printing:** Status updates (with automatic stock restoration on `Cancelled` / `Returned`), courier tracking, COD risk flags, and **1-click printable COD Packing Slip / Invoice**.
+- **Store Settings:** Configurable Inside/Outside Dhaka fees, free-shipping threshold, and announcement bar.
+
 
 ---
 
