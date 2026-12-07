@@ -83,6 +83,8 @@ Each milestone uses **one branch at a time**, merged to `main` via PR, then dele
 
 ### Phase 2: Growth & Expansion (Post-MVP)
 1. **Digital Payments (`feat/payments`):** Implement `bKash`, `Nagad`, and `SSLCommerz` / Card adapters behind `IPaymentProvider` without changing core order creation logic.
+   - **Dev / Demo Option:** Add a **Stripe Test Mode** adapter (`ENABLE_STRIPE_TEST=true`) for free local card & webhook testing (note: Stripe does not support live Bangladesh BDT merchant payouts).
+   - **Zero-Fee BD Option:** Optionally support **Manual bKash / Nagad (TrxID verification)** with admin approval before automated live gateways are onboarded.
 2. **Courier Integrations (`feat/couriers`):** Plug in Steadfast / Pathao / RedX adapters behind `ICourierProvider` for automated parcel booking, label generation, and live tracking webhooks.
 3. **Database Migration (Optional, `refactor/postgres-prisma`):** Swap MongoDB repositories for PostgreSQL / Supabase implementations if relational reporting or Supabase features are needed.
 4. **Customer Growth Features:** Discount coupons/promo codes, verified product reviews & ratings, wishlist, Bangla language toggle (`EN` / `BN`), and SMS order alerts (BD SMS gateway).
