@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ProductCard } from '@/components/product/ProductCard';
 import { useCart } from '@/context/CartContext';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
+import { trackAddToCart, trackViewItem } from '@/lib/analytics';
 import { api } from '@/lib/api';
 import { formatAttributes } from '@/lib/format';
 import { ProductGallery } from './ProductGallery';
@@ -76,6 +77,12 @@ export function ProductDetailView({ slug }: { slug: string }) {
         }
         const loaded = data.product;
         setProduct(loaded);
+        trackViewItem({
+          id: loaded.id,
+          title: loaded.title,
+          category: loaded.category,
+          price: loaded.basePrice,
+        });
 
         const defaultVariant =
           loaded.variants.find((v) => v.stock > 0) ?? loaded.variants[0];
@@ -249,6 +256,13 @@ export function ProductDetailView({ slug }: { slug: string }) {
       return;
     }
     addItem(buildCartPayload(), true);
+    trackAddToCart({
+      id: product.id,
+      title: product.title,
+      variant: formatAttributes(activeVariant.attributes) || activeVariant.sku,
+      price: unitPrice,
+      quantity,
+    });
   };
 
   const handleOrderNowCod = () => {
@@ -256,6 +270,13 @@ export function ProductDetailView({ slug }: { slug: string }) {
       return;
     }
     addItem(buildCartPayload(), false);
+    trackAddToCart({
+      id: product.id,
+      title: product.title,
+      variant: formatAttributes(activeVariant.attributes) || activeVariant.sku,
+      price: unitPrice,
+      quantity,
+    });
     router.push('/checkout');
   };
 

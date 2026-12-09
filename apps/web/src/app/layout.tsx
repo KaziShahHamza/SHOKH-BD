@@ -1,16 +1,25 @@
-// Root Next.js App Router layout for SHOKH.
-// Loads Inter & JetBrains Mono fonts and mounts global storefront providers and shell.
+// Root Next.js App Router layout for SEVEN WEAR.
+// Mounts fonts, SEO metadata, GA4, Meta Pixel, Vercel Analytics, and Speed Insights.
 
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { StorefrontProviders } from '@/components/layout/StorefrontProviders';
 import { StorefrontShell } from '@/components/layout/StorefrontShell';
+import {
+  buildOrganizationJsonLd,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/seo';
 import './globals.css';
 
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 
 // --- Typography ---
 
@@ -29,17 +38,74 @@ const jetbrainsMono = JetBrains_Mono({
 // --- Metadata ---
 
 export const metadata: Metadata = {
-  title: 'SEVEN WEAR — Minimalist Watches, Glasses, T-Shirts & Gifts',
-  description:
-    'Minimalist luxury essentials crafted for Bangladesh. Nationwide Cash on Delivery.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} — Minimalist Watches, Glasses, T-Shirts & Gifts`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_BD',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — Minimalist Watches, Glasses, T-Shirts & Gifts`,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: '/brand-logo.png',
+        alt: `${SITE_NAME} Bangladesh`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} — Minimalist Watches, Glasses, T-Shirts & Gifts`,
+    description: SITE_DESCRIPTION,
+    images: ['/brand-logo.png'],
+  },
+  ...(GSC_VERIFICATION
+    ? {
+        verification: {
+          google: GSC_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 // --- Root Layout ---
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const organizationJsonLd = buildOrganizationJsonLd();
+
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-bg-primary font-sans text-text-primary antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
+
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: true });`}
+            </Script>
+          </>
+        )}
+
         {META_PIXEL_ID && (
           <>
             <Script id="meta-pixel" strategy="afterInteractive">
@@ -65,10 +131,12 @@ fbq('track', 'PageView');`}
             </noscript>
           </>
         )}
+
         <StorefrontProviders>
           <StorefrontShell>{children}</StorefrontShell>
         </StorefrontProviders>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
