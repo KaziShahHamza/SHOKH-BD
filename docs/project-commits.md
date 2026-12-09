@@ -106,13 +106,33 @@
 
 ## Phase 2: Growth & Expansion (Post-MVP)
 
-- **Milestone 2.1 (`feat/payments` → PR #6 → `v1.1.0-payments`):**
+### Milestone 2.0 — Product Video UX, Analytics/SEO, Production Cleanup & Steadfast Courier
+**Branch:** `feat/video-seo-steadfast`
+
+- [x] **Batch 2.0.A — Docs Cleanup & Commit Plan**
+  - **Commit:** `docs: trim roadmap scope, remove launch plan doc, and add Milestone 2.0 commit plan`
+  - **Scope:** Remove Database Migration, Bangla language toggle, and BD SMS order alerts from `docs/project-plan.md`, delete `docs/sevenwear-launch-plan.md`, and record the Milestone 2.0 commit plan in `docs/project-commits.md`.
+- [ ] **Batch 2.0.B — Mobile Shorts UX & Dedicated Product Video Section**
+  - **Commit:** `feat(web): improve mobile Shorts playback and add dedicated product video section`
+  - **Scope:** Auto-detect YouTube Shorts (`/shorts/`) for vertical `9:16` framing in `YouTubeLiteEmbed`, hide/reposition gallery arrows on video slides so they never overlap the YouTube fullscreen button, add a dedicated **Product Videos** section above Specifications when a product has videos, and remove the redundant `Video` tab from `ProductTabs`.
+- [ ] **Batch 2.0.C — Production Demo Data Guard & Cleanup Script**
+  - **Commit:** `chore(api): guard demo seed in production and add demo data cleanup script`
+  - **Scope:** Block accidental `seed.ts` execution when `NODE_ENV=production` (unless `--force`), and add `apps/api/src/scripts/cleanup-demo.ts` (`npm run cleanup:demo --workspace=@shokh/api`, with `--dry-run` support) to safely remove `SHK-DEMO-*` orders, demo phone risk flags, and demo accounts (`customer@shokh.bd`, `admin@shokh.bd`) without touching real admin accounts.
+- [ ] **Batch 2.0.D — GA4, Google Search Console, Basic SEO & Admin Analytics Card**
+  - **Commit 1:** `feat(web): add GA4 e-commerce tracking, GSC verification, sitemap, robots, and PDP/category SEO`
+  - **Commit 2:** `feat(admin): add Web Analytics & SEO status card with Vercel, GA4, and GSC links`
+  - **Scope:** Wire GA4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID`) + `view_item` / `add_to_cart` / `begin_checkout` / `purchase` events, GSC verification (`NEXT_PUBLIC_GSC_VERIFICATION`), dynamic `sitemap.ts`, `robots.ts`, `metadataBase`, OpenGraph/Twitter cards, dynamic `generateMetadata` + JSON-LD (`Organization`, `Product`), and Admin Dashboard "Web Analytics & SEO" status/links card.
+- [ ] **Batch 2.0.E — Steadfast Courier Integration (Backend + Admin)**
+  - **Commit 1:** `feat(api): implement ICourierProvider and Steadfast courier booking, status sync, and webhook`
+  - **Commit 2:** `feat(admin): add 1-click Steadfast parcel booking and live status sync in order modal`
+  - **Scope:** Add `ICourierProvider` + `SteadfastCourierProvider` (`STEADFAST_API_KEY`, `STEADFAST_SECRET_KEY`), extend `Order` with `courier` metadata (`provider`, `consignmentId`, `trackingCode`, `status`, `lastSyncedAt`), add `/api/admin/orders/:id/courier/book`, `/api/admin/orders/:id/courier/sync`, and `/api/webhooks/steadfast`, plus Admin Order modal controls & status badge.
+
+---
+
+- **Milestone 2.1 (`feat/payments` → `v1.1.0-payments`):**
   - Batch 2.1.A: `feat(api): implement IPaymentProvider for bKash, Nagad, and SSLCommerz with webhook verification`
   - Batch 2.1.B: `feat(web): add checkout payment selector and test payment security flows`
-- **Milestone 2.2 (`feat/couriers` → PR #7 → `v1.2.0-couriers`):**
-  - Batch 2.2.A: `feat(api): implement ICourierProvider for Steadfast, Pathao, and RedX`
-  - Batch 2.2.B: `feat(admin): add 1-click parcel booking, live tracking, and webhook tests`
-- **Milestone 2.3 (`feat/growth-features` → PR #8 → `v2.0.0-growth`):**
+- **Milestone 2.2 (`feat/couriers-extra` → `v1.2.0-couriers`):**
+  - Batch 2.2.A: `feat(api): add Pathao and RedX adapters behind ICourierProvider`
+- **Milestone 2.3 (`feat/growth-features` → `v2.0.0-growth`):**
   - Batch 2.3.A: `feat: add discount coupons, wishlist, and product reviews`
-  - Batch 2.3.B: `feat: add Bangla language toggle and BD SMS order alerts`
-  - Batch 2.3.C *(optional)*: `refactor(api): swap Mongo repositories for PostgreSQL/Supabase repositories`

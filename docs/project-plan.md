@@ -1,7 +1,7 @@
 # SHOKH — Project Plan & Roadmap
 
 ## 1. Vision
-Build **SHOKH**, a fast, reliable, modern minimalist online store for Bangladesh selling four distinct product categories (**Watches, Glasses, T-Shirts, Gift Products**). Start lean with an MVP optimized for conversion and operational ease (COD + Admin Panel + Stock Management), while keeping the codebase cleanly architected to scale into digital payments, courier APIs, and PostgreSQL/Supabase.
+Build **SHOKH**, a fast, reliable, modern minimalist online store for Bangladesh selling four distinct product categories (**Watches, Glasses, T-Shirts, Gift Products**). Start lean with an MVP optimized for conversion and operational ease (COD + Admin Panel + Stock Management), while keeping the codebase cleanly architected to scale into digital payments and courier APIs.
 
 ## 2. Target Market & Operational Context
 - **Geography:** All 64 districts / 8 divisions of Bangladesh.
@@ -86,9 +86,8 @@ Each milestone uses **one branch at a time**, merged to `main` via PR, then dele
    - **Dev / Demo Option:** Add a **Stripe Test Mode** adapter (`ENABLE_STRIPE_TEST=true`) for free local card & webhook testing (note: Stripe does not support live Bangladesh BDT merchant payouts).
    - **Zero-Fee BD Option:** Optionally support **Manual bKash / Nagad (TrxID verification)** with admin approval before automated live gateways are onboarded.
 2. **Courier Integrations (`feat/couriers`):** Plug in Steadfast / Pathao / RedX adapters behind `ICourierProvider` for automated parcel booking, label generation, and live tracking webhooks.
-3. **Database Migration (Optional, `refactor/postgres-prisma`):** Swap MongoDB repositories for PostgreSQL / Supabase implementations if relational reporting or Supabase features are needed.
-4. **Customer Growth Features:** Discount coupons/promo codes, verified product reviews & ratings, wishlist, Bangla language toggle (`EN` / `BN`), and SMS order alerts (BD SMS gateway).
-5. **Agentic Tooling:** Add workspace skills & subagents for automated code review, E2E testing, and design-parity checks.
+3. **Customer Growth Features:** Discount coupons/promo codes, verified product reviews & ratings, and wishlist.
+4. **Agentic Tooling:** Add workspace skills & subagents for automated code review, E2E testing, and design-parity checks.
 
 ## 4. Infrastructure & Cost Plan (MVP)
 | Component | Service | Plan / Role |
