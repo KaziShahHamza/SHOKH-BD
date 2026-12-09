@@ -21,13 +21,22 @@ interface ProductListResponse {
   total: number;
 }
 
+interface NewArrivalsSectionProps {
+  initialProducts?: Product[];
+}
+
 // --- Component ---
 
-export function NewArrivalsSection() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+export function NewArrivalsSection({
+  initialProducts,
+}: NewArrivalsSectionProps) {
+  const [products, setProducts] = useState<Product[]>(initialProducts ?? []);
+  const [isLoading, setIsLoading] = useState(initialProducts === undefined);
 
   useEffect(() => {
+    if (initialProducts !== undefined) {
+      return;
+    }
     let active = true;
 
     api
@@ -51,7 +60,7 @@ export function NewArrivalsSection() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialProducts]);
 
   return (
     <LuxeReveal>
