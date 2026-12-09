@@ -21,6 +21,7 @@ import { formatAttributes } from '@/lib/format';
 import { ProductGallery } from './ProductGallery';
 import { ProductPurchasePanel } from './ProductPurchasePanel';
 import { ProductTabs } from './ProductTabs';
+import { ProductVideosSection } from './ProductVideosSection';
 
 // --- Helpers ---
 
@@ -225,18 +226,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
   }
 
   const unitPrice = activeVariant.priceOverride ?? product.basePrice;
-  const hasDiscount =
-    typeof product.compareAtPrice === 'number' &&
-    product.compareAtPrice > unitPrice;
-  const discountPercent = hasDiscount
-    ? Math.round(
-        ((product.compareAtPrice! - unitPrice) / product.compareAtPrice!) * 100,
-      )
-    : 0;
   const isOutOfStock = activeVariant.stock <= 0;
-  const isLowStock =
-    activeVariant.stock > 0 &&
-    activeVariant.stock <= activeVariant.lowStockThreshold;
   const primaryImageUrl =
     activeVariant.imageUrl ??
     galleryMedia.find((item) => item.type === 'IMAGE')?.url;
@@ -315,7 +305,13 @@ export function ProductDetailView({ slug }: { slug: string }) {
         />
       </div>
 
-      {/* StarTech-Style Specification, Description & Video Tabs */}
+      {/* Dedicated Product Videos Section (Shown Only If Product Has Videos) */}
+      <ProductVideosSection
+        media={product.media}
+        productTitle={product.title}
+      />
+
+      {/* StarTech-Style Specification & Description Tabs */}
       <ProductTabs
         product={product}
         activeSku={activeVariant.sku}

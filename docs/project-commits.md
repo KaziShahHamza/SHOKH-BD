@@ -112,7 +112,7 @@
 - [x] **Batch 2.0.A — Docs Cleanup & Commit Plan**
   - **Commit:** `docs: trim roadmap scope, remove launch plan doc, and add Milestone 2.0 commit plan`
   - **Scope:** Remove Database Migration, Bangla language toggle, and BD SMS order alerts from `docs/project-plan.md`, delete `docs/sevenwear-launch-plan.md`, and record the Milestone 2.0 commit plan in `docs/project-commits.md`.
-- [ ] **Batch 2.0.B — Mobile Shorts UX & Dedicated Product Video Section**
+- [x] **Batch 2.0.B — Mobile Shorts UX & Dedicated Product Video Section**
   - **Commit:** `feat(web): improve mobile Shorts playback and add dedicated product video section`
   - **Scope:** Auto-detect YouTube Shorts (`/shorts/`) for vertical `9:16` framing in `YouTubeLiteEmbed`, hide/reposition gallery arrows on video slides so they never overlap the YouTube fullscreen button, add a dedicated **Product Videos** section above Specifications when a product has videos, and remove the redundant `Video` tab from `ProductTabs`.
 - [ ] **Batch 2.0.C — Production Demo Data Guard & Cleanup Script**

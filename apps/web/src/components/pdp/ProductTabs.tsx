@@ -1,4 +1,4 @@
-// Full-width StarTech-style Specification, Description, and Video tabbed section.
+// Full-width StarTech-style Specification and Description tabbed section.
 // Matches Figma 03-product-detail-desktop.svg section 05 below the product hero.
 
 'use client';
@@ -6,11 +6,10 @@
 import { CATEGORY_LABELS, type ProductWithVariants } from '@shokh/shared';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
-import { YouTubeLiteEmbed } from './YouTubeLiteEmbed';
 
 // --- Types ---
 
-type TabKey = 'specification' | 'description' | 'video';
+type TabKey = 'specification' | 'description';
 
 interface ProductTabsProps {
   product: ProductWithVariants;
@@ -26,10 +25,6 @@ export function ProductTabs({
   isInStock,
 }: ProductTabsProps) {
   const [activeTab, setActiveTab] = useState<TabKey>('specification');
-
-  const videoMedia = product.media.filter(
-    (item) => item.type === 'YOUTUBE_VIDEO' || item.type === 'VIDEO_URL',
-  );
 
   const specEntries = Object.entries(product.specs ?? {});
   const displaySpecs: Array<[string, string]> =
@@ -74,19 +69,6 @@ export function ProductTabs({
         >
           Description
         </button>
-        {videoMedia.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setActiveTab('video')}
-            className={`h-9 rounded-xs px-5 text-[13px] transition-colors ${
-              activeTab === 'video'
-                ? 'bg-bg-inverse font-semibold text-text-inverse'
-                : 'border border-border-subtle bg-bg-card font-medium text-text-primary hover:bg-bg-primary'
-            }`}
-          >
-            Video ({videoMedia.length})
-          </button>
-        )}
       </div>
 
       {/* Tab Content */}
@@ -136,27 +118,6 @@ export function ProductTabs({
                 <p className="whitespace-pre-line text-sm leading-relaxed text-text-secondary">
                   {product.description}
                 </p>
-              </div>
-            )}
-
-            {activeTab === 'video' && videoMedia.length > 0 && (
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                {videoMedia.map((media, idx) =>
-                  media.type === 'YOUTUBE_VIDEO' && media.youtubeId ? (
-                    <YouTubeLiteEmbed
-                      key={media.id || `${media.youtubeId}-${idx}`}
-                      youtubeId={media.youtubeId}
-                      title={`${product.title} Video ${idx + 1}`}
-                    />
-                  ) : (
-                    <video
-                      key={media.id || `${media.url}-${idx}`}
-                      src={media.url}
-                      controls
-                      className="aspect-video w-full rounded-xs bg-bg-inverse"
-                    />
-                  ),
-                )}
               </div>
             )}
           </motion.div>
