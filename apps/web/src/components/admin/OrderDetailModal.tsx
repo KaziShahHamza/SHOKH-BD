@@ -9,6 +9,7 @@ import { Printer, Trash2, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { api, ApiError } from '@/lib/api';
 import { CodPackingSlip } from './CodPackingSlip';
+import { OrderCourierPanel } from './OrderCourierPanel';
 
 // --- Props ---
 
@@ -136,6 +137,16 @@ export function OrderDetailModal({
 
         {/* Printable COD Slip Body */}
         <CodPackingSlip order={order} />
+
+        {/* Steadfast Courier Booking & Live Sync (Hidden on Print) */}
+        <OrderCourierPanel
+          order={order}
+          onOrderUpdated={async (updated) => {
+            setNextStatus(updated.orderStatus);
+            setTrackingCode(updated.trackingCode ?? '');
+            await onOrderUpdated(updated);
+          }}
+        />
 
         {/* Interactive Status Update Form (Hidden on Print) */}
         <form

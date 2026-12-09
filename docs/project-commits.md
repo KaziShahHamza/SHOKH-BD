@@ -122,7 +122,7 @@
   - **Commit 1:** `feat(web): add GA4 e-commerce tracking, GSC verification, sitemap, robots, and PDP/category SEO`
   - **Commit 2:** `feat(admin): add Web Analytics & SEO status card with Vercel, GA4, and GSC links`
   - **Scope:** Wire GA4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID`) + `view_item` / `add_to_cart` / `begin_checkout` / `purchase` events, GSC verification (`NEXT_PUBLIC_GSC_VERIFICATION`), dynamic `sitemap.ts`, `robots.ts`, `metadataBase`, OpenGraph/Twitter cards, dynamic `generateMetadata` + JSON-LD (`Organization`, `Product`), and Admin Dashboard "Web Analytics & SEO" status/links card.
-- [ ] **Batch 2.0.E — Steadfast Courier Integration (Backend + Admin)**
+- [x] **Batch 2.0.E — Steadfast Courier Integration (Backend + Admin)**
   - **Commit 1:** `feat(api): implement ICourierProvider and Steadfast courier booking, status sync, and webhook`
   - **Commit 2:** `feat(admin): add 1-click Steadfast parcel booking and live status sync in order modal`
   - **Scope:** Add `ICourierProvider` + `SteadfastCourierProvider` (`STEADFAST_API_KEY`, `STEADFAST_SECRET_KEY`), extend `Order` with `courier` metadata (`provider`, `consignmentId`, `trackingCode`, `status`, `lastSyncedAt`), add `/api/admin/orders/:id/courier/book`, `/api/admin/orders/:id/courier/sync`, and `/api/webhooks/steadfast`, plus Admin Order modal controls & status badge.
