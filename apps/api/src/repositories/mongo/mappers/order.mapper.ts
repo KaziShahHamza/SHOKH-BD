@@ -46,6 +46,13 @@ export function mapOrder(doc: {
   paymentStatus: Order['paymentStatus'];
   orderStatus: Order['orderStatus'];
   trackingCode?: string | null;
+  courier?: {
+    provider: 'STEADFAST';
+    consignmentId?: string | null;
+    trackingCode?: string | null;
+    deliveryStatus?: string | null;
+    lastSyncedAt?: Date | null;
+  } | null;
   statusHistory: Array<{
     status: OrderStatusHistoryEntry['status'];
     note?: string | null;
@@ -100,6 +107,25 @@ export function mapOrder(doc: {
     paymentStatus: doc.paymentStatus,
     orderStatus: doc.orderStatus,
     ...(doc.trackingCode ? { trackingCode: doc.trackingCode } : {}),
+    ...(doc.courier
+      ? {
+          courier: {
+            provider: doc.courier.provider,
+            ...(doc.courier.consignmentId
+              ? { consignmentId: doc.courier.consignmentId }
+              : {}),
+            ...(doc.courier.trackingCode
+              ? { trackingCode: doc.courier.trackingCode }
+              : {}),
+            ...(doc.courier.deliveryStatus
+              ? { deliveryStatus: doc.courier.deliveryStatus }
+              : {}),
+            ...(doc.courier.lastSyncedAt
+              ? { lastSyncedAt: toIsoString(doc.courier.lastSyncedAt) }
+              : {}),
+          },
+        }
+      : {}),
     statusHistory: mappedHistory,
     createdAt: toIsoString(doc.createdAt),
     updatedAt: toIsoString(doc.updatedAt),

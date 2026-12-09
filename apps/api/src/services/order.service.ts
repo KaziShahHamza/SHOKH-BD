@@ -235,7 +235,7 @@ export class OrderService {
   async updateAdminOrderStatus(
     orderId: string,
     input: UpdateOrderStatusInput,
-    adminUserId: string,
+    adminUserId?: string,
   ): Promise<Order> {
     const existing = await this.orders.findById(orderId);
     if (!existing) {

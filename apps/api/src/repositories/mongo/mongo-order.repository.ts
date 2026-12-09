@@ -3,6 +3,7 @@
 
 import type {
   Order,
+  OrderCourierInfo,
   OrderStatus,
   PhoneFlag,
   StoreSettings,
@@ -317,6 +318,48 @@ export class MongoOrderRepository implements IOrderRepository {
       toObjectId(orderId, 'orderId'),
     );
     return deleted !== null;
+  }
+
+  async findByTrackingCode(trackingCode: string): Promise<Order | null> {
+    const doc = await OrderModel.findOne({
+      $or: [
+        { trackingCode },
+        { 'courier.trackingCode': trackingCode },
+      ],
+    }).lean();
+    return doc ? mapOrder(doc) : null;
+  }
+
+  async updateCourierInfo(
+    orderId: string,
+    courier: OrderCourierInfo,
+    trackingCode?: string,
+  ): Promise<Order | null> {
+    const updated = await OrderModel.findByIdAndUpdate(
+      toObjectId(orderId, 'orderId'),
+      {
+        $set: {
+          courier: {
+            provider: courier.provider,
+            ...(courier.consignmentId
+              ? { consignmentId: courier.consignmentId }
+              : {}),
+            ...(courier.trackingCode
+              ? { trackingCode: courier.trackingCode }
+              : {}),
+            ...(courier.deliveryStatus
+              ? { deliveryStatus: courier.deliveryStatus }
+              : {}),
+            lastSyncedAt: courier.lastSyncedAt
+              ? new Date(courier.lastSyncedAt)
+              : new Date(),
+          },
+          ...(trackingCode ? { trackingCode } : {}),
+        },
+      },
+      { new: true },
+    ).lean();
+    return updated ? mapOrder(updated) : null;
   }
 
   // --- Store Settings & Phone Flags ---

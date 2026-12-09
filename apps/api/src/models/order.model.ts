@@ -63,6 +63,17 @@ const orderStatusHistorySchema = new Schema(
   { _id: false },
 );
 
+const orderCourierSchema = new Schema(
+  {
+    provider: { type: String, enum: ['STEADFAST'], required: true },
+    consignmentId: { type: String, trim: true },
+    trackingCode: { type: String, trim: true },
+    deliveryStatus: { type: String, trim: true },
+    lastSyncedAt: { type: Date },
+  },
+  { _id: false },
+);
+
 const orderSchema = new Schema(
   {
     orderNumber: { type: String, required: true, unique: true, trim: true },
@@ -94,6 +105,7 @@ const orderSchema = new Schema(
       index: true,
     },
     trackingCode: { type: String, trim: true },
+    courier: { type: orderCourierSchema },
     statusHistory: { type: [orderStatusHistorySchema], default: [] },
   },
   {

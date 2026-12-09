@@ -11,6 +11,10 @@ import {
 } from '@shokh/shared';
 import { z } from 'zod';
 import {
+  bookOrderSteadfastHandler,
+  syncOrderCourierStatusHandler,
+} from '../controllers/courier.controller';
+import {
   createOrderHandler,
   deleteAdminOrderHandler,
   getAdminOrderByIdHandler,
@@ -85,6 +89,8 @@ export function createAdminOrderRouter(): Router {
     validateBody(updateOrderStatusSchema),
     updateAdminOrderStatusHandler,
   );
+  router.post('/:id/courier/book', bookOrderSteadfastHandler);
+  router.post('/:id/courier/sync', syncOrderCourierStatusHandler);
   router.delete('/:id', deleteAdminOrderHandler);
 
   return router;

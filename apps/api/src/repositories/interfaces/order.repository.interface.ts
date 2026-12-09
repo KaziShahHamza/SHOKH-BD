@@ -3,6 +3,7 @@
 
 import type {
   Order,
+  OrderCourierInfo,
   OrderCustomer,
   OrderItem,
   OrderShippingAddress,
@@ -63,6 +64,7 @@ export interface IOrderRepository {
   createWithAtomicStock(input: CreateOrderInput): Promise<Order>;
   findById(id: string): Promise<Order | null>;
   findByOrderNumber(orderNumber: string): Promise<Order | null>;
+  findByTrackingCode(trackingCode: string): Promise<Order | null>;
   listByUserId(
     userId: string,
     pagination: PaginationParams,
@@ -74,6 +76,11 @@ export interface IOrderRepository {
   updateStatusWithStockAdjustment(
     orderId: string,
     input: UpdateOrderStatusInput,
+  ): Promise<Order | null>;
+  updateCourierInfo(
+    orderId: string,
+    courier: OrderCourierInfo,
+    trackingCode?: string,
   ): Promise<Order | null>;
   deleteById(orderId: string): Promise<boolean>;
 
