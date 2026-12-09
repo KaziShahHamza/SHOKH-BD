@@ -24,6 +24,7 @@ interface ProductListResponse {
 interface CategoryProductsSectionProps {
   category: ProductCategory;
   title: string;
+  initialProducts?: Product[];
 }
 
 // --- Component ---
@@ -31,11 +32,15 @@ interface CategoryProductsSectionProps {
 export function CategoryProductsSection({
   category,
   title,
+  initialProducts,
 }: CategoryProductsSectionProps) {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [products, setProducts] = useState<Product[]>(initialProducts ?? []);
+  const [isLoading, setIsLoading] = useState(initialProducts === undefined);
 
   useEffect(() => {
+    if (initialProducts !== undefined) {
+      return;
+    }
     let active = true;
 
     api
@@ -61,7 +66,7 @@ export function CategoryProductsSection({
     return () => {
       active = false;
     };
-  }, [category]);
+  }, [category, initialProducts]);
 
   if (!isLoading && products.length === 0) {
     return null;

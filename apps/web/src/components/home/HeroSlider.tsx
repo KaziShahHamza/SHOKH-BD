@@ -44,7 +44,7 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryCtaLabel: 'Explore Gifts',
     secondaryCtaHref: '/category/gift',
     imageUrl:
-      'https://images.unsplash.com/photo-1649357585015-179ed98f513d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      'https://images.unsplash.com/photo-1649357585015-179ed98f513d?fm=jpg&q=65&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
   {
     id: 'glasses',
@@ -60,7 +60,7 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryCtaLabel: 'View All',
     secondaryCtaHref: '/shop',
     imageUrl:
-      'https://images.unsplash.com/photo-1670404160620-a3a86428560e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      'https://images.unsplash.com/photo-1670404160620-a3a86428560e?fm=jpg&q=65&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
   {
     id: 'tshirts',
@@ -76,7 +76,7 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryCtaLabel: 'Explore Gifts',
     secondaryCtaHref: '/category/gift',
     imageUrl:
-      'https://images.unsplash.com/photo-1766595898967-22c61e0be796?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      'https://images.unsplash.com/photo-1766595898967-22c61e0be796?fm=jpg&q=65&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
   {
     id: 'gift',
@@ -92,7 +92,7 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryCtaLabel: 'Track Order',
     secondaryCtaHref: '/track-order',
     imageUrl:
-      'https://images.unsplash.com/photo-1704783354115-a59dcf0bd2ac?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      'https://images.unsplash.com/photo-1704783354115-a59dcf0bd2ac?fm=jpg&q=65&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
   },
 ];
 
@@ -126,20 +126,21 @@ export function HeroSlider() {
     <section aria-label="Featured collections" className="-mt-14 lg:-mt-[72px]">
       {/* Full-Bleed Dark Editorial Banner */}
       <div className="relative overflow-hidden bg-bg-inverse text-text-inverse">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: LUXE_EASE }}
+            transition={{ duration: 0.35, ease: LUXE_EASE }}
             className="pointer-events-none absolute inset-0"
           >
             <Image
               src={current.imageUrl}
               alt={current.label}
               fill
-              priority
+              priority={activeIndex === 0}
+              quality={75}
               sizes="100vw"
               className="object-cover"
             />
@@ -147,14 +148,14 @@ export function HeroSlider() {
         </AnimatePresence>
 
         <div className="relative mx-auto flex min-h-[100svh] max-w-container flex-col justify-between px-4 pb-12 pt-20 sm:px-6 lg:px-8 lg:pb-16 lg:pt-28">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: LUXE_EASE }}
-              className="mt-auto mb-4 max-w-xl rounded-md bg-white/65 p-5 shadow-lg backdrop-blur-3xl sm:my-auto sm:p-8"
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: LUXE_EASE }}
+              className="mt-auto mb-4 max-w-xl rounded-md bg-white/85 p-5 shadow-lg backdrop-blur-sm sm:my-auto sm:bg-white/65 sm:p-8 sm:backdrop-blur-2xl"
             >
               <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[1.4px] text-[#8A6D3B]">
                 {current.label}
@@ -164,20 +165,20 @@ export function HeroSlider() {
                 <br />
                 {current.headlineLine2}
               </h1>
-              <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-text-primary/90 sm:text-base">
+              <p className="mt-4 hidden max-w-lg text-sm font-medium leading-relaxed text-text-primary/90 sm:block sm:text-base">
                 {current.description}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-5 flex flex-wrap items-center gap-3.5 sm:mt-7">
                 <Link
                   href={current.primaryCtaHref}
-                  className="inline-flex h-12 items-center justify-center rounded-xs border border-white/15 bg-bg-inverse/85 px-7 text-sm font-semibold text-text-inverse shadow-sm backdrop-blur-md transition-all duration-fast hover:bg-bg-inverse active:scale-[0.98]"
+                  className="inline-flex h-12 items-center justify-center rounded-xs border border-white/15 bg-bg-inverse/90 px-7 text-sm font-semibold text-text-inverse shadow-sm transition-all duration-fast hover:bg-bg-inverse active:scale-[0.98]"
                 >
                   {current.primaryCtaLabel}
                 </Link>
                 <Link
                   href={current.secondaryCtaHref}
-                  className="inline-flex h-12 items-center justify-center rounded-xs border border-white/60 bg-white/60 px-6 text-sm font-medium text-text-primary shadow-sm backdrop-blur-md transition-all duration-fast hover:bg-white/80 active:scale-[0.98]"
+                  className="inline-flex h-12 items-center justify-center rounded-xs border border-white/60 bg-white/85 px-6 text-sm font-medium text-text-primary shadow-sm transition-all duration-fast hover:bg-white active:scale-[0.98]"
                 >
                   {current.secondaryCtaLabel}
                 </Link>

@@ -19,14 +19,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@layer base {
-  button,
-  [role='button'] {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-}
-
 @media print {
   @page {
     margin: 12mm;
