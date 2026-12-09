@@ -115,7 +115,7 @@
 - [x] **Batch 2.0.B — Mobile Shorts UX & Dedicated Product Video Section**
   - **Commit:** `feat(web): improve mobile Shorts playback and add dedicated product video section`
   - **Scope:** Auto-detect YouTube Shorts (`/shorts/`) for vertical `9:16` framing in `YouTubeLiteEmbed`, hide/reposition gallery arrows on video slides so they never overlap the YouTube fullscreen button, add a dedicated **Product Videos** section above Specifications when a product has videos, and remove the redundant `Video` tab from `ProductTabs`.
-- [ ] **Batch 2.0.C — Production Demo Data Guard & Cleanup Script**
+- [x] **Batch 2.0.C — Production Demo Data Guard & Cleanup Script**
   - **Commit:** `chore(api): guard demo seed in production and add demo data cleanup script`
   - **Scope:** Block accidental `seed.ts` execution when `NODE_ENV=production` (unless `--force`), and add `apps/api/src/scripts/cleanup-demo.ts` (`npm run cleanup:demo --workspace=@shokh/api`, with `--dry-run` support) to safely remove `SHK-DEMO-*` orders, demo phone risk flags, and demo accounts (`customer@shokh.bd`, `admin@shokh.bd`) without touching real admin accounts.
 - [ ] **Batch 2.0.D — GA4, Google Search Console, Basic SEO & Admin Analytics Card**
