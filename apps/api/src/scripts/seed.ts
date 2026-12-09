@@ -20,6 +20,13 @@ const CUSTOMER_PASS = 'Customer@123456';
 // --- Seed Runner ---
 
 async function runSeed(): Promise<void> {
+  const isForced = process.argv.includes('--force');
+  if (env.NODE_ENV === 'production' && !isForced) {
+    throw new Error(
+      'Refusing to run demo seed in production (NODE_ENV=production). Pass --force only if you truly intend to seed.',
+    );
+  }
+
   if (!env.MONGODB_URI) {
     throw new Error('MONGODB_URI is required in apps/api/.env to run seed.');
   }

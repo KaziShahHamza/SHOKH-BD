@@ -112,6 +112,16 @@ export interface OrderStatusHistoryEntry {
   at: string;
 }
 
+export type CourierProviderName = 'STEADFAST';
+
+export interface OrderCourierInfo {
+  provider: CourierProviderName;
+  consignmentId?: string;
+  trackingCode?: string;
+  deliveryStatus?: string;
+  lastSyncedAt?: string;
+}
+
 export interface Order {
   id: string;
   orderNumber: string;
@@ -127,6 +137,7 @@ export interface Order {
   paymentStatus: PaymentStatus;
   orderStatus: OrderStatus;
   trackingCode?: string;
+  courier?: OrderCourierInfo;
   statusHistory: OrderStatusHistoryEntry[];
   createdAt: string;
   updatedAt: string;

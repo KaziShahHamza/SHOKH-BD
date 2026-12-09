@@ -20,6 +20,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
+import { trackBeginCheckout, trackPurchase } from '@/lib/analytics';
 import { api, ApiError } from '@/lib/api';
 import { CheckoutAddressSection } from './CheckoutAddressSection';
 import { CheckoutSummaryCard } from './CheckoutSummaryCard';
@@ -44,6 +45,24 @@ export function CheckoutView() {
 
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (items.length === 0) {
+      return;
+    }
+    trackBeginCheckout({
+      value: subtotal,
+      items: items.map((item) => ({
+        item_id: item.productId,
+        item_name: item.title,
+        item_variant: item.sku,
+        price: item.unitPrice,
+        quantity: item.quantity,
+      })),
+    });
+    // Track checkout start once per visit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (user) {
@@ -163,6 +182,18 @@ export function CheckoutView() {
     try {
       const response = await api.post<{ order: Order }>('/orders', parsed.data);
       const created = response.order;
+      trackPurchase({
+        transactionId: created.orderNumber,
+        value: created.total,
+        shipping: created.deliveryFee,
+        items: created.items.map((item) => ({
+          item_id: item.productId,
+          item_name: item.title,
+          item_variant: item.sku,
+          price: item.unitPrice,
+          quantity: item.quantity,
+        })),
+      });
       try {
         window.sessionStorage.setItem(
           `shokh_last_order_${created.orderNumber}`,

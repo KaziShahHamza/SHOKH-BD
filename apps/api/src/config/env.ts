@@ -47,6 +47,13 @@ const envSchema = z
     SMTP_USER: z.string().min(1).optional(),
     SMTP_PASS: z.string().min(1).optional(),
     RESEND_API_KEY: z.string().min(1).optional(),
+    STEADFAST_API_KEY: z.string().min(1).optional(),
+    STEADFAST_SECRET_KEY: z.string().min(1).optional(),
+    STEADFAST_BASE_URL: z
+      .string()
+      .url()
+      .default('https://portal.packzy.com/api/v1'),
+    STEADFAST_WEBHOOK_SECRET: z.string().min(1).optional(),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === 'production') {

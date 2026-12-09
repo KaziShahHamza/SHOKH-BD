@@ -235,7 +235,7 @@ export class OrderService {
   async updateAdminOrderStatus(
     orderId: string,
     input: UpdateOrderStatusInput,
-    adminUserId: string,
+    adminUserId?: string,
   ): Promise<Order> {
     const existing = await this.orders.findById(orderId);
     if (!existing) {
@@ -266,6 +266,18 @@ export class OrderService {
 
     this.notifications.notifyOrderStatusUpdated(updated);
     return updated;
+  }
+
+  async deleteAdminOrder(orderId: string): Promise<void> {
+    const existing = await this.orders.findById(orderId);
+    if (!existing) {
+      throw new NotFoundHttpError('Order not found');
+    }
+
+    const deleted = await this.orders.deleteById(orderId);
+    if (!deleted) {
+      throw new NotFoundHttpError('Order not found');
+    }
   }
 }
 

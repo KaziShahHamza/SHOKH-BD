@@ -116,7 +116,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen bg-bg-primary text-text-primary">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col justify-between bg-bg-inverse text-text-inverse lg:flex">
+      <aside className="hidden w-60 shrink-0 flex-col justify-between bg-bg-inverse text-text-inverse lg:flex print:hidden">
         <div>
           <div className="border-b border-[#2A2A2A] px-6 py-5">
             <Link
@@ -199,7 +199,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between border-b border-border-subtle bg-bg-card px-4 sm:px-6 lg:px-8">
+        <header className="flex h-16 items-center justify-between border-b border-border-subtle bg-bg-card px-4 sm:px-6 lg:px-8 print:hidden">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -222,7 +222,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </Link>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 print:p-0">{children}</main>
       </div>
     </div>
   );

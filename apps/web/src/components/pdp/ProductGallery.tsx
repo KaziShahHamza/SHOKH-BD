@@ -1,5 +1,5 @@
 // Product detail gallery with thumbnails positioned BELOW the main image.
-// Slides on variant color selection and opens ImageZoomModal on image click.
+// Slides on variant color selection, frames Shorts cleanly, and avoids overlapping video controls.
 
 'use client';
 
@@ -9,7 +9,7 @@ import { ChevronLeft, ChevronRight, Play, ZoomIn } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import { ImageZoomModal } from './ImageZoomModal';
-import { YouTubeLiteEmbed } from './YouTubeLiteEmbed';
+import { isYouTubeShortsUrl, YouTubeLiteEmbed } from './YouTubeLiteEmbed';
 
 // --- Props ---
 
@@ -37,6 +37,11 @@ export function ProductGallery({
   const activeItem = media[safeIndex];
   const imageItems = media.filter((item) => item.type === 'IMAGE');
 
+  const isActiveVideo =
+    activeItem?.type === 'YOUTUBE_VIDEO' || activeItem?.type === 'VIDEO_URL';
+  const isActiveShort =
+    activeItem?.type === 'YOUTUBE_VIDEO' && isYouTubeShortsUrl(activeItem.url);
+
   const handlePrev = () => {
     if (media.length <= 1) {
       return;
@@ -63,25 +68,36 @@ export function ProductGallery({
     imageItems.findIndex((img) => img.url === activeItem?.url),
   );
 
+  const frameAspectClass = isActiveShort
+    ? 'aspect-[9/15] sm:aspect-[4/4.2]'
+    : 'aspect-[4/4.2]';
+
   return (
     <div>
       {/* Main Media Frame */}
-      <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-xs border border-border-subtle bg-bg-surface">
+      <div
+        className={`relative w-full overflow-hidden rounded-xs border border-border-subtle bg-bg-surface ${frameAspectClass}`}
+      >
         {!activeItem ? (
           <div className="flex h-full w-full items-center justify-center font-mono text-xs text-text-muted">
             NO MEDIA
           </div>
         ) : activeItem.type === 'YOUTUBE_VIDEO' && activeItem.youtubeId ? (
-          <div className="flex h-full w-full items-center justify-center bg-bg-inverse p-4">
+          <div className="flex h-full w-full items-center justify-center bg-bg-inverse">
             <YouTubeLiteEmbed
+              key={activeItem.id || activeItem.youtubeId}
               youtubeId={activeItem.youtubeId}
-              title={productTitle}
+              title={activeItem.alt || productTitle}
+              sourceUrl={activeItem.url}
+              fillContainer
             />
           </div>
         ) : activeItem.type === 'VIDEO_URL' ? (
           <video
+            key={activeItem.id || activeItem.url}
             src={activeItem.url}
             controls
+            playsInline
             className="h-full w-full bg-bg-inverse object-contain"
           />
         ) : (
@@ -109,8 +125,8 @@ export function ProductGallery({
           </AnimatePresence>
         )}
 
-        {/* Zoom Trigger */}
-        {activeItem?.type === 'IMAGE' && (
+        {/* Image-Only Overlays (Never Overlap Video Player Controls) */}
+        {!isActiveVideo && activeItem?.type === 'IMAGE' && (
           <button
             type="button"
             onClick={openModalForActive}
@@ -121,8 +137,7 @@ export function ProductGallery({
           </button>
         )}
 
-        {/* Slider Arrows */}
-        {media.length > 1 && (
+        {!isActiveVideo && media.length > 1 && (
           <>
             <button
               type="button"
@@ -143,35 +158,74 @@ export function ProductGallery({
           </>
         )}
 
-        {/* Bottom Overlay Label & Dots */}
-        <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 flex items-center justify-between">
-          {activeVariantLabel ? (
-            <span className="rounded-xs border border-border-subtle bg-bg-card/95 px-2.5 py-1 text-[11px] font-medium text-text-primary">
-              {activeVariantLabel}
-            </span>
-          ) : (
-            <span />
-          )}
+        {!isActiveVideo && (
+          <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 flex items-center justify-between">
+            {activeVariantLabel ? (
+              <span className="rounded-xs border border-border-subtle bg-bg-card/95 px-2.5 py-1 text-[11px] font-medium text-text-primary">
+                {activeVariantLabel}
+              </span>
+            ) : (
+              <span />
+            )}
 
-          {media.length > 1 && (
-            <div className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-bg-card/90 px-2.5 py-1.5">
-              {media.map((item, idx) => (
-                <button
-                  key={item.id || `${item.url}-${idx}`}
-                  type="button"
-                  aria-label={`View slide ${idx + 1}`}
-                  onClick={() => onSelectIndex(idx)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    idx === safeIndex
-                      ? 'w-5 bg-accent-gold'
-                      : 'w-1.5 bg-border-strong'
-                  }`}
-                />
-              ))}
-            </div>
-          )}
-        </div>
+            {media.length > 1 && (
+              <div className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-bg-card/90 px-2.5 py-1.5">
+                {media.map((item, idx) => (
+                  <button
+                    key={item.id || `${item.url}-${idx}`}
+                    type="button"
+                    aria-label={`View slide ${idx + 1}`}
+                    onClick={() => onSelectIndex(idx)}
+                    className={`h-1.5 rounded-full transition-all ${
+                      idx === safeIndex
+                        ? 'w-5 bg-accent-gold'
+                        : 'w-1.5 bg-border-strong'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
+
+      {/* External Media Controls Bar When Video Is Active */}
+      {isActiveVideo && media.length > 1 && (
+        <div className="mt-2.5 flex items-center justify-between gap-3 rounded-xs border border-border-subtle bg-bg-card px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 rounded-xs bg-bg-inverse px-2 py-0.5 font-mono text-[10px] font-medium text-accent-gold">
+              {isActiveShort ? 'SHORT' : 'VIDEO'}
+            </span>
+            {activeVariantLabel && (
+              <span className="truncate text-[11px] text-text-secondary">
+                {activeVariantLabel}
+              </span>
+            )}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous media"
+              className="flex h-8 w-8 items-center justify-center rounded-xs border border-border-subtle bg-bg-surface text-text-primary transition-colors hover:border-border-strong hover:bg-bg-primary"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <span className="px-1 font-mono text-[11px] text-text-secondary">
+              {safeIndex + 1}/{media.length}
+            </span>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next media"
+              className="flex h-8 w-8 items-center justify-center rounded-xs border border-border-subtle bg-bg-surface text-text-primary transition-colors hover:border-border-strong hover:bg-bg-primary"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Thumbnails Below Main Image */}
       {media.length > 1 && (

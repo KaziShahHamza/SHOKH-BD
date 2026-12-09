@@ -31,6 +31,7 @@ import {
   createAdminProductRouter,
   createPublicProductRouter,
 } from './routes/product.routes';
+import { createWebhookRouter } from './routes/webhook.routes';
 import { AppError } from './utils/http-error';
 
 // Ensures a MongoDB connection is established before DB-backed routes execute.
@@ -83,6 +84,7 @@ export function createApp() {
   app.use('/api/admin/orders', ensureDatabase, createAdminOrderRouter());
   app.use('/api/admin', ensureDatabase, createAdminConfigRouter());
   app.use('/api/admin', ensureDatabase, createAdminProductRouter());
+  app.use('/api/webhooks', ensureDatabase, createWebhookRouter());
 
   // Fallback 404 handler for unmatched API routes.
   app.use((_req: Request, res: Response) => {

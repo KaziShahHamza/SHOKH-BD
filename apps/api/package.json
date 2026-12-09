@@ -8,7 +8,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "seed": "tsx src/scripts/seed.ts"
+    "seed": "tsx src/scripts/seed.ts",
+    "cleanup:demo": "tsx src/scripts/cleanup-demo.ts"
   },
   "dependencies": {
     "@shokh/shared": "*",

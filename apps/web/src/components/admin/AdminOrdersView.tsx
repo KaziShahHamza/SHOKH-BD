@@ -63,6 +63,7 @@ export function AdminOrdersView() {
 
   return (
     <div className="space-y-6">
+      <div className={selectedOrder ? 'space-y-6 print:hidden' : 'space-y-6'}>
       <div>
         <h1 className="text-2xl font-medium tracking-[-0.4px] text-text-primary">
           Orders (COD Pipeline)
@@ -125,8 +126,16 @@ export function AdminOrdersView() {
             <tbody className="divide-y divide-border-subtle">
               {orders.map((order) => (
                 <tr key={order.id} className="hover:bg-bg-primary/60">
-                  <td className="px-4 py-3 font-mono font-semibold text-text-primary">
-                    {order.orderNumber}
+                  <td className="px-4 py-3">
+                    <p className="font-mono font-semibold text-text-primary">
+                      {order.orderNumber}
+                    </p>
+                    {(order.courier?.trackingCode || order.trackingCode) && (
+                      <p className="mt-0.5 font-mono text-[10px] text-accent-gold">
+                        {order.courier?.provider ?? 'TRACK'}:{' '}
+                        {order.courier?.trackingCode || order.trackingCode}
+                      </p>
+                    )}
                   </td>
                   <td className="px-4 py-3">
                     <p className="font-medium text-text-primary">
@@ -171,6 +180,7 @@ export function AdminOrdersView() {
           </table>
         )}
       </div>
+      </div>
 
       {/* Order Detail & Printable COD Slip Modal */}
       {selectedOrder && (
@@ -179,6 +189,10 @@ export function AdminOrdersView() {
           onClose={() => setSelectedOrder(null)}
           onOrderUpdated={async (updated) => {
             setSelectedOrder(updated);
+            await loadOrders();
+          }}
+          onOrderDeleted={async () => {
+            setSelectedOrder(null);
             await loadOrders();
           }}
         />

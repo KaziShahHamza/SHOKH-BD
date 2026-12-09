@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { formatAttributes, formatBdt } from '@/lib/format';
 import { DashboardCharts } from './DashboardCharts';
+import { WebAnalyticsCard } from './WebAnalyticsCard';
 
 // --- Types ---
 
@@ -284,6 +285,8 @@ export function AdminDashboardView() {
           </div>
         </div>
       </div>
+      {/* Row 3: Web Analytics, Speed Insights & SEO Status */}
+      <WebAnalyticsCard />
     </div>
   );
 }

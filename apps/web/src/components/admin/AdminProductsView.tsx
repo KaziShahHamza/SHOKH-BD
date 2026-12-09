@@ -9,7 +9,7 @@ import {
   PRODUCT_STATUSES,
   type Product,
 } from '@shokh/shared';
-import { Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { ExternalLink, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
@@ -175,27 +175,30 @@ export function AdminProductsView() {
                 return (
                   <tr key={product.id} className="hover:bg-bg-primary/60">
                     <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded-xs border border-border-subtle bg-bg-surface">
+                      <Link
+                        href={`/admin/products/${product.id}`}
+                        className="group flex items-center gap-3 rounded-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
+                      >
+                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded-xs border border-border-subtle bg-bg-surface transition-colors group-hover:border-accent-gold">
                           {thumb ? (
                             <Image
                               src={thumb.url}
                               alt={product.title}
                               fill
                               sizes="40px"
-                              className="object-cover"
+                              className="object-cover transition-transform duration-base group-hover:scale-105"
                             />
                           ) : null}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-text-primary">
+                          <p className="truncate font-medium text-text-primary transition-colors group-hover:text-accent-gold group-hover:underline">
                             {product.title}
                           </p>
                           <p className="truncate font-mono text-[10px] text-text-muted">
                             /{product.slug}
                           </p>
                         </div>
-                      </div>
+                      </Link>
                     </td>
                     <td className="px-4 py-3 text-text-secondary">
                       {CATEGORY_LABELS[product.category] ?? product.category}
@@ -223,6 +226,16 @@ export function AdminProductsView() {
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="inline-flex items-center gap-2">
+                        <Link
+                          href={`/product/${product.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${product.title} on storefront`}
+                          title="View on storefront"
+                          className="inline-flex items-center rounded-xs border border-border-subtle p-1.5 text-text-muted hover:border-border-strong hover:text-text-primary"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                        </Link>
                         <Link
                           href={`/admin/products/${product.id}`}
                           className="inline-flex items-center gap-1 rounded-xs border border-border-strong bg-bg-card px-2.5 py-1 text-[11px] font-medium text-text-primary hover:bg-bg-surface"
