@@ -75,6 +75,7 @@ export interface IOrderRepository {
     orderId: string,
     input: UpdateOrderStatusInput,
   ): Promise<Order | null>;
+  deleteById(orderId: string): Promise<boolean>;
 
   getStoreSettings(): Promise<StoreSettings>;
   upsertStoreSettings(patch: UpdateStoreSettingsInput): Promise<StoreSettings>;

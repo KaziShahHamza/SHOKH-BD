@@ -312,6 +312,13 @@ export class MongoOrderRepository implements IOrderRepository {
     }
   }
 
+  async deleteById(orderId: string): Promise<boolean> {
+    const deleted = await OrderModel.findByIdAndDelete(
+      toObjectId(orderId, 'orderId'),
+    );
+    return deleted !== null;
+  }
+
   // --- Store Settings & Phone Flags ---
 
   getStoreSettings(): Promise<StoreSettings> {

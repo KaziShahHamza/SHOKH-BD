@@ -63,6 +63,7 @@ export function AdminOrdersView() {
 
   return (
     <div className="space-y-6">
+      <div className={selectedOrder ? 'space-y-6 print:hidden' : 'space-y-6'}>
       <div>
         <h1 className="text-2xl font-medium tracking-[-0.4px] text-text-primary">
           Orders (COD Pipeline)
@@ -171,6 +172,7 @@ export function AdminOrdersView() {
           </table>
         )}
       </div>
+      </div>
 
       {/* Order Detail & Printable COD Slip Modal */}
       {selectedOrder && (
@@ -179,6 +181,10 @@ export function AdminOrdersView() {
           onClose={() => setSelectedOrder(null)}
           onOrderUpdated={async (updated) => {
             setSelectedOrder(updated);
+            await loadOrders();
+          }}
+          onOrderDeleted={async () => {
+            setSelectedOrder(null);
             await loadOrders();
           }}
         />

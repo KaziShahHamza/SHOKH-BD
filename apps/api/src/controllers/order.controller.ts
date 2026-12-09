@@ -128,3 +128,16 @@ export async function updateAdminOrderStatusHandler(
     next(error);
   }
 }
+
+export async function deleteAdminOrderHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    await orderService.deleteAdminOrder(String(req.params.id));
+    res.status(200).json({ deleted: true });
+  } catch (error) {
+    next(error);
+  }
+}

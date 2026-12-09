@@ -12,6 +12,7 @@ import {
 import { z } from 'zod';
 import {
   createOrderHandler,
+  deleteAdminOrderHandler,
   getAdminOrderByIdHandler,
   getMyOrderByIdHandler,
   listAdminOrdersHandler,
@@ -84,6 +85,7 @@ export function createAdminOrderRouter(): Router {
     validateBody(updateOrderStatusSchema),
     updateAdminOrderStatusHandler,
   );
+  router.delete('/:id', deleteAdminOrderHandler);
 
   return router;
 }
