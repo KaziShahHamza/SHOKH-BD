@@ -118,7 +118,7 @@
 - [x] **Batch 2.0.C — Production Demo Data Guard & Cleanup Script**
   - **Commit:** `chore(api): guard demo seed in production and add demo data cleanup script`
   - **Scope:** Block accidental `seed.ts` execution when `NODE_ENV=production` (unless `--force`), and add `apps/api/src/scripts/cleanup-demo.ts` (`npm run cleanup:demo --workspace=@shokh/api`, with `--dry-run` support) to safely remove `SHK-DEMO-*` orders, demo phone risk flags, and demo accounts (`customer@shokh.bd`, `admin@shokh.bd`) without touching real admin accounts.
-- [ ] **Batch 2.0.D — GA4, Google Search Console, Basic SEO & Admin Analytics Card**
+- [x] **Batch 2.0.D — GA4, Google Search Console, Basic SEO & Admin Analytics Card**
   - **Commit 1:** `feat(web): add GA4 e-commerce tracking, GSC verification, sitemap, robots, and PDP/category SEO`
   - **Commit 2:** `feat(admin): add Web Analytics & SEO status card with Vercel, GA4, and GSC links`
   - **Scope:** Wire GA4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID`) + `view_item` / `add_to_cart` / `begin_checkout` / `purchase` events, GSC verification (`NEXT_PUBLIC_GSC_VERIFICATION`), dynamic `sitemap.ts`, `robots.ts`, `metadataBase`, OpenGraph/Twitter cards, dynamic `generateMetadata` + JSON-LD (`Organization`, `Product`), and Admin Dashboard "Web Analytics & SEO" status/links card.
