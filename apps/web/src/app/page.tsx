@@ -44,8 +44,8 @@ export default async function HomePage() {
   return (
     <div>
       <HeroSlider />
-      <CategoryShowcase />
       <NewArrivalsSection initialProducts={newArrivals} />
+      <CategoryShowcase />
       <CategoryProductsSection
         category="watches"
         title="Watches"
