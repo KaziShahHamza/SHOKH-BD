@@ -45,7 +45,7 @@ const CATEGORY_META: Record<
 export function CategoryShowcase() {
   return (
     <LuxeReveal>
-      <section className="mx-auto max-w-container px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="mx-auto max-w-container px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
         <div className="mb-7 flex items-baseline justify-between">
           <h2 className="text-xl font-medium tracking-[-0.4px] text-text-primary sm:text-2xl">
             Shop by Category
