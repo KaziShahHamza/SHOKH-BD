@@ -11,6 +11,7 @@ import {
 import { ImagePlus, Upload, Youtube } from 'lucide-react';
 import { useState, type ChangeEvent } from 'react';
 import { api, ApiError } from '@/lib/api';
+import { compressImageForUpload } from '@/lib/image-compression';
 import { MediaGridItem } from './MediaGridItem';
 
 // --- Types ---
@@ -125,13 +126,14 @@ export function MediaManager({ media, onChange }: MediaManagerProps) {
     setIsUploading(true);
 
     try {
+      const uploadFile = await compressImageForUpload(file);
       const sig = await api.post<CloudinarySignatureResponse>(
         '/admin/media/cloudinary-signature',
         { folder: 'shokh/products' },
       );
 
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('file', uploadFile);
       formData.append('api_key', sig.apiKey);
       formData.append('timestamp', String(sig.timestamp));
       formData.append('folder', sig.folder);
